@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>서울의대 의사과학자의 길 · 선배들과 함께</title>
+<style>
+  /*
+    Three things this page could be:
+    1. A dark-slate laboratory chalkboard with chalk-drawn career branches and sticky notes.
+    2. A sunlit editorial monograph / physician-scientist atlas on warm archival paper (#F5F1E8) with deep campus navy (#102A43) ink and warm amber (#B87318) highlights.
+    3. A frosted glass observatory board overlooking the Yeongeon campus at dawn.
+
+    Chosen: #2 — An editorial Physician-Scientist Atlas on warm archival paper (#F5F1E8; dark mode #0D1620),
+    paired with deep campus navy (#102A43) for the visionary opening and Hahmlet serif display headings.
+    Every senior's card is a small monograph entry with their portrait, real path, research question,
+    and a one-tap comforting first-email draft so medical students never hesitate to reach out.
+  */
+  :root {
+    --ground: #F5F1E8;
+    --paper: #FFFDF8;
+    --ink: #13202E;
+    --quiet: #566370;
+    --faint: #8B95A1;
+    --line: rgba(19, 32, 46, 0.10);
+    --fill: rgba(19, 32, 46, 0.05);
+    --navy: #102A43;
+    --navy-deep: #0B1E30;
+    --amber: #B87318;
+    --amber-bg: rgba(184, 115, 24, 0.12);
+    --teal: #116466;
+    --teal-bg: rgba(17, 100, 102, 0.10);
+    --blue: #1D4ED8;
+    --blue-bg: rgba(29, 78, 216, 0.09);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0D1620;
+      --paper: #142230;
+      --ink: #F2EFE9;
+      --quiet: #A9B5C2;
+      --faint: #6D7C8C;
+      --line: rgba(242, 239, 233, 0.10);
+      --fill: rgba(242, 239, 233, 0.06);
+      --navy: #183654;
+      --navy-deep: #0E2236;
+      --amber: #E5A94C;
+      --amber-bg: rgba(229, 169, 76, 0.15);
+      --teal: #4FD1C5;
+      --teal-bg: rgba(79, 209, 197, 0.14);
+      --blue: #7CC4FA;
+      --blue-bg: rgba(124, 196, 250, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  .serif { font-family: Hahmlet, Pretendard, serif; }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Visionary Hero */
+  .atlas-hero {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #F8F5EE;
+    border-radius: 22px;
+    padding: 26px 22px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .atlas-hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(229,169,76,0.22) 0%, rgba(229,169,76,0) 70%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    color: #E5A94C;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-title {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.38;
+    margin: 0;
+    text-wrap: balance;
+    max-width: 640px;
+  }
+  .hero-lead {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(248, 245, 238, 0.84);
+    margin: 12px 0 0;
+    max-width: 660px;
+  }
+  .reassure-strip {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .reassure-strip { grid-template-columns: 1fr; }
+    .hero-title { font-size: 21px; }
+  }
+  .reassure-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .reassure-box strong {
+    display: block;
+    font-size: 13.5px;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .reassure-box span {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgba(248, 245, 238, 0.76);
+  }
+
+  /* 4 Paths Atlas */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .section-title {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .section-meta { font-size: 12.5px; color: var(--quiet); }
+
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) {
+    .paths-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .path-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 120ms ease-out, border-color 120ms ease-out;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+  }
+  .path-card:active { transform: scale(0.98); }
+  .path-card.active {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 1px var(--amber);
+  }
+  .path-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .path-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .path-desc {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .path-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Search & Research Themes */
+  .explorer {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .search-box { position: relative; display: flex; align-items: center; }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--quiet);
+    pointer-events: none;
+  }
+  .search-input {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    padding: 0 38px 0 40px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus { border-color: var(--ink); }
+  .clear-btn {
+    position: absolute;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .clear-btn.show { display: flex; }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--ground);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+
+  /* Student Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .student-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+    min-width: 0;
+  }
+  .student-card:active { transform: scale(0.985); }
+  .row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .person-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .name-col { min-width: 0; }
+  .s-name { font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+  .s-sub {
+    font-size: 12.5px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-full { background: var(--blue-bg); color: var(--blue); }
+  .badge-part { background: var(--teal-bg); color: var(--teal); }
+  .badge-fellow { background: var(--fill); color: var(--quiet); }
+  .badge-cand { background: var(--amber-bg); color: var(--amber); }
+
+  .topic-box {
+    background: var(--ground);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .topic-label {
+    font-size: 11px;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .topic-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .meta-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+  .meta-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .meta-label { color: var(--faint); font-size: 12px; flex-shrink: 0; width: 52px; }
+  .meta-val {
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .ask-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .ask-btn:hover { background: var(--amber-bg); color: var(--amber); }
+  .detail-hint { font-size: 12px; color: var(--quiet); }
+
+  /* Footer Admin Links */
+  .admin-bar {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin-link {
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .empty {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* Modal Sheet */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 640px) { .backdrop { align-items: center; } }
+  .sheet {
+    background: var(--paper);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 10px 32px rgba(0,0,0,0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .sheet-person { display: flex; align-items: center; gap: 12px; }
+  .sheet-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .sheet-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .sheet-name { font-family: Hahmlet, Pretendard, serif; font-size: 20px; font-weight: 700; margin: 4px 0 0; }
+  .sheet-close {
+    appearance: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .detail-list { display: flex; flex-direction: column; gap: 8px; }
+  .detail-item { background: var(--ground); border-radius: 12px; padding: 10px 14px; }
+  .detail-label { font-size: 11px; color: var(--quiet); margin-bottom: 3px; }
+  .detail-val { font-size: 14px; font-weight: 500; line-height: 1.5; }
+  .draft-box {
+    background: var(--amber-bg);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .draft-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; font-size: 12px; }
+  .action-row { display: flex; gap: 8px; }
+  .action-btn {
+    flex: 1;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .action-btn.secondary {
+    background: var(--fill);
+    color: var(--ink);
+  }
+  .glyph {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="atlas-hero">
+    <div class="hero-kicker">서울대학교 의과대학 · 의사과학자 양성사업단</div>
+    <h1 class="hero-title">진료실의 질문에서, 세상의 답을 찾는 연구실로</h1>
+    <p class="hero-lead">
+      의학과 과학 사이에서 고민하고 있나요? 여기에는 의대 본과를 마치고 곧장 연구실로 온 선배도,
+      전공의 수련 후 기초의학에 뛰어든 선배도, 임상과 연구를 함께 이어가는 선배도 있습니다.
+      궁금한 점이 있다면 선배들에게 편하게 메일로 물어보세요.
+    </p>
+    <div class="reassure-strip">
+      <div class="reassure-box">
+        <strong>정해진 하나의 길은 없어요</strong>
+        <span>전일제·부분제·기초연구연수의까지 각자의 시기와 속도에 맞춘 다양한 경로가 열려 있습니다.</span>
+      </div>
+      <div class="reassure-box">
+        <strong>선배들이 먼저 걸어간 자리</strong>
+        <span>뇌과학·AI·오가노이드·유전체·면역 등 실제 선배들의 연구 주제를 미리 둘러보세요.</span>
+      </div>
+      <div class="reassure-box">
+        <strong>부담 없이 물어봐도 괜찮아요</strong>
+        <span>모든 선배 카드에 첫 인사 메일 초안이 준비되어 있어 클릭 한 번으로 질문을 보낼 수 있습니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <h2 class="section-title">선배들이 걸어가는 네 가지 길</h2>
+    <span class="section-meta">카드를 누르면 해당 선배들을 모아봅니다</span>
+  </div>
+  <section class="paths-grid" id="pathsGrid">
+    <button class="path-card" data-cat="전일제" type="button">
+      <div>
+        <div class="path-num">PATH 01 · FULL-TIME</div>
+        <div class="path-name">전일제 의사과학자</div>
+        <div class="path-desc">의대 졸업 또는 수련 후 온전히 연구에 몰입해 박사 학위와 독립 연구를 준비하는 길</div>
+      </div>
+      <div class="path-count" id="cnt-full">0명</div>
+    </button>
+    <button class="path-card" data-cat="부분제" type="button">
+      <div>
+        <div class="path-num">PATH 02 · PART-TIME</div>
+        <div class="path-name">임상·연구 병행 (부분제)</div>
+        <div class="path-desc">전공의·전임의 수련과 진료 현장의 질문을 놓치지 않고 연구를 함께 키워가는 길</div>
+      </div>
+      <div class="path-count" id="cnt-part">0명</div>
+    </button>
+    <button class="path-card" data-cat="기초연수의·기타" type="button">
+      <div>
+        <div class="path-num">PATH 03 · FELLOW</div>
+        <div class="path-name">기초연구연수의 · 캠퍼스</div>
+        <div class="path-desc">연건 캠퍼스 곳곳의 기초연구실에서 시냅스·법의학·유전학을 탐구하는 동료·선배들</div>
+      </div>
+      <div class="path-count" id="cnt-fellow">0명</div>
+    </button>
+    <button class="path-card" data-cat="후보생" type="button">
+      <div>
+        <div class="path-num">PATH 04 · NEXT</div>
+        <div class="path-name">함께 시작하는 후보생</div>
+        <div class="path-desc">본과 4학년부터 전공의까지, 2027년 의사과학자의 길을 새롭게 준비하는 동기·후배들</div>
+      </div>
+      <div class="path-count" id="cnt-cand">0명</div>
+    </button>
+  </section>
+
+  <section class="explorer">
+    <div class="search-box">
+      <svg class="glyph search-icon" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="궁금한 분야(뇌, AI, 암, 오가노이드), 선배 이름, 지도교수 검색">
+      <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="chips" id="themeChips">
+      <button class="chip active" data-theme="ALL">전체 보기</button>
+      <button class="chip" data-theme="BRAIN">뇌·신경·인지</button>
+      <button class="chip" data-theme="CANCER">암·면역·유전체</button>
+      <button class="chip" data-theme="AI">AI·의료기기·공학</button>
+      <button class="chip" data-theme="ORGAN">대사·오가노이드·혈관</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title" id="listHeading">전체 선배·동료 명단</h2>
+    <span class="section-meta" id="resultCount"></span>
+  </div>
+
+  <div class="grid" id="studentGrid"></div>
+  <div class="empty" id="emptyState" style="display:none;">조건에 맞는 선배가 없습니다. 다른 키워드나 전체 보기를 눌러보세요.</div>
+
+  <section class="admin-bar">
+    <div>
+      <div style="font-size:13.5px; font-weight:700;">선배님 · 신입생 정보 업데이트 &amp; 관리</div>
+      <div style="font-size:12px; color:var(--quiet); margin-top:2px;">2027 Phase 2 서류 마감: 2027. 1. 8.(금) 16:00 · 면접 1. 13.(수)</div>
+    </div>
+    <div class="admin-links">
+      <a class="admin-link" id="linkForm" href="https://docs.google.com/forms/d/e/1FAIpQLSenTXhQ_sGPbkvL5yEqF-uPYahX87Ec3E-LZOuxHTF6Z0IZug/viewform" target="_blank" rel="noopener">정보 등록·수정(구글 폼)</a>
+      <a class="admin-link" id="linkPhoto" href="https://drive.google.com/drive/folders/1hDBvcH1L6OufFi5WQy3mHayHP8qDxDD-" target="_blank" rel="noopener">사진 올리기(드라이브)</a>
+      <a class="admin-link" id="linkSheet" href="https://docs.google.com/spreadsheets/d/1sgGdL-L8GjEQRCe0WC2U1hrldJyYgDcXbAFjFUqUDD4/edit" target="_blank" rel="noopener">마스터 DB(구글 시트)</a>
+    </div>
+  </section>
+</div>
+
+<div class="backdrop" id="modalBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div class="sheet-person">
+        <div class="sheet-avatar" id="mAvatar"></div>
+        <div>
+          <span class="badge" id="mBadge"></span>
+          <h2 class="sheet-name" id="mName"></h2>
+          <div class="s-sub" id="mSub"></div>
+        </div>
+      </div>
+      <button class="sheet-close" id="mClose" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="detail-list" id="mDetails"></div>
+    <div class="draft-box" id="mDraftBox" style="display:none;">
+      <div class="draft-title">첫 인사 메일 초안 (클릭 한 번으로 바로 열립니다)</div>
+      <div id="mDraftPreview"></div>
+    </div>
+    <div class="action-row" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+window.initialData = {"links": {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSenTXhQ_sGPbkvL5yEqF-uPYahX87Ec3E-LZOuxHTF6Z0IZug/viewform", "photo_folder_url": "https://drive.google.com/drive/folders/1hDBvcH1L6OufFi5WQy3mHayHP8qDxDD-", "sheet_url": "https://docs.google.com/spreadsheets/d/1sgGdL-L8GjEQRCe0WC2U1hrldJyYgDcXbAFjFUqUDD4/edit"}, "students": [{"advisor": "배상수", "advisorCo": "", "badge": "2027 신입·전일제 후보", "cat": "후보생", "clinical": "본교 의학과 4학년 (2027.2 졸업)", "email": "iate20pies@snu.ac.kr", "major": "의과학과 석박통합 입학 예정(2027.3)", "name": "김형락", "note": "배상수 교수님 신입생 · 1월 의사 국시 후 Phase 2 지원서 제출 예정", "period": "2027.03~ 지원 예정", "photo": "", "topic": ""}, {"advisor": "김소영", "advisorCo": "", "badge": "2027 Phase 2 후보", "cat": "후보생", "clinical": "이비인후과 전임의", "email": "7B189@snuh.org", "major": "중개의학 박사 1학기 (부분제)", "name": "박경석", "note": "2027.1 통합워크숍 참관 신청 · Phase 2 지원 준비 중", "period": "2027 초 Phase 2 지원 예정", "photo": "", "topic": ""}, {"advisor": "장학(임상)", "advisorCo": "기초 공동지도교수 섭외 필요", "badge": "2027 부분제 문의", "cat": "후보생", "clinical": "성형외과 진료조교수", "email": "hj0713@snu.ac.kr", "major": "협동과정 줄기세포생물학 박사", "name": "조현준", "note": "기초분야 main/공동지도교수 요건 및 향후 전일제 전환 안내 완료", "period": "2027 부분제 지원 검토", "photo": "", "topic": ""}, {"advisor": "김동기(임상)", "advisorCo": "기초 공동지도교수 섭외 필요", "badge": "2027 부분제 문의", "cat": "후보생", "clinical": "신장내과 진료교수", "email": "lovetree0316@gmail.com", "major": "중개의학 박사과정", "name": "고알아", "note": "임상전공과 다른 기초분야 공동지도교수 필요 안내 완료", "period": "2027 부분제 지원 검토", "photo": "", "topic": ""}, {"advisor": "미정", "advisorCo": "", "badge": "2027/28 부분제 문의", "cat": "후보생", "clinical": "신경과 전공의 2년차 (군 미필)", "email": "yyss0128@naver.com", "major": "중개의학 박사 입학 고려(2027.9)", "name": "장용수", "note": "예비합격자 협약 및 전문연구요원 제도 문의", "period": "2027.09 또는 2028.03 협약", "photo": "", "topic": ""}, {"advisor": "김혜영(기존)", "advisorCo": "", "badge": "2027 전일제 지원예정", "cat": "후보생", "clinical": "병리과 (전공의 지원사업 출신)", "email": "", "major": "미상", "name": "이기창", "note": "2026년도 사업단 시트 비고 기재", "period": "2027.03 전일제 지원예정", "photo": "", "topic": ""}, {"advisor": "미상", "advisorCo": "", "badge": "2027 전일제 지원예정", "cat": "후보생", "clinical": "미상", "email": "", "major": "미상", "name": "정종욱", "note": "2026년도 사업단 시트 비고 기재", "period": "2027.03 전일제 지원예정", "photo": "", "topic": ""}, {"advisor": "서영호", "advisorCo": "", "badge": "기초연수의·전일제(캠퍼스)", "cat": "기초연수의·기타", "clinical": "일반의", "email": "baroque0110@snu.ac.kr", "major": "의과학과 석박통합 (2022.03~)", "name": "김정호", "note": "서영호 교수실 전일제 대학원생 · 사업단 모임/워크숍 포괄 포함 대상", "period": "연수의 14~16기B (2023.03~2026.02)", "photo": "", "topic": "Hrd1-mediated ER-associated degradation controls AMPA receptor proteostasis and homeostatic synaptic scaling"}, {"advisor": "이숭덕", "advisorCo": "", "badge": "기초연구연수의 17기B", "cat": "기초연수의·기타", "clinical": "법의학", "email": "999mini999@naver.com", "major": "법의학 석박통합 수료 (2021.03~)", "name": "임소정", "note": "기초연구연수의 참여 중", "period": "2022.03 ~ 2027.02", "photo": "", "topic": ""}, {"advisor": "권오빈", "advisorCo": "", "badge": "기초연구연수의 17기B", "cat": "기초연수의·기타", "clinical": "-", "email": "gratefulmk@snu.ac.kr", "major": "의과학과 석박통합 9학기 (2021.09~)", "name": "신민경", "note": "2027.02 박사학위 취득 예정", "period": "2024.03 ~ 2027.02", "photo": "", "topic": ""}, {"advisor": "김현제", "advisorCo": "김동기(임상)", "badge": "전일제 7기", "cat": "전일제", "clinical": "내과 (전공의 3년차 수료)", "email": "jae3136@naver.com", "major": "중개의학 석박통합 7학기", "name": "오재익", "note": "SNU Award 전일제 우수상 · 군 전문연구요원 편입 문제 대응 중", "period": "2026.09 ~ 2030.02", "photo": "", "topic": "비소세포 폐 선암에서 EGFR 억제제에 따른 RNA 메틸화 프로파일의 변화 분석 및 메틸화 관련 약제를 통한 EGFR 억제제 저항성 극복"}, {"advisor": "최형진", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "voh@nate.com", "major": "의과학과 석박통합 3학기", "name": "이태성", "note": "F NMR Lab · 1~3차 워크숍 모두 참석", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "음식 인지·욕망·의사결정·행동 조절을 위한 뇌신경 활성 측정(Neuroimaging) 및 조작(Neuromodulation) 뇌과학 도구 개발과 기전 규명"}, {"advisor": "최형진", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "ahwangbo24@gmail.com", "major": "중개의학 박사 2학기", "name": "황보아름", "note": "F NMR Lab · 2027.02 리옹 국제뇌자극학회 참석 예정", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "중추신경계 섭식회로 기반 비만 치료 타겟 발굴 및 치료효과 검증"}, {"advisor": "김종일", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "mhlee99@snu.ac.kr", "major": "의과학과 박사 3학기", "name": "이무혁", "note": "학석사 연계(21년 선발) · 1~3차 워크숍 모두 참석", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "한국인 뇌졸중 유전자 기반 위험 예측모형 개발 및 인구집단 예측가능성 검증"}, {"advisor": "박성준", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "comjingue@gmail.com", "major": "공대 바이오엔지니어링 박사 2학기", "name": "이진규", "note": "2026 성과교류회 포스터 발표자 추천", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "고내구성 액체 금속 복합체 기반의 웨어러블 바이오센서 및 열-촉각 액추에이터 통합형 AI 기반 근골격계 재활 모니터링 시스템 연구"}, {"advisor": "이정찬", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "응급의학과", "email": "efu0211@snu.ac.kr", "major": "의공학과 박사 6학기", "name": "김상훈", "note": "", "period": "2025.03 ~ 2028.02", "photo": "", "topic": "병원 외부 환경에서의 감염 제어 기능을 갖춘 구급이송침상 개발 및 AI 기반 실시간 피드백 시스템 연구"}, {"advisor": "박정규", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "hosuk@snu.ac.kr", "major": "중개의학 박사 수료 (6학기)", "name": "김호수", "note": "SNU Award 전일제 우수상 · 2026 성과교류회 포스터 발표 추천", "period": "2025.03 ~ 2028.02", "photo": "", "topic": "대동맥혈관의 염증 발생 기전과 혈관 노화에 관한 세포 수준 면역학적 접근을 통한 인간 혈관 조직 오믹스 기법 연구"}, {"advisor": "이지연", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "신경외과", "email": "tae0728@snu.ac.kr", "major": "중개의학 석박통합 수료 (6학기)", "name": "박태환", "note": "SNU Award 전일제 우수상 · 2026 성과교류회 우수연구자 추천", "period": "2025.03 ~ 2029.02", "photo": "", "topic": "오가노이드를 이용한 방사선에 의한 뇌 발달장애 기전 탐색 및 응용"}, {"advisor": "최은영", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "가정의학과", "email": "glrhdo624@gmail.com", "major": "의과학과(면역학) 박사 3학기", "name": "유혜리", "note": "", "period": "2025.03 ~ 2029.02", "photo": "", "topic": "종양 미세환경 내 CD8+세포의 효율적 분화 및 항암 효능 강화를 위한 T대사신호 전달 통합 조절 기전 규명"}, {"advisor": "김정훈", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "안과", "email": "jhc042000@snu.ac.kr", "major": "의과학과 석박통합 수료 (6학기)", "name": "정현철", "note": "2026 성과교류회 우수연구자 추천 · 1~3차 워크숍 참석", "period": "2024.09 ~ 2028.08", "photo": "", "topic": "유전성 망막질환에서의 유전자 치료 표준 분석법 개발: X-linked Juvenile Retinoschisis(XLRS) 모델 연구"}, {"advisor": "최무림", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "외과", "email": "gentlecsr@naver.com", "major": "중개의학 석박통합 수료 (6학기)", "name": "최성령", "note": "", "period": "2024.03 ~ 2028.02", "photo": "", "topic": "분자 유전학적 프로파일링을 통한 소아 난치 장운동 장애 질환의 새로운 진단 및 분류법 개발과 병인 기전 규명"}, {"advisor": "이지연", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "신경외과", "email": "zzangn12@naver.com", "major": "중개의학 석박통합 수료 (6학기)", "name": "이원석", "note": "12/30(수) 17:00 박사 종심 예정 (최형진 교수님 심사위원)", "period": "2024.03 ~ 2027.02", "photo": "", "topic": "뇌/종양 오가노이드를 이용한 악성뇌종양 침습 모델 확립 및 침습 기전과 치료 타겟 탐색"}, {"advisor": "정진행", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "-", "email": "vvv66k@snu.ac.kr", "major": "중개의학 박사 5학기", "name": "김성진", "note": "학석사 연계사업 20년도 선발", "period": "2024.03 ~ 2028.02", "photo": "", "topic": "폐암의 공간 내 전파 (Spread through air space, STAS)를 통한 전이 기전 규명"}, {"advisor": "최진욱", "advisorCo": "", "badge": "전일제 4기", "cat": "전일제", "clinical": "-", "email": "luckypanda@snu.ac.kr", "major": "공대 협동과정 인공지능 수료 (11학기)", "name": "강봉균", "note": "", "period": "2023.03 ~ 2027.02", "photo": "", "topic": "전자의무기록 분석을 위한 멀티모달 학습 기반의 인공지능 모델 개발"}, {"advisor": "묵인희", "advisorCo": "", "badge": "전일제 4기", "cat": "전일제", "clinical": "-", "email": "hanjabs@hanmail.net", "major": "의과학과(생화학) 석박통합 7학기", "name": "송재훈", "note": "", "period": "2023.03 ~ 2029.02", "photo": "", "topic": "알츠하이머성 치매에서 산화적 스트레스에 의한 골지체 손상 연구"}, {"advisor": "김성완", "advisorCo": "", "badge": "전일제 5기 (수료/졸업)", "cat": "전일제", "clinical": "정형외과", "email": "gwgimm47@gmail.com", "major": "의공학 박사 수료", "name": "김근우", "note": "2026.08 박사학위 취득", "period": "2024.03 ~ 2026.08", "photo": "", "topic": "주변 연부조직의 손상을 방지하는 인공지능 골절삭 제어 기술 개발"}, {"advisor": "권성훈", "advisorCo": "", "badge": "전일제 5기 (참여종료)", "cat": "전일제", "clinical": "정형외과", "email": "skhoha@gmail.com", "major": "공대 바이오엔지니어링 박사 수료", "name": "김신", "note": "2026.08 박사학위 취득 · KHIDI DB 참여종료", "period": "2024.03 ~ 2026.08", "photo": "", "topic": "나노재료를 활용한 연부조직육종 표적 조영제 및 치료제 발굴"}, {"advisor": "김현제", "advisorCo": "김성민(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "신경과 2년차", "email": "ericohnstar@naver.com", "major": "중개의학 석박통합 3학기", "name": "온동석", "note": "SNU Award 부분제 우수상 · 2027 휴학/2028 전일제 지원 예정", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "다발성경화증에서 예후 예측 인자로서의 CD8 TEMRA 세포"}, {"advisor": "최형진", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 인턴/1년차(9월)", "email": "mattty0514@gmail.com", "major": "중개의학 석박통합 2학기", "name": "박준석", "note": "F NMR Lab", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "GLP-1 alters dopamine levels in mice and human brain at food cognition"}, {"advisor": "박정규", "advisorCo": "김윤준(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 3년차", "email": "sundotcom@snu.ac.kr", "major": "중개의학 석박통합 3학기", "name": "임경선", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "대사 이상 연관 지방간 질환 (MASLD) 및 지방간염 (MASH)에서 T 세포 역할 규명"}, {"advisor": "이정찬", "advisorCo": "김지형(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "정형외과 3년차", "email": "jaeminlee.1996@gmail.com", "major": "의료기기산업학과 석박통합 5학기", "name": "이재민", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "손목 CT 기반 표준 축 정의와 X선 정량지표 자동 산출 인공지능 개발"}, {"advisor": "강홍기", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "소아청소년과 임상전임강사", "email": "jangchris@snu.ac.kr", "major": "의공학과 박사 4학기", "name": "장원진", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "소아중환자실 환자에서 고밀도 표면 근전도를 이용한 도뇨관 제거 준비도 평가"}, {"advisor": "김종일", "advisorCo": "김동기(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 1년차", "email": "changyeonk@gmail.com", "major": "중개의학 석사 3학기", "name": "김창연", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "한국 신장 질환의 신조직검사 샘플의 Whole Genome Sequencing 분석을 통한 병인, 치료 반응성 평가 및 스크리닝 구축"}, {"advisor": "김종일", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 1년차", "email": "jykahng13@gmail.com", "major": "중개의학 석사 1학기", "name": "강지예", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "정상 위점막, 위암 전구병변 및 위암의 공간·단일세포 전사체 분석을 통한 위암 발암 기전 규명"}, {"advisor": "이동헌", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "피부과 3년차", "email": "gutdoktor@naver.com", "major": "바이오엔지니어링 박사 1학기", "name": "김경훈", "note": "2027.09 전일제 진입 예정(미정)", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "안면 피부질환의 치료 반응 정량 평가를 위한 임상사진 기반 분석 기술 개발"}, {"advisor": "김혜영", "advisorCo": "정두현(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "병리과 1년차", "email": "dbsk8220@naver.com", "major": "중개의학 석박통합 1학기", "name": "조유나", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "여성 특이적 Xist 매개 XCL1–XCR1–cDC1 축이 폐암 면역미세환경에 미치는 영향"}, {"advisor": "강홍기", "advisorCo": "오병모(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "재활의학과 1년차", "email": "squirtle7@naver.com", "major": "의공학 석박통합 2학기", "name": "유기찬", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "고밀도 표면 근전도 및 근육내 근전도를 활용한 뇌졸중 회복기 운동단위 발화 양상 분석 및 재활 예후 지표 개발"}, {"advisor": "김현제", "advisorCo": "", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "이비인후과 3년차", "email": "wnoh17@gmail.com", "major": "중개의학 석사 3학기", "name": "노원준", "note": "2028.03 전일제 진입 예정", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "소아 편도 및 아데노이드 조직의 알레르기 감작 여부에 따른 면역학적 특성 비교 연구"}, {"advisor": "김종일", "advisorCo": "김현경(임상)", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "진단검사의학과 4년차", "email": "leejuhyg@gmail.com", "major": "중개의학 박사 3학기", "name": "이주형", "note": "", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "본태성혈소판증가증과 전섬유화단계 일차성골수섬유증의 감별 진단을 위한 골수 조직에서의 공간 전사체 연구"}, {"advisor": "유성호", "advisorCo": "원재경(임상)", "badge": "부분제 7기", "cat": "부분제", "clinical": "병리과 2년차", "email": "daisy3570@naver.com", "major": "법의학 석박통합 4학기", "name": "홍민정", "note": "2028.03 전일제 진입 예정", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "EWSR1::BEND2 융합 신경교종의 임상병리학적 고찰"}, {"advisor": "박수경", "advisorCo": "이중엽(임상)", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "예방의학과 2년차", "email": "tis0202@snu.ac.kr", "major": "종양생물학 석박통합 4학기", "name": "김태훈", "note": "", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "기계학습 기반 공간모형을 활용한 한국의 암·만성질환 고위험지역 예측"}, {"advisor": "이형철", "advisorCo": "", "badge": "부분제 7기", "cat": "부분제", "clinical": "내과 1년차", "email": "veritaspie@gmail.com", "major": "의료정보학 석박통합 2학기", "name": "주태현", "note": "2029.03 전일제 진입 예정", "period": "2025.09 ~ 2027.08", "photo": "", "topic": "Riemann isometry regularization을 이용한 심전도 임베딩 학습 및 임베딩 활용 어플리케이션의 개발 및 평가"}, {"advisor": "최형진", "advisorCo": "", "badge": "부분제 (24.03~)", "cat": "부분제", "clinical": "가정의학과 임상전임강사", "email": "nhy9175@gmail.com", "major": "중개의학 석박통합 5학기", "name": "노현영", "note": "구로고대병원 가정의학과 전임의 · 1/13 연구계획서 심사", "period": "2024.03 ~ 2027.02", "photo": "", "topic": "경두개 직류 자극기의 식욕에 미치는 신경생리학 연구: 무작위, 위약 대조, 이중맹검, 평행 설계"}, {"advisor": "송진수", "advisorCo": "", "badge": "부분제 (자체선발 2기)", "cat": "부분제", "clinical": "내과 (사직)", "email": "dongwook.ntd@snu.ac.kr", "major": "휴먼시스템의학과 박사 3학기", "name": "김동욱", "note": "서울의대 자체선발", "period": "2026.03 ~ 2027.02", "photo": "", "topic": ""}]};
+window.onSheetLoaded = function(res) {
+  try {
+    if (!res || !res.table || !Array.isArray(res.table.rows)) return;
+    const cols = res.table.rows;
+    const list = [];
+    for (let i = 0; i < cols.length; i++) {
+      const c = cols[i].c || [];
+      const val = (idx) => (c[idx] && c[idx].v != null) ? String(c[idx].v).trim() : "";
+      const name = val(0);
+      if (!name || name === "성명") continue;
+      list.push({
+        name: name,
+        cat: val(1) || "기타",
+        badge: val(2) || val(1) || "기타",
+        major: val(3),
+        clinical: val(4),
+        advisor: val(5),
+        advisorCo: val(6),
+        period: val(7),
+        email: val(8),
+        topic: val(9),
+        note: val(10),
+        photo: ""
+      });
+    }
+    if (list.length > 0 && typeof window.applyLiveStudents === "function") {
+      window.applyLiveStudents(list);
+    }
+  } catch (e) {}
+};
+</script>
+<script async src="https://docs.google.com/spreadsheets/d/1-lxFaYZ1HiP9wGklcSSnqop89XE8GeqI1ubwVypsiew/gviz/tq?tqx=out:json;responseHandler:onSheetLoaded&sheet=%EA%B3%B5%EA%B0%9C%ED%98%84%ED%99%A9"></script>
+<script>
+const initial = window.initialData || {};
+let STUDENTS = initial.students || [];
+let currentCat = "전체";
+let currentTheme = "ALL";
+let searchQuery = "";
+
+if (initial.links) {
+  if (initial.links.form_url) document.getElementById("linkForm").href = initial.links.form_url;
+  if (initial.links.photo_folder_url) document.getElementById("linkPhoto").href = initial.links.photo_folder_url;
+  if (initial.links.sheet_url) document.getElementById("linkSheet").href = initial.links.sheet_url;
+}
+
+const THEME_KEYWORDS = {
+  BRAIN: ["뇌", "신경", "시냅스", "섭식", "치매", "알츠하이머", "식욕", "도파민", "glp-1", "ampa", "다발성경화증", "신경교종", "뇌졸중", "뇌종양"],
+  CANCER: ["암", "종양", "면역", "유전", "wgs", "전사체", "폐암", "위암", "육종", "t 세포", "cd8", "메틸화"],
+  AI: ["인공지능", "ai", "바이오센서", "액추에이터", "근전도", "임베딩", "멀티모달", "x선", "의료기기", "웨어러블", "기계학습", "영상"],
+  ORGAN: ["오가노이드", "지방간", "신장", "혈관", "대동맥", "장운동", "망막", "피부", "뼈", "골수"]
+};
+
+function buildMailDraft(s) {
+  const topicText = s.topic ? `'${s.topic.slice(0, 60)}${s.topic.length > 60 ? "..." : ""}' 연구와 ` : "";
+  const subject = `[의대생 진로 문의] ${s.name} 선배님 안녕하세요!`;
+  const body = `안녕하세요 ${s.name} 선배님,\n\n서울의대 의사과학자 양성사업단 안내 페이지를 보고 용기 내어 연락드립니다.\n의사과학자의 길을 고민하던 중 선배님께서 걸어오신 과정(${s.badge})과 ${topicText}경험에 대해 여쭙고 싶은 점이 있습니다.\n\n바쁘신 중에 죄송하지만, 편하실 때 짧은 답변이나 조언을 부탁드려도 될까요?\n감사합니다!`;
+  return { subject, body, href: `mailto:${s.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+}
+
+function updateCounts() {
+  document.getElementById("cnt-full").textContent = STUDENTS.filter(s => s.cat === "전일제").length + "명 함께하는 중";
+  document.getElementById("cnt-part").textContent = STUDENTS.filter(s => s.cat === "부분제").length + "명 함께하는 중";
+  document.getElementById("cnt-fellow").textContent = STUDENTS.filter(s => s.cat === "기초연수의·기타").length + "명 함께하는 중";
+  document.getElementById("cnt-cand").textContent = STUDENTS.filter(s => s.cat === "후보생").length + "명 준비 중";
+}
+
+function badgeClass(cat) {
+  if (cat === "전일제") return "badge-full";
+  if (cat === "부분제") return "badge-part";
+  if (cat === "후보생") return "badge-cand";
+  return "badge-fellow";
+}
+
+function avatarHtml(s) {
+  if (s.photo) return `<img src="${s.photo}" alt="${s.name}">`;
+  return (s.name || "?").slice(0, 1);
+}
+
+function matchesTheme(s, theme) {
+  if (theme === "ALL") return true;
+  const text = [s.topic, s.major, s.clinical, s.note].join(" ").toLowerCase();
+  return (THEME_KEYWORDS[theme] || []).some(k => text.includes(k));
+}
+
+function render() {
+  updateCounts();
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = STUDENTS.filter(s => {
+    if (currentCat !== "전체" && s.cat !== currentCat) return false;
+    if (!matchesTheme(s, currentTheme)) return false;
+    if (!q) return true;
+    const hay = [s.name, s.badge, s.major, s.clinical, s.advisor, s.advisorCo, s.email, s.topic, s.note].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  const grid = document.getElementById("studentGrid");
+  const empty = document.getElementById("emptyState");
+  const heading = document.getElementById("listHeading");
+  const countEl = document.getElementById("resultCount");
+
+  const titles = {
+    "전체": "전체 선배·동료 명단",
+    "전일제": "전일제 의사과학자 선배들",
+    "부분제": "임상·연구 병행(부분제) 선배들",
+    "기초연수의·기타": "기초연구연수의 · 캠퍼스 선배들",
+    "후보생": "2027 함께 시작하는 후보생"
+  };
+  heading.textContent = titles[currentCat] || currentCat;
+  countEl.textContent = filtered.length + "명";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  grid.innerHTML = filtered.map(s => {
+    const adv = s.advisorCo ? `${s.advisor} · ${s.advisorCo}` : s.advisor;
+    const sub = s.clinical && s.clinical !== "-" ? s.clinical : s.major;
+    const mail = s.email ? buildMailDraft(s) : null;
+    return `
+      <article class="student-card" data-idx="${STUDENTS.indexOf(s)}">
+        <div>
+          <div class="row-top">
+            <div class="person-left">
+              <div class="avatar">${avatarHtml(s)}</div>
+              <div class="name-col">
+                <div class="s-name">${s.name}</div>
+                <div class="s-sub">${sub || ""}</div>
+              </div>
+            </div>
+            <span class="badge ${badgeClass(s.cat)}">${s.badge}</span>
+          </div>
+          ${s.topic ? `<div class="topic-box" style="margin-top:12px;"><div class="topic-label">지금 던지고 있는 질문 (연구주제)</div><div class="topic-text">${s.topic}</div></div>` : ""}
+          <div class="meta-lines" style="margin-top:10px;">
+            <div class="meta-line"><span class="meta-label">학위·전공</span><span class="meta-val">${s.major || "-"}</span></div>
+            <div class="meta-line"><span class="meta-label">지도교수</span><span class="meta-val">${adv || "-"}</span></div>
+            <div class="meta-line"><span class="meta-label">이메일</span><span class="meta-val">${s.email || "-"}</span></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          ${mail ? `<a class="ask-btn" href="${mail.href}" onclick="event.stopPropagation()">편하게 질문하기</a>` : `<span class="detail-hint">상세 정보 보기</span>`}
+          <span class="detail-hint">자세히 보기 →</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openModal(s) {
+  document.getElementById("mAvatar").innerHTML = avatarHtml(s);
+  const b = document.getElementById("mBadge");
+  b.className = "badge " + badgeClass(s.cat);
+  b.textContent = s.badge;
+  document.getElementById("mName").textContent = s.name;
+  document.getElementById("mSub").textContent = s.clinical && s.clinical !== "-" ? `${s.clinical} · ${s.major}` : s.major;
+
+  const details = [
+    s.topic ? ["연구주제", s.topic] : null,
+    ["학위·전공", s.major],
+    ["임상전공·직급", s.clinical && s.clinical !== "-" ? s.clinical : "해당 없음 / 미기재"],
+    ["지도교수 (기초)", s.advisor],
+    s.advisorCo ? ["공동·임상 지도교수", s.advisorCo] : null,
+    ["지원기간 · 입학예정", s.period],
+    s.email ? ["이메일", s.email] : null,
+    s.note ? ["여정 메모", s.note] : null
+  ].filter(Boolean);
+
+  document.getElementById("mDetails").innerHTML = details.map(([k, v]) => `
+    <div class="detail-item">
+      <div class="detail-label">${k}</div>
+      <div class="detail-val">${v}</div>
+    </div>
+  `).join("");
+
+  const draftBox = document.getElementById("mDraftBox");
+  const actionsEl = document.getElementById("mActions");
+  if (s.email) {
+    const mail = buildMailDraft(s);
+    draftBox.style.display = "block";
+    document.getElementById("mDraftPreview").textContent = mail.body;
+    actionsEl.innerHTML = `
+      <a class="action-btn" href="${mail.href}">메일로 질문하기</a>
+    `;
+  } else {
+    draftBox.style.display = "none";
+    actionsEl.innerHTML = "";
+  }
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+document.getElementById("studentGrid").addEventListener("click", e => {
+  if (e.target.closest("a.ask-btn")) return;
+  const card = e.target.closest(".student-card");
+  if (!card) return;
+  const s = STUDENTS[Number(card.dataset.idx)];
+  if (s) openModal(s);
+});
+
+document.getElementById("pathsGrid").addEventListener("click", e => {
+  const card = e.target.closest(".path-card");
+  if (!card) return;
+  const cat = card.dataset.cat;
+  currentCat = (currentCat === cat) ? "전체" : cat;
+  document.querySelectorAll(".path-card").forEach(c => c.classList.toggle("active", c.dataset.cat === currentCat));
+  render();
+});
+
+document.getElementById("themeChips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  currentTheme = chip.dataset.theme;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+  render();
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  clearBtn.classList.toggle("show", searchQuery.length > 0);
+  render();
+});
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  clearBtn.classList.remove("show");
+  render();
+});
+
+document.getElementById("mClose").addEventListener("click", () => {
+  document.getElementById("modalBackdrop").classList.remove("open");
+});
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+});
+
+
+
+window.applyLiveStudents = function(list) {
+  STUDENTS = list;
+  render();
+};
+render();
+</script>
+</body>
+</html>
