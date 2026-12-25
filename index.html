@@ -346,6 +346,56 @@
     flex-shrink: 0;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* Advisor faces: circular chips, one notch smaller than the 48px/56px student portraits */
+  .adv-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+  .adv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .adv-face {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .adv-face img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 50%;
+    display: block;
+  }
+  .adv-name { font-size: 13px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+  .adv-tag { font-size: 11px; font-weight: 600; color: var(--quiet); margin-left: 3px; }
+  .adv-plain { font-size: 12.5px; color: var(--quiet); }
+  .meta-line.adv-row { align-items: center; }
+  .adv-list-lg { gap: 10px 14px; }
+  .adv-list-lg .adv-face { width: 44px; height: 44px; font-size: 16px; }
+  .adv-list-lg .adv-name { font-size: 14.5px; }
+  .adv-list-lg .adv-tag { font-size: 11.5px; }
+  .adv-list-lg .adv-plain { font-size: 14px; }
   .name-col { min-width: 0; }
   .s-name { font-size: 16.5px; font-weight: 700; line-height: 1.25; }
   .s-sub {
@@ -791,6 +841,46 @@ function avatarHtml(s) {
   return (s.name || "?").slice(0, 1);
 }
 
+/* Advisor profile photos bundled under ./advisors/ (official SNU Medicine / SNUH / SNU Engineering pages) */
+const ADVISOR_PHOTO_NAMES = ["강홍기","권성훈","권오빈","김동기","김성민","김성완","김소영","김윤준","김정훈","김종일","김지형","김현경","김현제","김혜영","묵인희","박성준","박수경","박정규","배상수","서영호","송진수","오병모","원재경","유성호","이동헌","이숭덕","이정찬","이중엽","이지연","이형철","장학","정두현","정진행","최무림","최은영","최진욱","최형진"];
+const ADVISOR_PHOTOS = {};
+ADVISOR_PHOTO_NAMES.forEach(n => { ADVISOR_PHOTOS[n] = "./advisors/" + encodeURIComponent(n) + ".jpg"; });
+
+function escHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+}
+function advisorTokens(v) {
+  if (!v) return [];
+  return String(v).split(/[·,]/).map(t => t.trim()).filter(Boolean);
+}
+function advisorBase(tok) {
+  return String(tok || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, "").trim();
+}
+function advisorSuffix(tok) {
+  const m = String(tok || "").match(/\(([^)]*)\)/);
+  return m ? m[1].trim() : "";
+}
+function advisorChipHtml(tok) {
+  const base = advisorBase(tok);
+  if (!base) return "";
+  const suffix = advisorSuffix(tok);
+  const tag = suffix ? `<span class="adv-tag">${escHtml(suffix)}</span>` : "";
+  const photo = ADVISOR_PHOTOS[base];
+  if (!photo) {
+    /* Placeholders (미정·미상·섭외 필요) stay plain text; a named professor without a photo gets an initial badge */
+    if (/^(미정|미상|없음)$/.test(base) || base.length > 5) {
+      return `<span class="adv-plain">${escHtml(tok)}</span>`;
+    }
+    return `<span class="adv-chip"><span class="adv-face" aria-hidden="true">${escHtml(base.slice(0, 1))}</span><span class="adv-name">${escHtml(base)}${tag}</span></span>`;
+  }
+  return `<span class="adv-chip"><span class="adv-face"><span aria-hidden="true">${escHtml(base.slice(0, 1))}</span><img src="${photo}" alt="${escHtml(base)} 교수 프로필 사진" decoding="async" onerror="this.remove()"></span><span class="adv-name">${escHtml(base)}${tag}</span></span>`;
+}
+function advisorListHtml(value, large) {
+  const toks = advisorTokens(value);
+  if (!toks.length) return "";
+  return `<div class="adv-list${large ? " adv-list-lg" : ""}">${toks.map(advisorChipHtml).join("")}</div>`;
+}
+
 function matchesTheme(s, theme) {
   if (theme === "ALL") return true;
   const text = [s.topic, s.major, s.clinical, s.note].join(" ").toLowerCase();
@@ -831,7 +921,8 @@ function render() {
   empty.style.display = "none";
 
   grid.innerHTML = filtered.map(s => {
-    const adv = s.advisorCo ? `${s.advisor} · ${s.advisorCo}` : s.advisor;
+    const advTokens = advisorTokens(s.advisor).concat(advisorTokens(s.advisorCo));
+    const advHtml = advTokens.length ? advisorListHtml(advTokens.join(" · "), false) : `<span class="meta-val">-</span>`;
     const sub = s.clinical && s.clinical !== "-" ? s.clinical : s.major;
     const mail = s.email ? buildMailDraft(s) : null;
     return `
@@ -850,7 +941,7 @@ function render() {
           ${s.topic ? `<div class="topic-box" style="margin-top:12px;"><div class="topic-label">지금 던지고 있는 질문 (연구주제)</div><div class="topic-text">${s.topic}</div></div>` : ""}
           <div class="meta-lines" style="margin-top:10px;">
             <div class="meta-line"><span class="meta-label">학위·전공</span><span class="meta-val">${s.major || "-"}</span></div>
-            <div class="meta-line"><span class="meta-label">지도교수</span><span class="meta-val">${adv || "-"}</span></div>
+            <div class="meta-line adv-row"><span class="meta-label">지도교수</span>${advHtml}</div>
             <div class="meta-line"><span class="meta-label">이메일</span><span class="meta-val">${s.email || "-"}</span></div>
           </div>
         </div>
@@ -875,17 +966,17 @@ function openModal(s) {
     s.topic ? ["연구주제", s.topic] : null,
     ["학위·전공", s.major],
     ["임상전공·직급", s.clinical && s.clinical !== "-" ? s.clinical : "해당 없음 / 미기재"],
-    ["지도교수 (기초)", s.advisor],
-    s.advisorCo ? ["공동·임상 지도교수", s.advisorCo] : null,
+    ["지도교수 (기초)", s.advisor, "advisor"],
+    s.advisorCo ? ["공동·임상 지도교수", s.advisorCo, "advisor"] : null,
     ["지원기간 · 입학예정", s.period],
     s.email ? ["이메일", s.email] : null,
     s.note ? ["여정 메모", s.note] : null
   ].filter(Boolean);
 
-  document.getElementById("mDetails").innerHTML = details.map(([k, v]) => `
+  document.getElementById("mDetails").innerHTML = details.map(([k, v, kind]) => `
     <div class="detail-item">
       <div class="detail-label">${k}</div>
-      <div class="detail-val">${v}</div>
+      <div class="detail-val">${kind === "advisor" ? (advisorListHtml(v, true) || escHtml(v)) : v}</div>
     </div>
   `).join("");
 
