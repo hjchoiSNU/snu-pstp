@@ -1125,6 +1125,10 @@
   .fac-link { text-decoration: none; font-weight: 700; color: var(--amber); }
   .fac-link:hover { text-decoration: underline; text-underline-offset: 2px; }
   .fac-source { font-size: 11px; line-height: 1.5; color: var(--faint); margin: 0; }
+  @media (max-width: 640px) {
+    #facultyHead { flex-wrap: wrap; }
+    #facultyHead .section-meta { flex-basis: 100%; }
+  }
 
   /* ===== Sticky top nav ===== */
   :root { --navh: 48px; }
