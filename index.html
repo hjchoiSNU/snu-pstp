@@ -1111,6 +1111,21 @@
   .gc-val a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(184, 115, 24, 0.5); text-underline-offset: 2px; }
   .guide-source { font-size: 11px; color: var(--faint); line-height: 1.5; margin: 0; }
 
+  /* ===== 의대 졸업 선배 교수진 (Faculty mentors) ===== */
+  #faculty-mentors { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 12px; }
+  .fac-lead { font-size: 12.5px; line-height: 1.6; color: var(--quiet); margin: 0; }
+  .fac-lead strong { color: var(--ink); }
+  .fac-tools { display: flex; gap: 8px; align-items: stretch; }
+  .fac-tools .search-box { flex: 1 1 auto; min-width: 0; }
+  .fac-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .fac-card { cursor: default; }
+  .fac-card .meta-val { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
+  .fac-card .badge { white-space: normal; text-align: right; line-height: 1.3; }
+  .fac-card .s-sub { white-space: normal; line-height: 1.3; }
+  .fac-link { text-decoration: none; font-weight: 700; color: var(--amber); }
+  .fac-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .fac-source { font-size: 11px; line-height: 1.5; color: var(--faint); margin: 0; }
+
   /* ===== Sticky top nav ===== */
   :root { --navh: 48px; }
   @media (max-width: 640px) { :root { --navh: 44px; } }
@@ -1226,6 +1241,7 @@
       <a href="#selfcheck" data-tn="selfcheck">자가진단</a>
       <a href="#listSection" data-tn="list" data-spy="#pathwayHead">선배 66명</a>
       <a href="#advisors" data-tn="advisors">지도교수</a>
+      <a href="#faculty-mentors" data-tn="faculty">선배 교수진</a>
       <a href="#career" data-tn="career">경력·Q&amp;A</a>
     </div>
   </div>
@@ -1571,6 +1587,27 @@
 
   <div class="grid" id="studentGrid"></div>
   <div class="empty" id="emptyState" style="display:none;">조건에 맞는 선배가 없습니다. 다른 키워드나 전체 보기를 눌러보세요.</div>
+
+  <div class="section-head" id="facultyHead">
+    <h2 class="section-title" id="facTitle">의대 졸업 선배 교수진 · 의사과학자의 길 모델</h2>
+    <span class="section-meta" id="facCount"></span>
+  </div>
+  <section class="fac-section" id="faculty-mentors" aria-labelledby="facTitle">
+    <p class="fac-lead">서울의대 의학과(학부)를 졸업하고 서울의대·서울대병원·서울대 의과학과에서 의사과학자·교수로 자리 잡은 선배 교수님들입니다. 공식 홈페이지 학력에 <strong>서울대학교 의과대학 의학과(의학사) 졸업</strong>이 확인된 분만 실었습니다(2026-12-26 확인). 카드의 <strong>‘편하게 질문하기’</strong>를 누르면 이메일 질문 도우미가 열립니다.</p>
+    <div class="fac-tools">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"/></svg>
+        <input id="facSearch" class="search-input" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="선배 교수진 검색 (이름, 교실, 연구분야)" placeholder="선배 교수진 검색 (예: 해부학교실, 면역, 유전체, 혈액종양내과)">
+        <button id="facClear" class="clear-btn" type="button" aria-label="검색어 지우기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#glyph-x"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="chips fac-chips" id="facChips" role="group" aria-label="소속 교실 필터"></div>
+    <div class="grid fac-grid" id="facGrid"></div>
+    <div class="empty fac-empty" id="facEmpty" style="display:none;">조건에 맞는 선배 교수진이 없습니다. 다른 검색어나 ‘전체’를 눌러보세요.</div>
+    <p class="fac-source">출처: 서울대학교 대학원 의과학과 교수소개(biomed.snu.ac.kr)의 학력·연구분야, 서울대학교 의과대학 교수소개(medicine.snu.ac.kr)의 소속·직위·이메일·사진, 서울대학교 의과대학 함춘인사이드, 각 교수 연구실 공식 홈페이지. 서울대학교 의과대학 의학과 학부 졸업이 공식 페이지에서 확인된 분만 수록했습니다(2026-12-26).</p>
+  </section>
 
   <section class="career-section" id="career" aria-labelledby="careerTitle">
     <div class="section-head">
@@ -2327,6 +2364,96 @@ async function copyToClipboard(text) {
   } catch (e) { return false; }
 }
 
+/* ================= 의대 졸업 선배 교수진 (2026-12-26 공식 페이지 확인) ================= */
+/* 학력·소속·이메일·연구분야·사진은 biomed.snu.ac.kr 교수소개(학력), medicine.snu.ac.kr 교수소개(소속·직위·이메일·사진),
+   translmed.snu.ac.kr, 함춘인사이드(webzine.medicine.snu.ac.kr), 각 교수 연구실 공식 홈페이지에서 확인한 값만 기재. */
+const FACULTY_MENTORS = [{"name": "이동섭", "nameEn": "Lee, Dong-Sup", "group": "해부학교실", "role": "서울의대 해부학교실 교수", "badge": "서울의대 의학과 1988", "degree": "M.D., Ph.D.", "edu": "1982-1988 의학사, 서울대학교 의과대학(의학) · 1990-1996 의학박사, 서울대학교 대학원 의학과(신경과학)", "field": "암 전이 · 종양줄기세포 · 종양-면역 상호작용 · 신장내 면역", "keywords": "Cancer metastasis, Cancer stem cells, Immune-Cancer cross-talk, Immune regulation, Tissue-resident immune cells", "lab": "종양 및 신장내 면역시스템 상호작용 실험실", "email": "dlee5522@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=27&sc=y", "topic": "암 전이 · 종양줄기세포 · 종양-면역 상호작용 · 신장내 면역", "clinical": "서울의대 해부학교실 교수", "major": "M.D., Ph.D."}, {"name": "정영태", "nameEn": "Jeong, Youngtae", "group": "해부학교실", "role": "서울의대 해부학교실 교수", "badge": "서울의대 의학과 2001", "degree": "M.D., Ph.D.", "edu": "1995-2001 M.D., 서울대학교 의과대학 · 2005-2009 Ph.D., Johns Hopkins University School of Medicine", "field": "성체줄기세포 · 오가노이드 · 암정밀의학 · 기도 오가노이드", "keywords": "Adult stem cell, Organoid, Cancer precision medicine, KEAP1-NRF2", "lab": "Stem cell & Cancer precision medicine lab", "email": "smjyt@snu.ac.kr", "profile": "https://www.stemcancerbio.com/", "topic": "성체줄기세포 · 오가노이드 · 암정밀의학 · 기도 오가노이드", "clinical": "서울의대 해부학교실 교수", "major": "M.D., Ph.D."}, {"name": "최형진", "nameEn": "Choi, Hyung Jin", "group": "해부학교실", "role": "서울의대 해부학교실 교수", "badge": "서울의대 의학과 2002", "degree": "M.D., Ph.D.", "edu": "2002 학사, 서울대학교 의과대학(의학) · 2011 석사, 서울대학교 대학원(내과학) · 2013 박사, 서울대학교 대학원(분자유전체의학)", "field": "신경과학 · 대사조절 · 섭식행동 · 비만", "keywords": "Neuroscience, Metabolism, Brain-Body Interaction, Obesity, Eating Behavior", "lab": "대사조절 기능신경해부학 연구실", "email": "hjchoi@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=48&sc=y", "topic": "신경과학 · 대사조절 · 섭식행동 · 비만", "clinical": "서울의대 해부학교실 교수", "major": "M.D., Ph.D."}, {"name": "이진구", "nameEn": "Lee, Jin-Ku", "group": "해부학교실", "role": "서울의대 해부학교실 부교수", "badge": "서울의대 의학과 2003", "degree": "M.D., Ph.D.", "edu": "1997-2003 의학사, 서울대학교 의과대학(의학) · 2007-2009 의학석사, 서울대학교 의과대학 의학과(약리학) · 2009-2013 의학박사, 서울대학교 대학원 의과학과(의과학)", "field": "환자유래 오가노이드 · 3D 약물스크리닝 · 정밀종양학", "keywords": "Patient-derived Organoid, 3D drug screening, Precision Oncology, Translational Medicine", "lab": "세포 중개의학 실험실", "email": "jinkulee@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=32&sc=y", "topic": "환자유래 오가노이드 · 3D 약물스크리닝 · 정밀종양학", "clinical": "서울의대 해부학교실 부교수", "major": "M.D., Ph.D."}, {"name": "이지연", "nameEn": "Lee, Ji Yeoun", "group": "해부학교실", "role": "서울의대 해부학교실 주임교수", "badge": "서울의대 의학과 2004", "degree": "M.D., Ph.D.", "edu": "서울의대 의학과 졸업(의학 98~04) · 서울대학교 대학원 뇌신경과학 전공 석·박사", "field": "뇌신경과학 · 선천성 신경계 기형 · 뇌·척수 오가노이드 · 뇌종양", "keywords": "Neural Development, Brain and Spinal Cord Organoids, Neurodevelopmental Disorders, Brain Tumors", "lab": "선천성 신경계 발생 및 기형 연구실", "email": "ddang1@snu.ac.kr", "profile": "https://translmed.snu.ac.kr/snu__professor/%EC%9D%B4%EC%A7%80%EC%97%B0/", "topic": "뇌신경과학 · 선천성 신경계 기형 · 뇌·척수 오가노이드 · 뇌종양", "clinical": "서울의대 해부학교실 주임교수", "major": "M.D., Ph.D."}, {"name": "조동현", "nameEn": "Jo, Dong Hyun", "group": "해부학교실", "role": "서울의대 해부학교실 부교수", "badge": "서울의대 의학과 2007", "degree": "M.D., Ph.D.", "edu": "2001-2007 서울대학교 의과대학 의학과 학사 · 2011-2016 서울대학교 대학원 의과학과 박사", "field": "안과 망막질환 · 유전자 변이 질환 표현형 · 중개의학", "keywords": "Retinal disease, Gene mutation, Disease phenotype, Translational medicine", "lab": "", "email": "lawrenc2@snu.ac.kr", "profile": "https://snu.elsevierpure.com/en/persons/dong-hyun-jo", "topic": "안과 망막질환 · 유전자 변이 질환 표현형 · 중개의학", "clinical": "서울의대 해부학교실 부교수", "major": "M.D., Ph.D."}, {"name": "김소영", "nameEn": "Kim, So Young", "group": "해부학교실", "role": "서울의대 해부학교실 부교수", "badge": "서울의대 의학과 2009", "degree": "M.D., Ph.D.", "edu": "2005.3-2009.2 서울대학교 의과대학 의학과 학사 · 2016.3-2019.8 서울대학교 의과대학 중개의학 박사", "field": "청각신경과학 · 중추 청각 처리 · 신경가소성 · 청각 재활", "keywords": "Hearing Loss, Central Auditory Processing, Neuroplasticity, Perineuronal Nets, Auditory Rehabilitation", "lab": "Auditory Neurobiology Lab", "email": "sossi81@snu.ac.kr", "profile": "https://anl.snu.ac.kr/", "topic": "청각신경과학 · 중추 청각 처리 · 신경가소성 · 청각 재활", "clinical": "서울의대 해부학교실 부교수", "major": "M.D., Ph.D."}, {"name": "김상정", "nameEn": "Kim, Sang-Jeong", "group": "생리학교실", "role": "서울의대 생리학교실 교수", "badge": "서울의대 의학과 1990", "degree": "M.D., Ph.D.", "edu": "1990 의학사, 서울대학교 의과대학(의학) · 1996 의학박사, 서울대학교 대학원 의학과(생리학)", "field": "신경 가소성 · 학습과 기억 · 통증 기전 · 소뇌·척수", "keywords": "Neural plasticity, Learning and memory, Mechanism of pain, Cerebellum, Spinal cord", "lab": "신경생리학", "email": "sangjkim@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=47&sc=y", "topic": "신경 가소성 · 학습과 기억 · 통증 기전 · 소뇌·척수", "clinical": "서울의대 생리학교실 교수", "major": "M.D., Ph.D."}, {"name": "김성준", "nameEn": "Kim, Sung Joon", "group": "생리학교실", "role": "서울의대 생리학교실 교수", "badge": "서울의대 의학과 1991", "degree": "M.D., Ph.D.", "edu": "1985~1991 의학사, 서울의대(의학과) · 1991~1997 의학박사, 서울의대(생리학)", "field": "심혈관 생리 · 이온통로 · 폐동맥고혈압", "keywords": "Cardiovascular physiology, Ion Channel, Excitation-contraction coupling, Pulmonary hypertension", "lab": "심혈관생리-이온통로 연구실", "email": "sjoonkim@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=9&sc=y", "topic": "심혈관 생리 · 이온통로 · 폐동맥고혈압", "clinical": "서울의대 생리학교실 교수", "major": "M.D., Ph.D."}, {"name": "정준호", "nameEn": "Chung, Junho", "group": "생화학교실", "role": "서울의대 생화학교실 교수", "badge": "서울의대 의학과 1988", "degree": "M.D., Ph.D.", "edu": "1988 서울대학교 의과대학(의학사) · 1994 서울대학교 대학원 의학과(의학박사)", "field": "치료용 항체 · 단백질공학 · CAR-T · 기계학습 면역 프로파일링", "keywords": "Therapeutic antibody, Protein Engineering, Immune profiling with machine learning algorithm", "lab": "항체 공학 실험실", "email": "jjhchung@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=58&sc=y", "topic": "치료용 항체 · 단백질공학 · CAR-T · 기계학습 면역 프로파일링", "clinical": "서울의대 생화학교실 교수", "major": "M.D., Ph.D."}, {"name": "김종일", "nameEn": "Kim, Jong-Il", "group": "생화학교실", "role": "서울의대 생화학교실 주임교수", "badge": "서울의대 의학과 1990", "degree": "M.D., Ph.D.", "edu": "1990 의학사, 서울대학교 의과대학(의학) · 1999 의학박사, 서울대학교 대학원 의학과(생화학)", "field": "유전체의학 · 암유전체 · 차세대염기서열분석 · 생물정보학", "keywords": "Gene mapping, Human genome variation, Cancer genomics, Next generation sequencing, Bioinformatics", "lab": "유전체의학실험실", "email": "jongil@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=50&sc=y", "topic": "유전체의학 · 암유전체 · 차세대염기서열분석 · 생물정보학", "clinical": "서울의대 생화학교실 주임교수", "major": "M.D., Ph.D."}, {"name": "최경호", "nameEn": "Choi, Kyungho", "group": "생화학교실", "role": "서울의대 생화학교실 부교수", "badge": "서울의대 의학과 1994", "degree": "M.D., Ph.D.", "edu": "1994 의학사, 서울대학교 의과대학 · 1998 의학박사, 서울대학교 의과대학(생화학)", "field": "T세포 관용 · 무반응성 · 조절T세포 · 항암 T세포요법", "keywords": "T cell tolerance, T cell anergy, Regulatory T cell, Anti-tumor T cell therapy, Autoimmune diseases", "lab": "분자면역학", "email": "khchoi@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=59&sc=y", "topic": "T세포 관용 · 무반응성 · 조절T세포 · 항암 T세포요법", "clinical": "서울의대 생화학교실 부교수", "major": "M.D., Ph.D."}, {"name": "조성엽", "nameEn": "Cho, Sung-Yup", "group": "생화학교실", "role": "서울의대 생화학교실 교수", "badge": "서울의대 의학과 2000", "degree": "M.D., Ph.D.", "edu": "1994-2000 의학사, 서울대학교 의과대학(의학) · 2001-2003 의학석사 · 2003-2010 의학박사, 서울대학교 대학원 의학과(생화학, 분자유전체의학)", "field": "암유전체 · 표적치료 · 내성기전 · 암면역치료", "keywords": "Cancer genomics, Targeted therapeutics, Drug resistance, Cancer immunotherapy, PDX", "lab": "생화학/정밀분자종양학 연구실", "email": "csybio@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=40&sc=y", "topic": "암유전체 · 표적치료 · 내성기전 · 암면역치료", "clinical": "서울의대 생화학교실 교수", "major": "M.D., Ph.D."}, {"name": "박정규", "nameEn": "Park, Chung-Gyu", "group": "미생물학교실", "role": "서울의대 미생물학교실 교수", "badge": "서울의대 의학과 1987", "degree": "M.D., Ph.D.", "edu": "1983-1987 의학사, 서울대학교 의과대학(의학) · 1987-1989 의학석사 · 1989-1993 의학박사, 서울대학교(미생물학)", "field": "면역관용 · 조절T세포 · CAR-Treg · 종양면역", "keywords": "Immune tolerance, Regulatory T cell, Exosome, CAR-Treg, CyTOF, scRNAseq, Spatial transcriptomics", "lab": "세포분자면역학 실험실", "email": "chgpark@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=17&sc=y", "topic": "면역관용 · 조절T세포 · CAR-Treg · 종양면역", "clinical": "서울의대 미생물학교실 교수", "major": "M.D., Ph.D."}, {"name": "성승용", "nameEn": "Seong, Seung-Yong", "group": "미생물학교실", "role": "서울의대 미생물학교실 교수", "badge": "서울의대 의학과 1990", "degree": "M.D., Ph.D.", "edu": "1984~1990 의학사, 서울대학교 의과대학(의학) · 1990~1995 의학박사, 서울대학교 대학원 의학과(미생물학 및 면역학)", "field": "선천면역 · 염증 · NLRP3 염증복합체 · 나노바디 항암제", "keywords": "Innate immunity, DAMPs, Inflammation, NLRP3 inflammasome, Single domain antibody therapeutics, Cancer immunotherapy", "lab": "면역학 실험실", "email": "seongsy@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=72&sc=y", "topic": "선천면역 · 염증 · NLRP3 염증복합체 · 나노바디 항암제", "clinical": "서울의대 미생물학교실 교수", "major": "M.D., Ph.D."}, {"name": "김현제", "nameEn": "Kim, Hyun Je", "group": "미생물학교실", "role": "서울의대 미생물학교실 부교수", "badge": "서울의대 의학과 2007", "degree": "M.D., Ph.D.", "edu": "2007 학사, 서울대학교 의과대학(의학) · 2011 석사, 성균관대학교 의과대학(피부과학) · 2017 박사, 서울대학교 대학원(면역학)", "field": "면역관용 · 조절T세포 · 단일세포·공간 전사체", "keywords": "scRNA seq, Spatial transcriptomics, Immune tolerance, Regulatory T cell", "lab": "면역관용연구실", "email": "tte9801@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=66&sc=y", "topic": "면역관용 · 조절T세포 · 단일세포·공간 전사체", "clinical": "서울의대 미생물학교실 부교수", "major": "M.D., Ph.D."}, {"name": "박종완", "nameEn": "Park, Jong-Wan", "group": "약리학교실", "role": "서울의대 약리학교실 교수", "badge": "서울의대 의학과 1986", "degree": "M.D., Ph.D.", "edu": "1986 서울의대 졸업 · 1993 서울의대 박사(약리학전공)", "field": "저산소 · HIF · 유전자발현 · 종양혈관신생", "keywords": "Hypoxia, Hypoxia-inducible factors, Gene expression, Cancer, Angiogenesis", "lab": "미세환경 재구성 연구실", "email": "parkjw@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=52&sc=y", "topic": "저산소 · HIF · 유전자발현 · 종양혈관신생", "clinical": "서울의대 약리학교실 교수", "major": "M.D., Ph.D."}, {"name": "신현우", "nameEn": "Shin, Hyun-Woo", "group": "약리학교실", "role": "서울의대 약리학교실 교수", "badge": "서울의대 의학과 2004", "degree": "M.D., Ph.D.", "edu": "1998-2004 서울대학교 의과대학 졸업 · 2007-2009 의학석사(이비인후과학) · 2009-2012 의학박사(호흡기약리학), 서울대학교 대학원 의과학과", "field": "상기도 폐쇄질환 · 코폴립 · 수면무호흡 · 기도 오가노이드", "keywords": "Airway Epithelial Remodeling, Obstructive Sleep Apnea, Nasal polyp, Upper Airway Obstruction, Omics", "lab": "상기도 폐쇄질환 연구실", "email": "charlie@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=23&sc=y", "topic": "상기도 폐쇄질환 · 코폴립 · 수면무호흡 · 기도 오가노이드", "clinical": "서울의대 약리학교실 교수", "major": "M.D., Ph.D."}, {"name": "정두현", "nameEn": "Chung, Doo-Hyun", "group": "병리학교실", "role": "서울의대 병리학교실 교수", "badge": "서울의대 의학과 1988", "degree": "M.D., Ph.D.", "edu": "1988 의학사, 서울대학교 의과대학(의학) · 1996 의학박사, 서울대학교 대학원 의학과(병리학)", "field": "여성특이적 면역 · 면역대사 · NKT세포 · 자가면역·종양면역", "keywords": "Gender-specific immunity, Immunometabolism, NKT cells, Autoimmunity, Tumor immunity", "lab": "면역조절실험실", "email": "doohyun@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=57&sc=y", "topic": "여성특이적 면역 · 면역대사 · NKT세포 · 자가면역·종양면역", "clinical": "서울의대 병리학교실 교수", "major": "M.D., Ph.D."}, {"name": "김효수", "nameEn": "Kim, Hyo-Soo", "group": "내과학교실", "role": "서울의대 내과학교실(2024 정년) · 서울대병원 의생명연구원 연구교수", "badge": "서울의대 의학과 1984", "degree": "M.D., Ph.D.", "edu": "1978-1984 서울대학교 의과대학 의학사 · 1987-1994 서울대학교 대학원 의학 박사", "field": "심혈관중재 · 줄기세포·유전자치료 · 항혈소판제 · 동맥경화", "keywords": "Cardiovascular intervention, Stem cell biology, Gene therapy, Antiplatelet therapy, Atherosclerosis", "lab": "심혈관연구실 (cvstemcell)", "email": "hyosoo@snu.ac.kr", "profile": "https://cardiolabacting.wixsite.com/cvstemcell/2", "topic": "심혈관중재 · 줄기세포·유전자치료 · 항혈소판제 · 동맥경화", "clinical": "서울의대 내과학교실(2024 정년) · 서울대병원 의생명연구원 연구교수", "major": "M.D., Ph.D."}, {"name": "김연수", "nameEn": "Kim, Yon-Su", "group": "내과학교실", "role": "서울의대 내과학교실 교수", "badge": "서울의대 의학과 1988", "degree": "M.D., Ph.D.", "edu": "1988 의학사, 서울대학교 의과대학(의학) · 1996 의학박사, 서울대학교 대학원 의학과(내과학)", "field": "신장질환 · 신장이식 · 면역관용", "keywords": "Kidney disease, Allogenic transplantation, Tolerance, Antigen Presenting Cell", "lab": "신장질환-이식면역 연구실", "email": "yonsukim@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=49&sc=y", "topic": "신장질환 · 신장이식 · 면역관용", "clinical": "서울의대 내과학교실 교수", "major": "M.D., Ph.D."}, {"name": "김태민", "nameEn": "Kim, Tae Min", "group": "내과학교실", "role": "서울의대 내과학교실 교수 · 서울대병원 혈액종양내과", "badge": "서울의대 의학과 2000", "degree": "M.D., Ph.D.", "edu": "1996-2000 서울대학교 의과대학 의학과 · 2003-2005 서울대학교 의과대학원 의학석사 · 2008-2012 서울대학교 의과대학원 의학박사", "field": "뇌종양 · 폐암 · 림프종 · 면역치료·표적치료 · 임상시험", "keywords": "Brain tumor, Lung cancer, Lymphoma, Immunotherapy, Precision medicine, Clinical trials", "lab": "암의 생물학적치료 연구실", "email": "gabriel9@snu.ac.kr", "profile": "https://translmed.snu.ac.kr/snu__professor/%EA%B9%80%ED%83%9C%EB%AF%BC/", "topic": "뇌종양 · 폐암 · 림프종 · 면역치료·표적치료 · 임상시험", "clinical": "서울의대 내과학교실 교수 · 서울대병원 혈액종양내과", "major": "M.D., Ph.D."}, {"name": "고영일", "nameEn": "Koh, Youngil", "group": "내과학교실", "role": "서울의대 내과학교실 교수 · 서울대병원 혈액종양내과", "badge": "서울의대 의학과 2005", "degree": "M.D., Ph.D.", "edu": "1999.03-2005.02 서울대학교 의과대학 의학사 · 2008.03-2010.02 서울대학교 의과대학 의학과 석사 · 2010.03-2018 서울대학교 의과대학 의학과 박사", "field": "클론성조혈증 · 유전자치료제 · 다발골수종 · 악성림프종", "keywords": "Clonal hematopoiesis, Gene therapy, Multiple myeloma, Malignant lymphoma", "lab": "혈액종양생물학연구실", "email": "go01@snu.ac.kr", "profile": "https://translmed.snu.ac.kr/snu__professor/%EA%B3%A0%EC%98%81%EC%9D%BC/", "topic": "클론성조혈증 · 유전자치료제 · 다발골수종 · 악성림프종", "clinical": "서울의대 내과학교실 교수 · 서울대병원 혈액종양내과", "major": "M.D., Ph.D."}, {"name": "김주한", "nameEn": "Kim, Ju-Han", "group": "의학과", "role": "서울의대 의학과 교수", "badge": "서울의대 의학과 1988", "degree": "M.D., Ph.D.", "edu": "서울의대 졸(88), 서울의대 의학박사(뇌신경영상술) · (미) M.I.T. 공학석사(의료정보학)", "field": "생명정보학 · 의료정보학 · 유전체학 · 시스템생물학", "keywords": "Bioinformatics, Medical informatics, Genomics, Systems biology, Pharmacogenomics", "lab": "생명정보학 (SNUBI)", "email": "juhan@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=51&sc=y", "topic": "생명정보학 · 의료정보학 · 유전체학 · 시스템생물학", "clinical": "서울의대 의학과 교수", "major": "M.D., Ph.D."}, {"name": "서영호", "nameEn": "Suh, Young-Ho", "group": "의학과", "role": "서울의대 의학과(의과학과) 교수", "badge": "서울의대 의학과 1997", "degree": "M.D., Ph.D.", "edu": "1997 학사, 서울대학교 의과대학(의학) · 2002 박사, 서울대학교 의과대학 대학원(면역병리)", "field": "시냅스 가소성 · 글루탐산 수용체 · 신경발달질환", "keywords": "Glutamate receptors, Synaptopathy, Synaptic plasticity, Neurodevelopmental disorders", "lab": "분자신경기능 연구실", "email": "suhyho@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=18&sc=y", "topic": "시냅스 가소성 · 글루탐산 수용체 · 신경발달질환", "clinical": "서울의대 의학과(의과학과) 교수", "major": "M.D., Ph.D."}, {"name": "김정훈", "nameEn": "Kim, Jeong-Hun", "group": "의학과", "role": "서울의대 의학과 교수 · 서울대병원 안과", "badge": "서울의대 의학과 1998", "degree": "M.D., Ph.D.", "edu": "1992~1998 의학사, 서울대학교 의과대학(의학) · 2001~2006 의학박사, 서울대학교 대학원 의학과(안과학)", "field": "망막혈관신생 · 혈액-망막장벽 · 망막질환", "keywords": "Retinal & Choroidal Angiogenesis, Blood-retinal Barrier, Retinopathy of Prematurity, Diabetic Retinopathy, AMD", "lab": "망막혈관연구실", "email": "steph25@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=11&sc=y", "topic": "망막혈관신생 · 혈액-망막장벽 · 망막질환", "clinical": "서울의대 의학과 교수 · 서울대병원 안과", "major": "M.D., Ph.D."}, {"name": "강건욱", "nameEn": "Kang, Keon Wook", "group": "기타 교실", "role": "서울의대 핵의학교실 교수", "badge": "서울의대 의학과 1991", "degree": "M.D., Ph.D.", "edu": "1991 학사, 서울대학교 의과대학(의학) · 2001 박사, 서울대학교 대학원(핵의학)", "field": "핵의학 · 분자영상 · 나노의학", "keywords": "Nuclear Medicine, Molecular Imaging, Nanomedicine", "lab": "분자영상치료 연구실", "email": "kangkw@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=1&sc=y", "topic": "핵의학 · 분자영상 · 나노의학", "clinical": "서울의대 핵의학교실 교수", "major": "M.D., Ph.D."}, {"name": "권오상", "nameEn": "Kwon, Oh Sang", "group": "기타 교실", "role": "서울의대 피부과학교실 주임교수", "badge": "서울의대 의학과 1994", "degree": "M.D., Ph.D.", "edu": "1988-1994 의학사, 서울대학교 의과대학(의학) · 2002-2005 의학박사, 서울대학교 대학원 의학과(피부과학)", "field": "모발생물학 · 모낭재생 · 줄기세포 · 재생의학", "keywords": "Hair biology, Hair Follicle Stem cell research, Wound healing, Alopecia, Regenerative medicine", "lab": "모발생물학모낭재생연구실", "email": "oskwon@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=4&sc=y", "topic": "모발생물학 · 모낭재생 · 줄기세포 · 재생의학", "clinical": "서울의대 피부과학교실 주임교수", "major": "M.D., Ph.D."}, {"name": "박상민", "nameEn": "Park, Sang Min", "group": "기타 교실", "role": "서울의대 가정의학교실 교수", "badge": "서울의대 의학과 1999", "degree": "MD, MPH, Ph.D.", "edu": "1993.03-1999.02 서울대학교 의과대학 의학 학사 · 2001.03-2003.08 서울대학교 보건대학원 보건경영학 석사 · 2003.09-2006.02 서울대학교 의과대학 가정의학 박사", "field": "데이터사이언스 · 약물역학 · 비용효과 · 건강증진", "keywords": "Data science, Pharmacoepidemiology, Cost-effectiveness, Health promotion, Explainable AI", "lab": "헬스 시스템 데이터 사이언스 연구실", "email": "fmpark1@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=16&sc=y", "topic": "데이터사이언스 · 약물역학 · 비용효과 · 건강증진", "clinical": "서울의대 가정의학교실 교수", "major": "MD, MPH, Ph.D."}, {"name": "송현범", "nameEn": "Song, Hyun Beom", "group": "기타 교실", "role": "서울의대 열대의학교실 부교수", "badge": "서울의대 의학과 2005", "degree": "M.D., Ph.D.", "edu": "2005 서울대학교 의과대학 의학과 졸업(의학사) · 2013 서울대학교 융합과학기술대학원 분자의학 및 바이오제약학과 졸업(의학석사) · 2017 서울대학교 대학원 의과학과 졸업(의학박사)", "field": "기생충 · 안구 감염 · 톡소포자충 · 글로벌 헬스", "keywords": "Parasite, Protozoa, Ocular infection, Retina, Global Health", "lab": "기생충 숙주 환경 상호작용 연구실", "email": "hbsong@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=22&sc=y", "topic": "기생충 · 안구 감염 · 톡소포자충 · 글로벌 헬스", "clinical": "서울의대 열대의학교실 부교수", "major": "M.D., Ph.D."}, {"name": "유경상", "nameEn": "Yu, Kyung-Sang", "group": "기타 교실", "role": "서울의대 임상약리학교실 주임교수", "badge": "서울의대 의과대학 졸업", "degree": "M.D., Ph.D., M.B.A.", "edu": "의학사, 서울대학교 의과대학 · 의학박사, 서울대학교 의과대학(임상약리학) · 경영학석사, 연세대학교 경영대학원(국제경영)", "field": "임상약리 · 약동학-약력학 · 약물유전체 · 디지털 치료제", "keywords": "Personalized Drug Therapy, Clinical PK and PD, PK-PD modeling, TDM, Digital Therapeutics", "lab": "임상약리학연구실", "email": "ksyu@snu.ac.kr", "profile": "https://biomed.snu.ac.kr/research-faculty/faculty?mode=view&profidx=26&sc=y", "topic": "임상약리 · 약동학-약력학 · 약물유전체 · 디지털 치료제", "clinical": "서울의대 임상약리학교실 주임교수", "major": "M.D., Ph.D., M.B.A."}];
+const FAC_GROUPS = ["전체","해부학교실","생리학교실","생화학교실","미생물학교실","약리학교실","병리학교실","내과학교실","의학과","기타 교실"];
+let facGroup = "전체";
+let facQuery = "";
+function facHay(f) {
+  return [f.name, f.nameEn, f.group, f.role, f.badge, f.edu, f.field, f.keywords, f.lab, f.email]
+    .join(" ").normalize("NFC").toLowerCase();
+}
+function buildFacChips() {
+  const box = document.getElementById("facChips");
+  if (!box) return;
+  box.innerHTML = FAC_GROUPS.map(g => {
+    const n = g === "전체" ? FACULTY_MENTORS.length : FACULTY_MENTORS.filter(f => f.group === g).length;
+    return `<button class="chip${g === facGroup ? " active" : ""}" type="button" data-fac-group="${escHtml(g)}">${escHtml(g)} <span class="chip-count">${n}명</span></button>`;
+  }).join("");
+}
+function renderFaculty() {
+  const grid = document.getElementById("facGrid");
+  if (!grid) return;
+  const terms = searchTerms(facQuery);
+  const list = FACULTY_MENTORS.filter(f => {
+    if (facGroup !== "전체" && f.group !== facGroup) return false;
+    if (!terms.length) return true;
+    return matchesTerms(facHay(f), terms);
+  });
+  const countEl = document.getElementById("facCount");
+  if (countEl) countEl.textContent = `서울의대 의학과 졸업 확인 ${list.length}명 / 전체 ${FACULTY_MENTORS.length}명`;
+  const empty = document.getElementById("facEmpty");
+  if (empty) empty.style.display = list.length ? "none" : "block";
+  grid.innerHTML = list.map(f => {
+    const idx = FACULTY_MENTORS.indexOf(f);
+    const photo = "./faculty/" + encodeURIComponent(f.name) + ".jpg";
+    return `
+      <article class="student-card fac-card">
+        <div>
+          <div class="row-top">
+            <div class="person-left">
+              <div class="avatar"><img src="${photo}" alt="${escHtml(f.name)} 교수 프로필 사진" loading="lazy" decoding="async" onerror="this.remove()"></div>
+              <div class="name-col">
+                <div class="s-name">${escHtml(f.name)}</div>
+                <div class="s-sub">${escHtml(f.role)}</div>
+              </div>
+            </div>
+            <div class="badge-col">
+              <span class="badge badge-alum">${escHtml(f.badge)}</span>
+            </div>
+          </div>
+          <div class="meta-lines" style="margin-top:10px;">
+            <div class="meta-line"><span class="meta-label">학력</span><span class="meta-val">${escHtml(f.edu)}</span></div>
+            <div class="meta-line"><span class="meta-label">연구분야</span><span class="meta-val">${escHtml(f.field)}</span></div>
+            <div class="meta-line"><span class="meta-label">이메일</span><span class="meta-val">${escHtml(f.email || "-")}</span></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          ${f.email ? `<button class="ask-btn" type="button" data-fac-ask="${idx}">편하게 질문하기</button>` : `<span class="detail-hint">이메일 비공개</span>`}
+          <a class="detail-hint fac-link" href="${escHtml(f.profile)}" target="_blank" rel="noopener">공식 프로필 →</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+(function initFacultyMentors() {
+  const input = document.getElementById("facSearch");
+  const clearBtn = document.getElementById("facClear");
+  if (!input) return;
+  const apply = () => {
+    facQuery = input.value;
+    if (clearBtn) clearBtn.classList.toggle("show", facQuery.length > 0);
+    renderFaculty();
+  };
+  input.addEventListener("input", apply);
+  input.addEventListener("compositionend", apply);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Escape" && input.value) { e.preventDefault(); input.value = ""; apply(); }
+  });
+  if (clearBtn) clearBtn.addEventListener("click", () => { input.value = ""; apply(); input.focus(); });
+  const chips = document.getElementById("facChips");
+  if (chips) chips.addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    facGroup = chip.dataset.facGroup;
+    buildFacChips();
+    renderFaculty();
+  });
+  buildFacChips();
+  renderFaculty();
+})();
+
 /* ---------- Career path (졸업 선배 실제 경로) ---------- */
 function renderCareer() {
   const gridEl = document.getElementById("careerGrid");
@@ -2416,6 +2543,12 @@ document.addEventListener("click", e => {
   if (askBtn) {
     e.preventDefault();
     openAskHelper(STUDENTS[Number(askBtn.dataset.askIdx)]);
+    return;
+  }
+  const facAsk = e.target.closest("[data-fac-ask]");
+  if (facAsk) {
+    e.preventDefault();
+    openAskHelper(FACULTY_MENTORS[Number(facAsk.dataset.facAsk)]);
   }
 });
 
