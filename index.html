@@ -5,6 +5,23 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://hjchoisnu.github.io/snu-pstp/">
+<meta name="description" content="서울대학교 의과대학 의사과학자 양성사업단의 전주기 지원제도와 선배 66명의 실제 경로를 한눈에. 2027년도 신규 선발 일정·지원 자격·지원서 양식, 10초 자가진단, 지도교수 37명의 소속·전공분야까지.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="서울의대 의사과학자의 길 · 선배들과 함께">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="서울의대 의사과학자의 길 · 선배들과 함께">
+<meta property="og:description" content="전주기 의사과학자 지원제도와 선배 66명의 실제 경로, 2027년도 신규 선발 안내·지원서 양식, 10초 자가진단을 한 페이지에.">
+<meta property="og:url" content="https://hjchoisnu.github.io/snu-pstp/">
+<meta property="og:image" content="https://hjchoisnu.github.io/snu-pstp/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="서울의대 의사과학자의 길 · 선배들과 함께 — 선배 66명의 실제 경로">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서울의대 의사과학자의 길 · 선배들과 함께">
+<meta name="twitter:description" content="전주기 의사과학자 지원제도와 선배 66명의 실제 경로, 2027년도 신규 선발 안내·지원서 양식, 10초 자가진단.">
+<meta name="twitter:image" content="https://hjchoisnu.github.io/snu-pstp/og-image.png">
 <title>서울의대 의사과학자의 길 · 선배들과 함께</title>
 <style>
   /*
@@ -239,7 +256,7 @@
     flex-direction: column;
     gap: 12px;
     position: sticky;
-    top: 10px;
+    top: calc(var(--navh) + 8px);
     z-index: 30;
     box-shadow: 0 6px 20px rgba(19, 32, 46, 0.07);
   }
@@ -1093,6 +1110,103 @@
   .gc-val { font-size: 12.5px; line-height: 1.55; color: var(--ink); }
   .gc-val a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(184, 115, 24, 0.5); text-underline-offset: 2px; }
   .guide-source { font-size: 11px; color: var(--faint); line-height: 1.5; margin: 0; }
+
+  /* ===== Sticky top nav ===== */
+  :root { --navh: 48px; }
+  @media (max-width: 640px) { :root { --navh: 44px; } }
+  html { scroll-padding-top: calc(var(--navh) + 10px); }
+  .topnav {
+    position: sticky; top: 0; z-index: 55;
+    background: rgba(245, 241, 232, 0.92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) { .topnav { background: rgba(13, 22, 32, 0.92); } }
+  .topnav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 16px; height: var(--navh);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .tn-brand { font-family: Hahmlet, Pretendard, serif; font-size: 14.5px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .tn-brand b { color: var(--amber); }
+  .tn-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; flex: 1; min-width: 0; }
+  .tn-links::-webkit-scrollbar { display: none; }
+  .tn-links a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: var(--quiet); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  }
+  .tn-links a.active { background: var(--navy); color: #FFFFFF; }
+  .tn-links a:active { transform: scale(0.97); }
+  @media (max-width: 640px) {
+    .tn-brand { display: none; }
+    .topnav-inner { padding: 0 10px; }
+    .tn-links a { font-size: 12.5px; padding: 0 9px; height: 30px; }
+  }
+  .anchor-mark { display: block; height: 0; }
+  #advisors { scroll-margin-top: 0; }
+
+  /* ===== Official documents download ===== */
+  .doc-dl { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+  .doc-dl-title { font-size: 11.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.01em; }
+  .doc-dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 420px) { .doc-dl-grid { grid-template-columns: 1fr; } }
+  .doc-btn {
+    display: flex; flex-direction: column; gap: 1px; padding: 9px 11px; border-radius: 12px;
+    border: 1px solid rgba(184, 115, 24, 0.35); background: var(--paper); color: var(--ink);
+    text-decoration: none; font-size: 12.5px; font-weight: 700; line-height: 1.35; min-width: 0;
+  }
+  .doc-btn::before { content: "⬇ "; color: var(--amber); font-weight: 800; }
+  .doc-btn:hover { border-color: var(--amber); }
+  .doc-btn span { font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+  .doc-btn.primary { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .doc-btn.primary span { color: rgba(248, 245, 238, 0.78); }
+  .doc-btn.primary::before { color: #E5A94C; }
+
+  /* ===== Keyword / dept filter chips from Pathway ===== */
+  .chip-row-label { font-size: 11.5px; font-weight: 800; color: var(--quiet); margin: 2px 2px -6px; }
+  .kw-chips .chip.active { background: var(--amber); border-color: var(--amber); color: #FFFFFF; }
+  .dept-chips .chip.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+  /* ===== 10-second self-check ===== */
+  .selfcheck {
+    background: linear-gradient(160deg, var(--amber-bg) 0%, var(--ground) 42%);
+    border: 1px solid rgba(184, 115, 24, 0.35);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    scroll-margin-top: calc(var(--navh) + 12px);
+  }
+  .sc-head h3 { font-family: Hahmlet, Pretendard, serif; font-size: 18px; font-weight: 700; margin: 2px 0 4px; line-height: 1.35; }
+  .sc-head p { font-size: 12.5px; color: var(--quiet); margin: 0; line-height: 1.55; }
+  .sc-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .sc-groups { grid-template-columns: 1fr; } }
+  .sc-group { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); padding: 8px 12px 12px; margin: 0; min-width: 0; }
+  .sc-group legend { font-size: 11.5px; font-weight: 800; color: var(--amber); padding: 0 4px; }
+  .sc-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .sc-opt {
+    appearance: none; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 11px; min-height: 36px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--ground); color: var(--quiet); cursor: pointer;
+  }
+  .sc-opt[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .sc-opt.danger[aria-pressed="true"] { background: #8A2C20; border-color: #8A2C20; }
+  .sc-result { border-radius: 16px; border: 1px solid var(--line); background: var(--paper); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .sc-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sc-pill { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .sc-pill.ok { background: var(--teal-bg); color: var(--teal); }
+  .sc-pill.cond { background: var(--amber-bg); color: var(--amber); }
+  .sc-pill.no { background: rgba(180, 35, 24, 0.12); color: #B42318; }
+  .sc-track { font-family: Hahmlet, Pretendard, serif; font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+  .sc-verdict-note { font-size: 12.5px; color: var(--ink); line-height: 1.55; }
+  .sc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 720px) { .sc-cols { grid-template-columns: 1fr; } }
+  .sc-box { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .sc-box-title { font-size: 11px; font-weight: 800; color: var(--amber); margin-bottom: 6px; letter-spacing: 0.01em; }
+  .sc-timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .sc-step { font-size: 11.5px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; line-height: 1.35; }
+  .sc-step.hl { border-color: rgba(184, 115, 24, 0.55); color: var(--amber); font-weight: 800; }
+  .sc-arrow { font-size: 11px; color: var(--faint); }
+  .sc-cautions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .sc-cautions li { font-size: 12px; line-height: 1.5; color: var(--ink); padding-left: 13px; position: relative; }
+  .sc-cautions li::before { content: "·"; position: absolute; left: 3px; color: var(--amber); font-weight: 800; }
+  .sc-cautions li.warn { color: #B42318; font-weight: 700; }
+  .sc-cautions li.warn::before { content: "!"; left: 3px; }
 </style>
 </head>
 <body>
@@ -1100,8 +1214,21 @@
   <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
   <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
+<nav class="topnav" id="topnav" aria-label="페이지 빠른 목차">
+  <div class="topnav-inner">
+    <a class="tn-brand" href="#top">의사과학자의 <b>길</b></a>
+    <div class="tn-links">
+      <a href="#overview" data-tn="overview">Overview</a>
+      <a href="#apply" data-tn="apply">지원안내</a>
+      <a href="#selfcheck" data-tn="selfcheck">자가진단</a>
+      <a href="#listSection" data-tn="list">선배 66명</a>
+      <a href="#advisors" data-tn="advisors">지도교수</a>
+      <a href="#career" data-tn="career">경력·Q&amp;A</a>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
-  <header class="atlas-hero">
+  <header class="atlas-hero" id="top">
     <div class="hero-kicker">서울대학교 의과대학 · 의사과학자 양성사업단</div>
     <h1 class="hero-title">진료실의 질문에서, 세상의 답을 찾는 연구실로</h1>
     <p class="hero-lead">
@@ -1281,6 +1408,18 @@
         </div>
         <p class="guide-note"><strong>제출 서류</strong> — 2027년도 전일제(신규) 또는 부분제(신규) 지원서 워드파일 1종(기존 참여자는 지속 지원서). 전일제·부분제 모두 이메일 제출입니다.<br><strong>매년 변동</strong> — 보건산업진흥원 공고에 따라 일정이 달라질 수 있습니다(전년도 12월 공고 → 1월 지원 → 2월 선발 흐름). 서울대자체트랙(기초연구연수의)은 전일제 박사지원 사업 선발 종료 이후 <strong>2~3월 공고·지원, 3월 선발</strong>입니다.</p>
         <p class="guide-note"><strong>유의사항</strong> — 대학원 학위과정 지원 자격과 원서접수 기한을 반드시 미리 확인하세요(학위과정에 지원하지 못하거나 불합격되는 사례가 있습니다). 유사 사업과의 중복 참여는 불가하며, 최소 참여 기간 미충족·중도 포기 등은 사업단 회의를 거친 결정에 따라 조치합니다.</p>
+        <div class="doc-dl">
+          <div class="doc-dl-title">2027년도 공고 · 지원서 양식 바로 받기 (사업단 공식 원본)</div>
+          <div class="doc-dl-grid">
+            <a class="doc-btn primary" href="./docs/pstp-2027-application-fulltime-new.docx" download>전일제 신규 지원서 <span>DOCX · 148KB</span></a>
+            <a class="doc-btn primary" href="./docs/pstp-2027-application-parttime-new.docx" download>부분제 신규 지원서 <span>DOCX · 147KB</span></a>
+            <a class="doc-btn" href="./docs/pstp-2027-guide.hwp" download>2027년 신규 선발 안내문 <span>HWP · 66KB</span></a>
+            <a class="doc-btn" href="./docs/pstp-2027-poster.pdf" download>2027년 선발 포스터 <span>PDF · 2.8MB</span></a>
+            <a class="doc-btn" href="./docs/pstp-2027-application-fulltime-continuing.docx" download>전일제 지속 지원서 (기존 참여자) <span>DOCX · 32KB</span></a>
+            <a class="doc-btn" href="./docs/pstp-2027-application-parttime-continuing.docx" download>부분제 지속 지원서 (기존 참여자) <span>DOCX · 32KB</span></a>
+          </div>
+          <p class="guide-sub">지원서는 워드파일로 작성해 <strong>baeyj04@snu.ac.kr</strong>로 제출합니다(서류 마감 2027. 1. 8.(금) 16:00). 신규 지원자는 신규 지원서, 기존 참여자는 지속 지원서를 사용하세요.</p>
+        </div>
       </div>
     </div>
 
@@ -1313,6 +1452,49 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="selfcheck" id="selfcheck" aria-labelledby="scTitle">
+      <div class="sc-head">
+        <div class="ov-kicker">10초 자가진단 · 2027년도 신규 선발 기준</div>
+        <h3 id="scTitle">내가 지원 가능할까?</h3>
+        <p>현재 신분 · 희망 학위 · 희망 형태 · 기초분야 지도교수 확보 여부를 고르면 <strong>지원 가능 여부</strong>, <strong>추천 트랙</strong>, <strong>추천 커리어 타임라인</strong>, <strong>주의사항</strong>을 바로 알려 드려요.</p>
+      </div>
+      <div class="sc-groups">
+        <fieldset class="sc-group" data-sc-group="stage">
+          <legend>1 · 현재 신분</legend>
+          <div class="sc-opts">
+            <button type="button" class="sc-opt" data-sc="stage" data-val="student" aria-pressed="true">의대생 · 졸업예정</button>
+            <button type="button" class="sc-opt" data-sc="stage" data-val="intern" aria-pressed="false">인턴</button>
+            <button type="button" class="sc-opt" data-sc="stage" data-val="resident" aria-pressed="false">전공의</button>
+            <button type="button" class="sc-opt" data-sc="stage" data-val="fellow" aria-pressed="false">전임의 · 임상교수</button>
+          </div>
+        </fieldset>
+        <fieldset class="sc-group" data-sc-group="degree">
+          <legend>2 · 희망 학위</legend>
+          <div class="sc-opts">
+            <button type="button" class="sc-opt" data-sc="degree" data-val="master" aria-pressed="false">석사</button>
+            <button type="button" class="sc-opt" data-sc="degree" data-val="combined" aria-pressed="true">석박통합</button>
+            <button type="button" class="sc-opt" data-sc="degree" data-val="phd" aria-pressed="false">박사</button>
+            <button type="button" class="sc-opt danger" data-sc="degree" data-val="done" aria-pressed="false">박사수료</button>
+          </div>
+        </fieldset>
+        <fieldset class="sc-group" data-sc-group="mode">
+          <legend>3 · 희망 형태</legend>
+          <div class="sc-opts">
+            <button type="button" class="sc-opt" data-sc="mode" data-val="full" aria-pressed="true">전일제</button>
+            <button type="button" class="sc-opt" data-sc="mode" data-val="part" aria-pressed="false">부분제</button>
+          </div>
+        </fieldset>
+        <fieldset class="sc-group" data-sc-group="advisor">
+          <legend>4 · 기초분야 지도교수</legend>
+          <div class="sc-opts">
+            <button type="button" class="sc-opt" data-sc="advisor" data-val="yes" aria-pressed="true">확보 (또는 섭외 가능)</button>
+            <button type="button" class="sc-opt" data-sc="advisor" data-val="no" aria-pressed="false">아직 없음 · 공동지도교수 필요</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="sc-result" id="scResult" aria-live="polite"></div>
     </div>
 
     <div class="guide-contact">
@@ -1356,8 +1538,13 @@
     <button class="chip" data-cat="후보생" type="button">2027 후보생 <span class="chip-count" data-cat-count="후보생"></span></button>
     <button class="chip" data-cat="졸업선배" type="button">졸업 선배 · Phase 3 <span class="chip-count" data-cat-count="졸업선배"></span></button>
   </div>
+  <div class="chip-row-label">연구 키워드로 찾기</div>
+  <div class="chips kw-chips" id="keywordChips" role="group" aria-label="연구 키워드 필터"></div>
+  <div class="chip-row-label">진료과 · 기초 분야로 찾기</div>
+  <div class="chips dept-chips" id="deptChips" role="group" aria-label="진료과 · 기초 분야 필터"></div>
 
   <section class="explorer" id="explorer" aria-label="선배 검색 및 주제·지도교수 필터">
+    <span class="anchor-mark" id="advisors" aria-hidden="true"></span>
     <div class="search-row">
       <div class="search-box" role="search">
         <svg class="glyph search-icon" aria-hidden="true"><use href="#glyph-search"></use></svg>
@@ -1371,13 +1558,6 @@
       </select>
     </div>
     <div class="search-hint">여러 단어는 띄어 쓰면 모두 포함한 선배만 보여 드려요 · 지도교수 이름을 누르거나 드롭다운으로 그 교수님이 지도하는 선배만 모아 볼 수 있어요 · 지도교수 소속·전공분야(해부학, 생화학 등), 임상전공·직위(신경과, 조교수, 분당 등)까지 검색됩니다</div>
-    <div class="chips" id="themeChips">
-      <button class="chip active" data-theme="ALL">전체 보기</button>
-      <button class="chip" data-theme="BRAIN">뇌·신경·인지</button>
-      <button class="chip" data-theme="CANCER">암·면역·유전체</button>
-      <button class="chip" data-theme="AI">AI·의료기기·공학</button>
-      <button class="chip" data-theme="ORGAN">대사·오가노이드·혈관</button>
-    </div>
   </section>
 
   <div class="section-head" id="listSection">
@@ -1548,7 +1728,7 @@
 
 <script>
 window.initialData = {"links": {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSenTXhQ_sGPbkvL5yEqF-uPYahX87Ec3E-LZOuxHTF6Z0IZug/viewform", "photo_folder_url": "https://drive.google.com/drive/folders/1hDBvcH1L6OufFi5WQy3mHayHP8qDxDD-"}, "students": [{"advisor": "배상수", "advisorCo": "", "badge": "2027 신입·전일제 후보", "cat": "후보생", "clinical": "본교 의학과 4학년 (2027.2 졸업)", "email": "iate20pies@snu.ac.kr", "major": "의과학과 석박통합 · 2027.03 입학 예정", "name": "김형락", "note": "배상수 교수님 신입생 · 1월 의사 국시 후 Phase 2 지원서 제출 예정", "period": "2027.03~ 지원 예정", "photo": "", "topic": ""}, {"advisor": "김소영", "advisorCo": "", "badge": "2027 Phase 2 후보", "cat": "후보생", "clinical": "이비인후과 전임의", "email": "7B189@snuh.org", "major": "중개의학 박사 · 2026.03 입학 · 2학기 (부분제)", "name": "박경석", "note": "2027.1 통합워크숍 참관 신청 · Phase 2 지원 준비 중", "period": "2027 초 Phase 2 지원 예정", "photo": "", "topic": ""}, {"advisor": "장학(임상)", "advisorCo": "기초 공동지도교수 섭외 필요", "badge": "2027 부분제 문의", "cat": "후보생", "clinical": "성형외과 진료조교수", "email": "hj0713@snu.ac.kr", "major": "협동과정 줄기세포생물학 박사 · 입학 미상", "name": "조현준", "note": "기초분야 main/공동지도교수 요건 및 향후 전일제 전환 안내 완료", "period": "2027 부분제 지원 검토", "photo": "", "topic": ""}, {"advisor": "김동기(임상)", "advisorCo": "기초 공동지도교수 섭외 필요", "badge": "2027 부분제 문의", "cat": "후보생", "clinical": "신장내과 진료교수", "email": "lovetree0316@gmail.com", "major": "중개의학 박사과정 · 입학 미상", "name": "고알아", "note": "임상전공과 다른 기초분야 공동지도교수 필요 안내 완료", "period": "2027 부분제 지원 검토", "photo": "", "topic": ""}, {"advisor": "미정", "advisorCo": "", "badge": "2027/28 부분제 문의", "cat": "후보생", "clinical": "신경과 전공의 2년차 (군 미필)", "email": "yyss0128@naver.com", "major": "중개의학 박사 · 2027.09 입학 고려", "name": "장용수", "note": "예비합격자 협약 및 전문연구요원 제도 문의", "period": "2027.09 또는 2028.03 협약", "photo": "", "topic": ""}, {"advisor": "김혜영(기존)", "advisorCo": "", "badge": "2027 전일제 지원예정", "cat": "후보생", "clinical": "병리과 (전공의 지원사업 출신)", "email": "", "major": "미상", "name": "이기창", "note": "2026년도 사업단 시트 비고 기재", "period": "2027.03 전일제 지원예정", "photo": "", "topic": ""}, {"advisor": "미상", "advisorCo": "", "badge": "2027 전일제 지원예정", "cat": "후보생", "clinical": "미상", "email": "", "major": "미상", "name": "정종욱", "note": "2026년도 사업단 시트 비고 기재", "period": "2027.03 전일제 지원예정", "photo": "", "topic": ""}, {"advisor": "서영호", "advisorCo": "", "badge": "기초연수의·전일제(캠퍼스)", "cat": "기초연수의·기타", "clinical": "일반의", "email": "baroque0110@snu.ac.kr", "major": "의과학과 석박통합 · 2022.03 입학 · 10학기", "name": "김정호", "note": "서영호 교수실 전일제 대학원생 · 사업단 모임/워크숍 포괄 포함 대상", "period": "연수의 14~16기B (2023.03~2026.02)", "photo": "", "topic": "Hrd1-mediated ER-associated degradation controls AMPA receptor proteostasis and homeostatic synaptic scaling"}, {"advisor": "이숭덕", "advisorCo": "", "badge": "기초연구연수의 17기B", "cat": "기초연수의·기타", "clinical": "법의학", "email": "999mini999@naver.com", "major": "법의학 석박통합 · 2021.03 입학 · 수료", "name": "임소정", "note": "기초연구연수의 참여 중", "period": "2022.03 ~ 2027.02", "photo": "", "topic": ""}, {"advisor": "권오빈", "advisorCo": "", "badge": "기초연구연수의 17기B", "cat": "기초연수의·기타", "clinical": "-", "email": "gratefulmk@snu.ac.kr", "major": "의과학과 석박통합 · 2021.09 입학 · 10학기", "name": "신민경", "note": "2027.02 박사학위 취득 예정", "period": "2024.03 ~ 2027.02", "photo": "", "topic": ""}, {"advisor": "김현제", "advisorCo": "김동기(임상)", "badge": "전일제 7기", "cat": "전일제", "clinical": "내과 (전공의 3년차 수료)", "email": "jae3136@naver.com", "major": "중개의학 석박통합 · 2023.03 입학 · 8학기", "name": "오재익", "note": "SNU Award 전일제 우수상 · 군 전문연구요원 편입 문제 대응 중", "period": "2026.09 ~ 2030.02", "photo": "", "topic": "비소세포 폐 선암에서 EGFR 억제제에 따른 RNA 메틸화 프로파일의 변화 분석 및 메틸화 관련 약제를 통한 EGFR 억제제 저항성 극복"}, {"advisor": "최형진", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "voh@nate.com", "major": "의과학과 석박통합 · 2025.03 입학 · 4학기", "name": "이태성", "note": "MOTIVE Lab · 1~3차 워크숍 모두 참석", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "음식 인지·욕망·의사결정·행동 조절을 위한 뇌신경 활성 측정(Neuroimaging) 및 조작(Neuromodulation) 뇌과학 도구 개발과 기전 규명"}, {"advisor": "최형진", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "ahwangbo24@gmail.com", "major": "중개의학 박사 · 2025.09 입학 · 3학기", "name": "황보아름", "note": "MOTIVE Lab · 2027.02 리옹 국제뇌자극학회 참석 예정", "period": "2025.09 ~ 2029.02", "photo": "https://drive.google.com/thumbnail?id=1sosl_XYDwfYs7UNfmqdBhnghGj_OjUgf&sz=w400", "topic": "중추신경계 섭식회로 기반 비만 치료 타겟 발굴 및 치료효과 검증"}, {"advisor": "김종일", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "mhlee99@snu.ac.kr", "major": "의과학과 박사 · 2025.03 입학 · 4학기", "name": "이무혁", "note": "학석사 연계(21년 선발) · 1~3차 워크숍 모두 참석", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "한국인 뇌졸중 유전자 기반 위험 예측모형 개발 및 인구집단 예측가능성 검증"}, {"advisor": "박성준", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "comjingue@gmail.com", "major": "공대 바이오엔지니어링 박사 · 2025.09 입학 · 3학기", "name": "이진규", "note": "2026 성과교류회 포스터 발표자 추천", "period": "2025.09 ~ 2029.02", "photo": "", "topic": "고내구성 액체 금속 복합체 기반의 웨어러블 바이오센서 및 열-촉각 액추에이터 통합형 AI 기반 근골격계 재활 모니터링 시스템 연구"}, {"advisor": "이정찬", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "응급의학과", "email": "efu0211@snu.ac.kr", "major": "의공학과 박사 · 2023.09 입학 · 7학기", "name": "김상훈", "note": "", "period": "2025.03 ~ 2028.02", "photo": "", "topic": "병원 외부 환경에서의 감염 제어 기능을 갖춘 구급이송침상 개발 및 AI 기반 실시간 피드백 시스템 연구"}, {"advisor": "박정규", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "-", "email": "hosuk@snu.ac.kr", "major": "중개의학 박사 · 2024.03 입학 · 6학기 수료", "name": "김호수", "note": "SNU Award 전일제 우수상 · 2026 성과교류회 포스터 발표 추천", "period": "2025.03 ~ 2028.02", "photo": "", "topic": "대동맥혈관의 염증 발생 기전과 혈관 노화에 관한 세포 수준 면역학적 접근을 통한 인간 혈관 조직 오믹스 기법 연구"}, {"advisor": "이지연", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "신경외과", "email": "tae0728@snu.ac.kr", "major": "중개의학 석박통합 · 2024.03 입학 · 6학기 수료", "name": "박태환", "note": "SNU Award 전일제 우수상 · 2026 성과교류회 우수연구자 추천", "period": "2025.03 ~ 2029.02", "photo": "", "topic": "오가노이드를 이용한 방사선에 의한 뇌 발달장애 기전 탐색 및 응용"}, {"advisor": "최은영", "advisorCo": "", "badge": "전일제 6기", "cat": "전일제", "clinical": "가정의학과", "email": "glrhdo624@gmail.com", "major": "의과학과(면역학) 박사 · 2025.03 입학 · 4학기", "name": "유혜리", "note": "", "period": "2025.03 ~ 2029.02", "photo": "", "topic": "종양 미세환경 내 CD8+세포의 효율적 분화 및 항암 효능 강화를 위한 T대사신호 전달 통합 조절 기전 규명"}, {"advisor": "김정훈", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "안과", "email": "jhc042000@snu.ac.kr", "major": "의과학과 석박통합 · 2024.03 입학 · 6학기 수료", "name": "정현철", "note": "2026 성과교류회 우수연구자 추천 · 1~3차 워크숍 참석", "period": "2024.09 ~ 2028.08", "photo": "", "topic": "유전성 망막질환에서의 유전자 치료 표준 분석법 개발: X-linked Juvenile Retinoschisis(XLRS) 모델 연구"}, {"advisor": "최무림", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "외과", "email": "gentlecsr@naver.com", "major": "중개의학 석박통합 · 2024.03 입학 · 6학기 수료", "name": "최성령", "note": "", "period": "2024.03 ~ 2028.02", "photo": "", "topic": "분자 유전학적 프로파일링을 통한 소아 난치 장운동 장애 질환의 새로운 진단 및 분류법 개발과 병인 기전 규명"}, {"advisor": "이지연", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "신경외과", "email": "zzangn12@naver.com", "major": "중개의학 석박통합 · 2024.03 입학 · 6학기 수료", "name": "이원석", "note": "12/30(수) 17:00 박사 종심 예정 (최형진 교수님 심사위원)", "period": "2024.03 ~ 2027.02", "photo": "", "topic": "뇌/종양 오가노이드를 이용한 악성뇌종양 침습 모델 확립 및 침습 기전과 치료 타겟 탐색"}, {"advisor": "정진행", "advisorCo": "", "badge": "전일제 5기", "cat": "전일제", "clinical": "-", "email": "vvv66k@snu.ac.kr", "major": "중개의학 박사 · 2024.03 입학 · 6학기", "name": "김성진", "note": "학석사 연계사업 20년도 선발", "period": "2024.03 ~ 2028.02", "photo": "", "topic": "폐암의 공간 내 전파 (Spread through air space, STAS)를 통한 전이 기전 규명"}, {"advisor": "최진욱", "advisorCo": "", "badge": "전일제 4기", "cat": "전일제", "clinical": "-", "email": "luckypanda@snu.ac.kr", "major": "공대 협동과정 인공지능 · 2021.09 입학 · 11학기 수료", "name": "강봉균", "note": "", "period": "2023.03 ~ 2027.02", "photo": "", "topic": "전자의무기록 분석을 위한 멀티모달 학습 기반의 인공지능 모델 개발"}, {"advisor": "묵인희", "advisorCo": "", "badge": "전일제 4기", "cat": "전일제", "clinical": "-", "email": "hanjabs@hanmail.net", "major": "의과학과(생화학) 석박통합 · 2023.03 입학 · 8학기", "name": "송재훈", "note": "", "period": "2023.03 ~ 2029.02", "photo": "", "topic": "알츠하이머성 치매에서 산화적 스트레스에 의한 골지체 손상 연구"}, {"advisor": "김성완", "advisorCo": "", "badge": "전일제 5기 (수료/졸업)", "cat": "전일제", "clinical": "정형외과", "email": "gwgimm47@gmail.com", "major": "의공학 박사 · 2021.03 입학 · 2026.08 박사학위 취득", "name": "김근우", "note": "2026.08 박사학위 취득", "period": "2024.03 ~ 2026.08", "photo": "", "topic": "주변 연부조직의 손상을 방지하는 인공지능 골절삭 제어 기술 개발"}, {"advisor": "권성훈", "advisorCo": "", "badge": "전일제 5기 (참여종료)", "cat": "전일제", "clinical": "정형외과", "email": "skhoha@gmail.com", "major": "공대 바이오엔지니어링 박사 · 2021.09 입학 · 2026.08 박사학위 취득", "name": "김신", "note": "2026.08 박사학위 취득 · KHIDI DB 참여종료", "period": "2024.03 ~ 2026.08", "photo": "", "topic": "나노재료를 활용한 연부조직육종 표적 조영제 및 치료제 발굴"}, {"advisor": "김현제", "advisorCo": "김성민(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "신경과 2년차", "email": "ericohnstar@naver.com", "major": "중개의학 석박통합 · 2025.03 입학 · 4학기", "name": "온동석", "note": "SNU Award 부분제 우수상 · 2027 휴학/2028 전일제 지원 예정", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "다발성경화증에서 예후 예측 인자로서의 CD8 TEMRA 세포"}, {"advisor": "최형진", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 인턴/1년차(9월)", "email": "mattty0514@gmail.com", "major": "중개의학 석박통합 · 2025.09 입학 · 3학기", "name": "박준석", "note": "MOTIVE Lab", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "GLP-1 alters dopamine levels in mice and human brain at food cognition"}, {"advisor": "박정규", "advisorCo": "김윤준(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 3년차", "email": "sundotcom@snu.ac.kr", "major": "중개의학 석박통합 · 2025.03 입학 · 4학기", "name": "임경선", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "대사 이상 연관 지방간 질환 (MASLD) 및 지방간염 (MASH)에서 T 세포 역할 규명"}, {"advisor": "이정찬", "advisorCo": "김지형(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "정형외과 3년차", "email": "jaeminlee.1996@gmail.com", "major": "의료기기산업학과 석박통합 · 2024.03 입학 · 6학기", "name": "이재민", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "손목 CT 기반 표준 축 정의와 X선 정량지표 자동 산출 인공지능 개발"}, {"advisor": "강홍기", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "소아청소년과 임상전임강사", "email": "jangchris@snu.ac.kr", "major": "의공학과 박사 · 2024.09 입학 · 5학기", "name": "장원진", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "소아중환자실 환자에서 고밀도 표면 근전도를 이용한 도뇨관 제거 준비도 평가"}, {"advisor": "김종일", "advisorCo": "김동기(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 1년차", "email": "changyeonk@gmail.com", "major": "중개의학 석사 · 2025.03 입학 · 4학기", "name": "김창연", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "한국 신장 질환의 신조직검사 샘플의 Whole Genome Sequencing 분석을 통한 병인, 치료 반응성 평가 및 스크리닝 구축"}, {"advisor": "김종일", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "내과 1년차", "email": "jykahng13@gmail.com", "major": "중개의학 석사 · 2026.03 입학 · 2학기", "name": "강지예", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "정상 위점막, 위암 전구병변 및 위암의 공간·단일세포 전사체 분석을 통한 위암 발암 기전 규명"}, {"advisor": "이동헌", "advisorCo": "", "badge": "부분제 8기", "cat": "부분제", "clinical": "피부과 3년차", "email": "gutdoktor@naver.com", "major": "바이오엔지니어링 박사 · 2026.03 입학 · 2학기", "name": "김경훈", "note": "2027.09 전일제 진입 예정(미정)", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "안면 피부질환의 치료 반응 정량 평가를 위한 임상사진 기반 분석 기술 개발"}, {"advisor": "김혜영", "advisorCo": "정두현(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "병리과 1년차", "email": "dbsk8220@naver.com", "major": "중개의학 석박통합 · 2026.03 입학 · 2학기", "name": "조유나", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "여성 특이적 Xist 매개 XCL1–XCR1–cDC1 축이 폐암 면역미세환경에 미치는 영향"}, {"advisor": "강홍기", "advisorCo": "오병모(임상)", "badge": "부분제 8기", "cat": "부분제", "clinical": "재활의학과 1년차", "email": "squirtle7@naver.com", "major": "의공학 석박통합 · 2025.09 입학 · 3학기", "name": "유기찬", "note": "", "period": "2026.03 ~ 2028.02", "photo": "", "topic": "고밀도 표면 근전도 및 근육내 근전도를 활용한 뇌졸중 회복기 운동단위 발화 양상 분석 및 재활 예후 지표 개발"}, {"advisor": "김현제", "advisorCo": "", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "이비인후과 3년차", "email": "wnoh17@gmail.com", "major": "중개의학 석사 · 2025.03 입학 · 4학기", "name": "노원준", "note": "2028.03 전일제 진입 예정", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "소아 편도 및 아데노이드 조직의 알레르기 감작 여부에 따른 면역학적 특성 비교 연구"}, {"advisor": "김종일", "advisorCo": "김현경(임상)", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "진단검사의학과 4년차", "email": "leejuhyg@gmail.com", "major": "중개의학 박사 · 2025.03 입학 · 4학기", "name": "이주형", "note": "", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "본태성혈소판증가증과 전섬유화단계 일차성골수섬유증의 감별 진단을 위한 골수 조직에서의 공간 전사체 연구"}, {"advisor": "유성호", "advisorCo": "원재경(임상)", "badge": "부분제 7기", "cat": "부분제", "clinical": "병리과 2년차", "email": "daisy3570@naver.com", "major": "법의학 석박통합 · 2024.09 입학 · 5학기", "name": "홍민정", "note": "2028.03 전일제 진입 예정", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "EWSR1::BEND2 융합 신경교종의 임상병리학적 고찰"}, {"advisor": "박수경", "advisorCo": "이중엽(임상)", "badge": "부분제 (25.04~)", "cat": "부분제", "clinical": "예방의학과 2년차", "email": "tis0202@snu.ac.kr", "major": "종양생물학 석박통합 · 2024.09 입학 · 5학기", "name": "김태훈", "note": "", "period": "2025.04 ~ 2027.02", "photo": "", "topic": "기계학습 기반 공간모형을 활용한 한국의 암·만성질환 고위험지역 예측"}, {"advisor": "이형철", "advisorCo": "", "badge": "부분제 7기", "cat": "부분제", "clinical": "내과 1년차", "email": "veritaspie@gmail.com", "major": "의료정보학 석박통합 · 2025.09 입학 · 3학기", "name": "주태현", "note": "2029.03 전일제 진입 예정", "period": "2025.09 ~ 2027.08", "photo": "", "topic": "Riemann isometry regularization을 이용한 심전도 임베딩 학습 및 임베딩 활용 어플리케이션의 개발 및 평가"}, {"advisor": "최형진", "advisorCo": "", "badge": "부분제 (24.03~)", "cat": "부분제", "clinical": "가정의학과 임상전임강사", "email": "nhy9175@gmail.com", "major": "중개의학 석박통합 · 2024.03 입학 · 6학기", "name": "노현영", "note": "구로고대병원 가정의학과 전임의 · 1/13 연구계획서 심사", "period": "2024.03 ~ 2027.02", "photo": "", "topic": "경두개 직류 자극기의 식욕에 미치는 신경생리학 연구: 무작위, 위약 대조, 이중맹검, 평행 설계"}, {"advisor": "송진수", "advisorCo": "", "badge": "부분제 (자체선발 2기)", "cat": "부분제", "clinical": "내과 (사직)", "email": "dongwook.ntd@snu.ac.kr", "major": "휴먼시스템의학과 박사 · 2025.03 입학 · 4학기", "name": "김동욱", "note": "서울의대 자체선발", "period": "2026.03 ~ 2027.02", "photo": "", "topic": ""}]};
-window.ALUMNI_LIST = [{"name":"김진아","badge":"졸업 · 전일제 3기","clinical":"분당서울대학교병원 신경과 조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"김종일","period":"전공의 지원 1기(2019.09~2020.02) → 전일제 3기(2022.03~2025.08) → 박사후 4-2기(2026.05~2029.05)","field":"신경과 · ALS 질병모델 · iPSC·오가노이드","email":"neurojina@gmail.com","topic":"환자 유래 세포를 이용한 근위축성측삭경화증(ALS) 질병 모델 개발과 이를 활용한 병리 및 기능 분석 연구","note":"2026년 의사과학자 박사후연구지원사업 선정 · 분당서울대학교병원 신경과 조교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EA%B9%80%EC%A7%84%EC%95%84.jpg","advisorCo":""},{"name":"민영기","badge":"졸업 · 전일제 3기","clinical":"세브란스병원 신경과 진료교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"오석배","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 3기(2022.03~2025.08)","field":"신경과 · 신경병성 통증 · 신경-면역 축","email":"petior@snu.ac.kr","topic":"신경병성 통증 환자의 신경-면역 축 병인기전 규명을 통한 면역세포치료제 타겟 개발","note":"대한임상신경생리학회 젊은연구자상(2026) · 세브란스병원 신경과 진료교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%AF%BC%EC%98%81%EA%B8%B0.jpg","advisorCo":""},{"name":"이호경","badge":"졸업 · 전공의 3기","clinical":"분당서울대학교병원 소화기내과 조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"김동현","period":"전공의 지원 3기(2021.03~2022.02) → 부분제(2021.03~2022.02)","field":"소화기내과 · 위장관 미생물 · 위암 발생","email":"hokyung0327@naver.com","topic":"Gastric Microbiota Signatures in Gastric Carcinogenesis","note":"분당서울대학교병원 소화기내과 조교수(2024~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%9D%B4%ED%98%B8%EA%B2%BD.jpg","advisorCo":""},{"name":"문성지","badge":"졸업 · 전일제 2기","clinical":"성균관대학교 의과대학 사회의학교실 조교수","major":"종양생물학 박사 · 2025.08 학위취득","advisor":"김종일","period":"전공의 지원 2기(2020.03~2021.02) → 전일제 2기 후기(2021.09~2025.02)","field":"예방의학·역학 · 유전체 · 암 예방","email":"sungjimoon@skku.edu","topic":"폐암 고위험군에서의 화학적 암 예방 연구: 레닌-안지오텐신 시스템 작용 약제를 중심으로","note":"성균관대학교 의과대학 사회의학교실 조교수(2025.09~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%AC%B8%EC%84%B1%EC%A7%80.jpg","advisorCo":""},{"name":"박한글","badge":"졸업 · 전공의 3기","clinical":"서울대학교병원 신경외과 진료조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"최무림","period":"전공의 지원 3기(2021.03~2023.02)","field":"신경외과 · 척추·척수 · 최소침습 척추수술","email":"","topic":"","note":"서울대학교병원 신경외과 진료조교수(2025.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%ED%95%9C%EA%B8%80.jpg","advisorCo":""},{"name":"최동현","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 응급의학과 교수","major":"의공학 박사 · 2025.02 학위취득","advisor":"김성완","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 3기(2022.03~2025.02)","field":"응급의학 · 의료 AI · 심정지 소생","email":"donghyun369@naver.com","topic":"응급실에서 균혈증 예측 머신러닝 모형의 개발, 임상 적용 및 평가","note":"서울대학교병원 응급의학과 교수 · 응급 AI 연구","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"김진영","badge":"졸업 · 전공의 2기","clinical":"분당서울대학교병원 혈액종양내과 조교수","major":"중개의학 박사 · 2024.08 학위취득","advisor":"이원우","period":"전공의 지원 2기(2020.03~2021.02) → 부분제(2020.03~2021.02)","field":"혈액종양내과 · 폐암 · 항암면역","email":"lisakjy@gmail.com","topic":"PARP (Poly(ADP-ribose) polymerase) 억제제가 T 세포 증식과 기능에 미치는 영향","note":"분당서울대학교병원 혈액종양내과 조교수(2026~)","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"조혜민","badge":"졸업 · 전공의 3기","clinical":"차의과학대학교 분당차병원 소화기내과 임상조교수","major":"중개의학 박사 · 2024.08 학위취득","advisor":"이중엽","period":"전공의 지원 3기(2021.03~2023.02) → 부분제(2021.03~2023.02)","field":"소화기내과 · 대장질환 · 보건의료 빅데이터","email":"hyemin135@naver.com","topic":"보건 의료 빅데이터 및 병원 CDM 자료를 이용한 소화기암 위험인자 분석 연구","note":"2026 APDW 'Poster of Distinction' 수상 · 분당차병원 소화기내과 임상조교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A1%B0%ED%98%9C%EB%AF%BC.jpg","advisorCo":""},{"name":"김재력","badge":"졸업 · 전일제 1기","clinical":"삼성서울병원 진단검사의학과 조교수","major":"의과학 박사 · 2024.02 학위취득","advisor":"김종일","period":"기초연구연수의 9기(2019.03~2022.02) → 전일제 1기(2020.09~2023.12)","field":"진단검사의학 · 액체생검 · 차세대 염기서열","email":"jrkim9607@snu.ac.kr","topic":"오가노이드의 세포유리 DNA의 분절화 패턴 분석을 통한 세포유리 DNA 및 염색체 외 원형 DNA의 생성기전 규명 및 액체생검","note":"삼성서울병원 진단검사의학과 조교수(2026.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EA%B9%80%EC%9E%AC%EB%A0%A5.jpg","advisorCo":""},{"name":"박세훈","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 신장내과 조교수","major":"의과학 박사 · 2023.02 학위취득","advisor":"김연수","period":"전일제 3기(2022.03~2023.02) · 의과학과 의사과학자 과정","field":"신장내과 · 사구체신염 · 신장이식","email":"mailofsehoon@gmail.com","topic":"사구체신염 신장조직 전사체 프로파일링을 통한 질환 특이적 바이오마커 발굴","note":"서울대학교병원 신장내과 조교수(2023.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%EC%84%B8%ED%9B%88.jpg","advisorCo":""},{"name":"김세희","badge":"졸업 · 기초연수의 8기","clinical":"삼성서울병원 병리과 진료조교수","major":"병리학 박사 · 2023.02 학위취득","advisor":"정두현","period":"기초연구연수의 8기(2018.03~2021.02)","field":"병리학 · 폐암·림프종 · 종양 미세환경","email":"","topic":"폐암·림프종 종양 미세환경의 공간 전사체·면역지표 분석","note":"삼성서울병원 병리과 진료조교수(2026.03~) · 고려대 구로병원 조교수(2023.08~2026.02)","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"최재용","badge":"졸업 · 기초연수의 6기","clinical":"강원대학교 의과대학 교수","major":"의과학 박사 · 2023.02 학위취득","advisor":"김종일","period":"기초연구연수의 6기(2016.03~2019.02) → 박사후 2-1기(2023.11~2025.02)","field":"유전체학 · 단일세포 전사체 · 롱리드 시퀀싱","email":"","topic":"단일세포 전사체에 대한 롱리드 시퀀싱을 통한 단일 세포의 돌연변이 검출 및 암의 유전적 이질성에 대한 다중 오믹스 분석","note":"2025.03 강원대학교 의과대학 교수 임용","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%B5%9C%EC%9E%AC%EC%9A%A9.jpg","advisorCo":""},{"name":"류승원","badge":"졸업 · 전일제 1기","clinical":"가천대학교 의과대학 의예과 조교수","major":"면역학 박사 · 2022.08 학위취득","advisor":"김혜영","period":"기초연구연수의 7기(2017.03~2020.02) → 전일제 1기(2020.09~2022.08)","field":"면역학 · 선천면역 · 신장면역","email":"swryu@gachon.ac.kr","topic":"선천면역세포 조절을 통한 루푸스 신염의 치료 전략 개발","note":"가천대학교 의과대학 의예과 조교수(2022~) · 중개면역학연구실","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%A5%98%EC%8A%B9%EC%9B%90.jpg","advisorCo":""},{"name":"전영글","badge":"졸업 · 전일제 1기","clinical":"서울대학교 의과대학 의학연구원 연구전담교수","major":"생리학 박사 · 2022.02 학위취득","advisor":"김성준","period":"기초연구연수의 6기(2016.03~2019.02) → 전일제 1기(2020.09~2021.12) → 박사후 1-2기(2023.05~2026.04)","field":"생리학 · 이온통로 · 심장 전기생리","email":"ripenjeon@snu.ac.kr","topic":"폐동맥 고혈압성 우심부전 병태생리 연구와 신규 치료표적 발굴","note":"한국연구재단 한우물파기 기초연구 선정(2024) · 서울대 의학연구원 연구전담교수","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"진선필","badge":"졸업 · 기초연수의 2기","clinical":"서울대학교병원 피부과 교수","major":"의학 박사 · 2018.02 학위취득","advisor":"정진호","period":"기초연구연수의 2기(2012.03~2015.02) → 박사후 1-1기(2022.11~2025.10)","field":"피부과 · 자가면역 물집질환 · 피부 면역","email":"","topic":"자가면역성 물집질환의 공간전사체 오믹스와 세포·동물 실험을 통한 기전 및 치료 타겟 발굴","note":"미국 NIH 박사후연구원(2019~2022) → 서울대학교병원 피부과 교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A7%84%EC%84%A0%ED%95%84.jpg","advisorCo":""},{"name":"이한재","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 피부과 전임의","major":"중개의학 박사 · 2025.02 학위취득","advisor":"김종일","period":"전공의 지원 2기(2021.03~2022.02) → 부분제(2021.03~2022.02) → 전일제 3기(2022.03~2025.02) → 박사후 4-2기(2026.05~2029.05)","field":"피부과학 · 단일세포 전사체 · 피부 발생","email":"hanjaelee1@gmail.com","topic":"Discovering transcription factors that govern postnatal epigenetic remodeling","note":"서울대학교병원 피부과 전임의 · 2026년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%9D%B4%ED%95%9C%EC%9E%AC.jpg","advisorCo":""},{"name":"홍상빈","badge":"졸업 · 전일제 2기","clinical":"서울대학교병원 신경과 임상유전체 전임의","major":"중개의학 박사 · 2024.02 학위취득","advisor":"한범","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 2기(2021.04~2023.02) → 박사후 5-1기(2026.11~2029.11)","field":"신경과 · 임상유전체 · 질병 위험도 예측","email":"hong.sangbin@gmail.com","topic":"유전체 데이터를 활용하여 더 정확한 질병 위험도 예측 및 진단을 위한 새로운 알고리즘 개발","note":"서울대학교병원 신경과 임상유전체 전임의 · 2026년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"박영준","badge":"졸업 · 전일제 2기","clinical":"서울대학교병원 가정의학과 전임의","major":"중개의학 박사 · 2025.02 학위취득","advisor":"김종일","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 2기(2021.04~2025.02)","field":"가정의학 · 대사증후군 · GWAS","email":"parkyoung4859@hanmail.net","topic":"한국인 대사증후군 환자의 전장유전체연관분석(GWAS)을 통한 다양한 유전자 변이의 발견","note":"서울대학교병원 가정의학과 전임의","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%EC%98%81%EC%A4%80.jpg","advisorCo":""},{"name":"이석재","badge":"졸업 · 전일제 2기","clinical":"분당서울대학교병원 안과 진료전문의","major":"의과학 박사 · 2023.02 학위취득","advisor":"김정훈","period":"기초연구연수의 8기(2018.03~2021.02) → 전일제 2기(2021.04~2023.02)","field":"안과 · 망막 · 미세아교세포","email":"bonheur0809@gmail.com","topic":"미세아교세포 분극화 조절을 통한 당뇨망막병증 황반부종 극복 연구","note":"분당서울대학교병원 안과 진료전문의","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"김진성","badge":"졸업 · 전일제 1기","clinical":"UC San Francisco 박사후연구원","major":"생리학 박사 · 2023.02 학위취득","advisor":"전주홍","period":"기초연구연수의 8기(2018.03~2021.02) → 전일제 1기(2020.09~2022.12)","field":"생리학 · 다낭신 · 뇌동맥류","email":"jinsung_kim@snu.ac.kr","topic":"PKD1/PKD2의 전기생리학적 기능규명을 바탕으로 한 상염색체우성다낭신 특이적 뇌동맥류 발병기전에 관한 연구","note":"UCSF 박사후연구원 (Molecular Electron Microscopy)","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"안규식","badge":"졸업 · 전일제 2기","clinical":"서울대학교 의학연구원(생화학) 박사후연구원","major":"생화학 박사 · 2025.02 학위취득","advisor":"묵인희","period":"전일제 2기(2021.04~2025.02) → 박사후 4-1기(2025.11~2028.10)","field":"생화학 · 알츠하이머 · 장-신경-뇌 축","email":"2001ahn@snu.ac.kr","topic":"개인 맞춤형 장기칩을 이용한 알츠하이머병의 장-신경-뇌 축 기전 연구","note":"서울대학교 의학연구원 생화학교실 박사후연구원 · 2025년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"조신영","badge":"졸업 · 전공의 5기","clinical":"국립소방병원 가정의학과 교수 · 건강증진센터장","major":"예방의학 박사 · 2025.08 학위취득","advisor":"이중엽","period":"전공의 지원 5기(2023.03~2024.02) → 부분제(2023.03~2024.02)","field":"가정의학 · 예방의학 · 근감소성 비만","email":"sinyoungch@naver.com","topic":"한국인의 근감소성 비만이 암 발생 및 사망에 미치는 영향","note":"국립소방병원 건강증진센터장 · 가정의학과","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A1%B0%EC%8B%A0%EC%98%81.jpg","advisorCo":""}];
+window.ALUMNI_LIST = [{"name":"김진아","badge":"졸업 · 전일제 3기","clinical":"분당서울대학교병원 신경과 조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"김종일","period":"전공의 지원 1기(2019.09~2020.02) → 전일제 3기(2022.03~2025.08) → 박사후 4-2기(2026.05~2029.05)","field":"신경과 · ALS 질병모델 · iPSC·오가노이드","email":"neurojina@gmail.com","topic":"환자 유래 세포를 이용한 근위축성측삭경화증(ALS) 질병 모델 개발과 이를 활용한 병리 및 기능 분석 연구","note":"2026년 의사과학자 박사후연구지원사업 선정 · 분당서울대학교병원 신경과 조교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EA%B9%80%EC%A7%84%EC%95%84.jpg","advisorCo":""},{"name":"민영기","badge":"졸업 · 전일제 3기","clinical":"세브란스병원 신경과 진료교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"오석배","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 3기(2022.03~2025.08)","field":"신경과 · 신경병성 통증 · 신경-면역 축","email":"petior@snu.ac.kr","topic":"신경병성 통증 환자의 신경-면역 축 병인기전 규명을 통한 면역세포치료제 타겟 개발","note":"대한임상신경생리학회 젊은연구자상(2026) · 세브란스병원 신경과 진료교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%AF%BC%EC%98%81%EA%B8%B0.jpg","advisorCo":""},{"name":"이호경","badge":"졸업 · 전공의 3기","clinical":"분당서울대학교병원 소화기내과 조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"김동현","period":"전공의 지원 3기(2021.03~2022.02) → 부분제(2021.03~2022.02)","field":"소화기내과 · 위장관 미생물 · 위암 발생","email":"hokyung0327@naver.com","topic":"Gastric Microbiota Signatures in Gastric Carcinogenesis","note":"분당서울대학교병원 소화기내과 조교수(2024~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%9D%B4%ED%98%B8%EA%B2%BD.jpg","advisorCo":""},{"name":"문성지","badge":"졸업 · 전일제 2기","clinical":"성균관대학교 의과대학 사회의학교실 조교수","major":"종양생물학 박사 · 2025.08 학위취득","advisor":"김종일","period":"전공의 지원 2기(2020.03~2021.02) → 전일제 2기 후기(2021.09~2025.02)","field":"예방의학·역학 · 유전체 · 암 예방","email":"sungjimoon@skku.edu","topic":"폐암 고위험군에서의 화학적 암 예방 연구: 레닌-안지오텐신 시스템 작용 약제를 중심으로","note":"성균관대학교 의과대학 사회의학교실 조교수(2025.09~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%AC%B8%EC%84%B1%EC%A7%80.jpg","advisorCo":""},{"name":"박한글","badge":"졸업 · 전공의 3기","clinical":"서울대학교병원 신경외과 진료조교수","major":"중개의학 박사 · 2025.08 학위취득","advisor":"최무림","period":"전공의 지원 3기(2021.03~2023.02)","field":"신경외과 · 척추·척수 · 최소침습 척추수술","email":"","topic":"","note":"서울대학교병원 신경외과 진료조교수(2025.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%ED%95%9C%EA%B8%80.jpg","advisorCo":""},{"name":"최동현","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 응급의학과 교수","major":"의공학 박사 · 2025.02 학위취득","advisor":"김성완","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 3기(2022.03~2025.02)","field":"응급의학 · 의료 AI · 심정지 소생","email":"donghyun369@naver.com","topic":"응급실에서 균혈증 예측 머신러닝 모형의 개발, 임상 적용 및 평가","note":"서울대학교병원 응급의학과 교수 · 응급 AI 연구","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"김진영","badge":"졸업 · 전공의 2기","clinical":"분당서울대학교병원 혈액종양내과 조교수","major":"중개의학 박사 · 2024.08 학위취득","advisor":"이원우","period":"전공의 지원 2기(2020.03~2021.02) → 부분제(2020.03~2021.02)","field":"혈액종양내과 · 폐암 · 항암면역","email":"lisakjy@gmail.com","topic":"PARP (Poly(ADP-ribose) polymerase) 억제제가 T 세포 증식과 기능에 미치는 영향","note":"분당서울대학교병원 혈액종양내과 조교수(2026~)","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"조혜민","badge":"졸업 · 전공의 3기","clinical":"차의과학대학교 분당차병원 소화기내과 임상조교수","major":"중개의학 박사 · 2024.08 학위취득","advisor":"이중엽","period":"전공의 지원 3기(2021.03~2023.02) → 부분제(2021.03~2023.02)","field":"소화기내과 · 대장질환 · 보건의료 빅데이터","email":"hyemin135@naver.com","topic":"보건 의료 빅데이터 및 병원 CDM 자료를 이용한 소화기암 위험인자 분석 연구","note":"2026 APDW 'Poster of Distinction' 수상 · 분당차병원 소화기내과 임상조교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A1%B0%ED%98%9C%EB%AF%BC.jpg","advisorCo":""},{"name":"김재력","badge":"졸업 · 전일제 1기","clinical":"삼성서울병원 진단검사의학과 조교수","major":"의과학 박사 · 2024.02 학위취득","advisor":"김종일","period":"기초연구연수의 9기(2019.03~2022.02) → 전일제 1기(2020.09~2023.12)","field":"진단검사의학 · 액체생검 · 차세대 염기서열","email":"jrkim9607@snu.ac.kr","topic":"오가노이드의 세포유리 DNA의 분절화 패턴 분석을 통한 세포유리 DNA 및 염색체 외 원형 DNA의 생성기전 규명 및 액체생검","note":"삼성서울병원 진단검사의학과 조교수(2026.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EA%B9%80%EC%9E%AC%EB%A0%A5.jpg","advisorCo":""},{"name":"박세훈","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 신장내과 조교수","major":"의과학 박사 · 2023.02 학위취득","advisor":"김연수","period":"전일제 3기(2022.03~2023.02) · 의과학과 의사과학자 과정","field":"신장내과 · 사구체신염 · 신장이식","email":"mailofsehoon@gmail.com","topic":"사구체신염 신장조직 전사체 프로파일링을 통한 질환 특이적 바이오마커 발굴","note":"서울대학교병원 신장내과 조교수(2023.03~)","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%EC%84%B8%ED%9B%88.jpg","advisorCo":""},{"name":"김세희","badge":"졸업 · 기초연수의 8기","clinical":"삼성서울병원 병리과 진료조교수","major":"병리학 박사 · 2023.02 학위취득","advisor":"정두현","period":"기초연구연수의 8기(2018.03~2021.02)","field":"병리학 · 폐암·림프종 · 종양 미세환경","email":"","topic":"폐암·림프종 종양 미세환경의 공간 전사체·면역지표 분석","note":"삼성서울병원 병리과 진료조교수(2026.03~) · 고려대 구로병원 조교수(2023.08~2026.02)","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"최재용","badge":"졸업 · 기초연수의 6기","clinical":"강원대학교 의과대학 교수","major":"의과학 박사 · 2023.02 학위취득","advisor":"김종일","period":"기초연구연수의 6기(2016.03~2019.02) → 박사후 2-1기(2023.11~2025.02)","field":"유전체학 · 단일세포 전사체 · 롱리드 시퀀싱","email":"","topic":"단일세포 전사체에 대한 롱리드 시퀀싱을 통한 단일 세포의 돌연변이 검출 및 암의 유전적 이질성에 대한 다중 오믹스 분석","note":"2025.03 강원대학교 의과대학 교수 임용","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%B5%9C%EC%9E%AC%EC%9A%A9.jpg","advisorCo":""},{"name":"류승원","badge":"졸업 · 전일제 1기","clinical":"가천대학교 의과대학 의예과 조교수","major":"면역학 박사 · 2022.08 학위취득","advisor":"김혜영","period":"기초연구연수의 7기(2017.03~2020.02) → 전일제 1기(2020.09~2022.08)","field":"면역학 · 선천면역 · 신장면역","email":"swryu@gachon.ac.kr","topic":"선천면역세포 조절을 통한 루푸스 신염의 치료 전략 개발","note":"가천대학교 의과대학 의예과 조교수(2022~) · 중개면역학연구실","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%A5%98%EC%8A%B9%EC%9B%90.jpg","advisorCo":""},{"name":"전영글","badge":"졸업 · 전일제 1기","clinical":"서울대학교 의과대학 의학연구원 연구전담교수","major":"생리학 박사 · 2022.02 학위취득","advisor":"김성준","period":"기초연구연수의 6기(2016.03~2019.02) → 전일제 1기(2020.09~2021.12) → 박사후 1-2기(2023.05~2026.04)","field":"생리학 · 이온통로 · 심장 전기생리","email":"ripenjeon@snu.ac.kr","topic":"폐동맥 고혈압성 우심부전 병태생리 연구와 신규 치료표적 발굴","note":"한국연구재단 한우물파기 기초연구 선정(2024) · 서울대 의학연구원 연구전담교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A0%84%EC%98%81%EA%B8%80.jpg","advisorCo":""},{"name":"진선필","badge":"졸업 · 기초연수의 2기","clinical":"서울대학교병원 피부과 교수","major":"의학 박사 · 2018.02 학위취득","advisor":"정진호","period":"기초연구연수의 2기(2012.03~2015.02) → 박사후 1-1기(2022.11~2025.10)","field":"피부과 · 자가면역 물집질환 · 피부 면역","email":"","topic":"자가면역성 물집질환의 공간전사체 오믹스와 세포·동물 실험을 통한 기전 및 치료 타겟 발굴","note":"미국 NIH 박사후연구원(2019~2022) → 서울대학교병원 피부과 교수","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A7%84%EC%84%A0%ED%95%84.jpg","advisorCo":""},{"name":"이한재","badge":"졸업 · 전일제 3기","clinical":"서울대학교병원 피부과 전임의","major":"중개의학 박사 · 2025.02 학위취득","advisor":"김종일","period":"전공의 지원 2기(2021.03~2022.02) → 부분제(2021.03~2022.02) → 전일제 3기(2022.03~2025.02) → 박사후 4-2기(2026.05~2029.05)","field":"피부과학 · 단일세포 전사체 · 피부 발생","email":"hanjaelee1@gmail.com","topic":"Discovering transcription factors that govern postnatal epigenetic remodeling","note":"서울대학교병원 피부과 전임의 · 2026년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%9D%B4%ED%95%9C%EC%9E%AC.jpg","advisorCo":""},{"name":"홍상빈","badge":"졸업 · 전일제 2기","clinical":"서울대학교병원 신경과 임상유전체 전임의","major":"중개의학 박사 · 2024.02 학위취득","advisor":"한범","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 2기(2021.04~2023.02) → 박사후 5-1기(2026.11~2029.11)","field":"신경과 · 임상유전체 · 질병 위험도 예측","email":"hong.sangbin@gmail.com","topic":"유전체 데이터를 활용하여 더 정확한 질병 위험도 예측 및 진단을 위한 새로운 알고리즘 개발","note":"서울대학교병원 신경과 임상유전체 전임의 · 2026년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"박영준","badge":"졸업 · 전일제 2기","clinical":"서울대학교병원 가정의학과 전임의","major":"중개의학 박사 · 2025.02 학위취득","advisor":"김종일","period":"전공의 지원 1기(2019.09~2021.02) → 부분제(2019.09~2021.02) → 전일제 2기(2021.04~2025.02)","field":"가정의학 · 대사증후군 · GWAS","email":"parkyoung4859@hanmail.net","topic":"한국인 대사증후군 환자의 전장유전체연관분석(GWAS)을 통한 다양한 유전자 변이의 발견","note":"서울대학교병원 가정의학과 전임의","cat":"졸업선배","alum":true,"photo":"./alumni/%EB%B0%95%EC%98%81%EC%A4%80.jpg","advisorCo":""},{"name":"이석재","badge":"졸업 · 전일제 2기","clinical":"분당서울대학교병원 안과 진료전문의","major":"의과학 박사 · 2023.02 학위취득","advisor":"김정훈","period":"기초연구연수의 8기(2018.03~2021.02) → 전일제 2기(2021.04~2023.02)","field":"안과 · 망막 · 미세아교세포","email":"bonheur0809@gmail.com","topic":"미세아교세포 분극화 조절을 통한 당뇨망막병증 황반부종 극복 연구","note":"분당서울대학교병원 안과 진료전문의","cat":"졸업선배","alum":true,"photo":"","advisorCo":""},{"name":"김진성","badge":"졸업 · 전일제 1기","clinical":"UC San Francisco 박사후연구원","major":"생리학 박사 · 2023.02 학위취득","advisor":"전주홍","period":"기초연구연수의 8기(2018.03~2021.02) → 전일제 1기(2020.09~2022.12)","field":"생리학 · 다낭신 · 뇌동맥류","email":"jinsung_kim@snu.ac.kr","topic":"PKD1/PKD2의 전기생리학적 기능규명을 바탕으로 한 상염색체우성다낭신 특이적 뇌동맥류 발병기전에 관한 연구","note":"UCSF 박사후연구원 (Molecular Electron Microscopy)","cat":"졸업선배","alum":true,"photo":"./alumni/%EA%B9%80%EC%A7%84%EC%84%B1.jpg","advisorCo":""},{"name":"안규식","badge":"졸업 · 전일제 2기","clinical":"서울대학교 의학연구원(생화학) 박사후연구원","major":"생화학 박사 · 2025.02 학위취득","advisor":"묵인희","period":"전일제 2기(2021.04~2025.02) → 박사후 4-1기(2025.11~2028.10)","field":"생화학 · 알츠하이머 · 장-신경-뇌 축","email":"2001ahn@snu.ac.kr","topic":"개인 맞춤형 장기칩을 이용한 알츠하이머병의 장-신경-뇌 축 기전 연구","note":"서울대학교 의학연구원 생화학교실 박사후연구원 · 2025년 의사과학자 박사후연구지원사업 선정","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%95%88%EA%B7%9C%EC%8B%9D.jpg","advisorCo":""},{"name":"조신영","badge":"졸업 · 전공의 5기","clinical":"국립소방병원 가정의학과 교수 · 건강증진센터장","major":"예방의학 박사 · 2025.08 학위취득","advisor":"이중엽","period":"전공의 지원 5기(2023.03~2024.02) → 부분제(2023.03~2024.02)","field":"가정의학 · 예방의학 · 근감소성 비만","email":"sinyoungch@naver.com","topic":"한국인의 근감소성 비만이 암 발생 및 사망에 미치는 영향","note":"국립소방병원 건강증진센터장 · 가정의학과","cat":"졸업선배","alum":true,"photo":"./alumni/%EC%A1%B0%EC%8B%A0%EC%98%81.jpg","advisorCo":""}];
 window.onSheetLoaded = function(res) {
   try {
     if (!res || !res.table || !Array.isArray(res.table.rows)) return;
@@ -1591,6 +1771,7 @@ let STUDENTS = (initial.students || []).concat(window.ALUMNI_LIST || []);
 let currentTrack = "ALL";   /* "ALL" | "기초" | "전문의" */
 let currentCat = "전체";
 let currentTheme = "ALL";
+let currentDept = "전체";
 let currentAdvisor = "";
 let searchQuery = "";
 let askTarget = null;
@@ -1600,13 +1781,28 @@ if (initial.links) {
   if (initial.links.photo_folder_url) document.getElementById("linkPhoto").href = initial.links.photo_folder_url;
 }
 
+/* 연구 키워드 필터 — 66명(졸업 선배 포함)의 연구주제·분야·임상전공·비고를 실제 분포에 맞춰 묶음 */
 const THEME_KEYWORDS = {
-  BRAIN: ["뇌", "신경", "시냅스", "섭식", "치매", "알츠하이머", "식욕", "도파민", "glp-1", "ampa", "다발성경화증", "신경교종", "뇌졸중", "뇌종양"],
-  CANCER: ["암", "종양", "면역", "유전", "wgs", "전사체", "폐암", "위암", "육종", "t 세포", "cd8", "메틸화"],
-  AI: ["인공지능", "ai", "바이오센서", "액추에이터", "근전도", "임베딩", "멀티모달", "x선", "의료기기", "웨어러블", "기계학습", "영상"],
-  ORGAN: ["오가노이드", "지방간", "신장", "혈관", "대동맥", "장운동", "망막", "피부", "뼈", "골수"]
+  AI: ["인공지능", "의료 ai", "의료ai", " ai ", "머신러닝", "기계학습", "딥러닝", "멀티모달", "임베딩", "의료영상", "영상처리", "데이터사이언스", "디지털", "바이오센서", "웨어러블", "근전도", "의료기기", "전자의무기록", "의료정보", "액추에이터", "엑스선", "x선", "센서", "빅데이터", "모니터링", "헬스케어"],
+  BRAIN: ["뇌", "신경", "시냅스", "알츠하이머", "치매", "섭식", "식욕", "도파민", "뇌졸중", "뇌종양", "신경교종", "다발성경화증", "신경병성", "파킨슨", "인지", "우울", "중독", "시상하부", "편도", "glp-1", "ampa", "청각", "후각"],
+  IMMUNE: ["암", "종양", "면역", "t세포", "t 세포", "cd8", "폐암", "위암", "육종", "림프종", "항암", "염증", "자가면역", "오가노이드", "미세환경", "전이", "crispr", "유전자치료"],
+  GENOME: ["유전체", "유전", "오믹스", "전사체", "단일세포", "시퀀싱", "wgs", "gwas", "생물정보", "유전자", "rna", "메틸화", "염기서열", "액체생검", "세포유리"],
+  METAB: ["대사", "비만", "당뇨", "지방간", "인슐린", "식이", "섭식", "에너지", "지질", "신장", "사구체", "콩팥", "이식", "내분비", "호르몬", "대사증후군"],
+  CARDIO: ["심장", "혈관", "동맥", "대동맥", "심정지", "심전도", "심부전", "고혈압", "혈전", "혈소판", "골수", "부정맥", "혈액", "빈혈"],
+  SENSORY: ["피부", "안과", "망막", "황반", "백내장", "이비인후", "편도", "아데노이드", "청각", "성형"],
+  MSK: ["골절", "정형", "근골격", "재활", "근전도", "운동단위", "구급", "척추", "척수", "관절", "뼈", "골종양", "손목"]
 };
-const THEME_LABELS = { ALL: "전체", BRAIN: "뇌·신경·인지", CANCER: "암·면역·유전체", AI: "AI·의료기기·공학", ORGAN: "대사·오가노이드·혈관" };
+const THEME_LABELS = { ALL: "전체", AI: "AI·디지털헬스", BRAIN: "뇌·신경", IMMUNE: "종양·면역", GENOME: "유전체·오믹스", METAB: "대사·내분비", CARDIO: "심혈관·혈관", SENSORY: "피부·안과·이비인후", MSK: "근골격·재활" };
+const THEME_ORDER = ["ALL", "AI", "BRAIN", "IMMUNE", "GENOME", "METAB", "CARDIO", "SENSORY", "MSK"];
+/* 진료과 · 기초 분야 필터 칩 */
+const DEPT_ORDER = ["전체", "기초", "내과", "신경과", "병리과", "가정의학과", "신경외과", "정형외과", "피부과", "안과", "이비인후과", "응급의학과", "진단검사의학과", "예방의학과", "소아청소년과", "재활의학과", "외과", "성형외과"];
+const DEPT_LABELS = { "전체": "전체", "기초": "기초(진료과 없음)" };
+const DEPT_SYNONYM = { "피부과학": "피부과", "가정의학": "가정의학과", "예방의학": "예방의학과", "응급의학": "응급의학과", "진단검사의학": "진단검사의학과", "병리학": "병리과" };
+function deptOf(s) {
+  const d = clinicalDeptOf(s);
+  if (!d) return "기초";
+  return DEPT_SYNONYM[d] || d;
+}
 const TRACK_SHORT = { "기초": "기초 의사과학자 track", "전문의": "전문의 의사과학자 track" };
 const TRACK_FULL = { "기초": "Track 01 · 기초 의사과학자 track", "전문의": "Track 02 · 전문의 의사과학자 track" };
 const TRACK_BREAK_ORDER = ["전일제", "부분제", "기초연수의·기타", "후보생", "졸업선배"];
@@ -1671,6 +1867,31 @@ function updateCounts() {
     const btn = el.closest(".chip");
     if (btn) btn.classList.toggle("zero", n === 0);
   });
+  document.querySelectorAll("[data-theme-count]").forEach(el => {
+    const k = el.dataset.themeCount;
+    const n = k === "ALL" ? scope.length : scope.filter(s => matchesTheme(s, k)).length;
+    el.textContent = n + "명";
+    const btn = el.closest(".chip");
+    if (btn) btn.classList.toggle("zero", n === 0);
+  });
+  document.querySelectorAll("[data-dept-count]").forEach(el => {
+    const d = el.dataset.deptCount;
+    const n = d === "전체" ? scope.length : scope.filter(s => deptOf(s) === d).length;
+    el.textContent = n + "명";
+    const btn = el.closest(".chip");
+    if (btn) btn.classList.toggle("zero", n === 0);
+  });
+}
+
+function buildFilterChips() {
+  const kw = document.getElementById("keywordChips");
+  if (kw) kw.innerHTML = THEME_ORDER.map(k =>
+    `<button class="chip${k === currentTheme ? " active" : ""}" type="button" data-theme="${k}">${escHtml(THEME_LABELS[k])} <span class="chip-count" data-theme-count="${k}"></span></button>`
+  ).join("");
+  const dp = document.getElementById("deptChips");
+  if (dp) dp.innerHTML = DEPT_ORDER.map(d =>
+    `<button class="chip${d === currentDept ? " active" : ""}" type="button" data-dept="${d}">${escHtml(DEPT_LABELS[d] || d)} <span class="chip-count" data-dept-count="${d}"></span></button>`
+  ).join("");
 }
 
 function badgeClass(cat) {
@@ -1701,18 +1922,18 @@ const ADVISOR_INFO = {
   "김성완": {dept: "서울의대 의공학교실", field: "의료로봇·의료영상·우주의학"},
   "김소영": {dept: "서울의대 해부학교실", field: "청각신경과학·감각신경과학"},
   "김윤준": {dept: "서울의대 내과(소화기내과)", field: "만성간염·간암·지방간질환"},
-  "김정훈": {dept: "서울의대 의과학과", field: "안과학·망막혈관질환"},
+  "김정훈": {dept: "서울의대 의학과", field: "안과학·망막혈관질환"},
   "김종일": {dept: "서울의대 생화학교실", field: "유전체의학·암유전체·생물정보학"},
   "김지형": {dept: "서울의대 정형외과", field: "수부외과·손목질환"},
   "김현경": {dept: "서울의대 검사의학과", field: "진단혈액학·혈액응고·종양혈액병리"},
   "김현제": {dept: "서울의대 미생물학교실", field: "종양면역·면역관용·단일세포 오믹스"},
-  "김혜영": {dept: "서울의대 의과학과", field: "점막면역·선천면역·염증질환"},
+  "김혜영": {dept: "서울의대 의학과", field: "점막면역·선천면역·염증질환"},
   "묵인희": {dept: "서울의대 생화학교실", field: "알츠하이머·신경퇴행·단백질체학"},
   "박성준": {dept: "서울대 첨단융합학부(디지털헬스케어)", field: "뇌-기계 인터페이스·웨어러블·조직공학"},
   "박수경": {dept: "서울의대 예방의학교실", field: "유전환경역학·암 역학·정밀예방"},
   "박정규": {dept: "서울의대 미생물학교실", field: "면역관용·조절T세포·종양면역"},
   "배상수": {dept: "서울의대 생화학교실", field: "유전자교정(CRISPR)·단백질공학·유전자치료"},
-  "서영호": {dept: "서울의대 의과학과", field: "시냅스 가소성·글루탐산 수용체·신경발달"},
+  "서영호": {dept: "서울의대 의학과", field: "시냅스 가소성·글루탐산 수용체·신경발달"},
   "송진수": {dept: "서울의대 휴먼시스템의학과", field: "감염병 대응·국제보건·열대의학"},
   "오병모": {dept: "서울의대 재활의학과", field: "뇌신경질환 재활·뇌손상·삼킴장애"},
   "원재경": {dept: "서울의대 병리학교실", field: "신경병리·내분비병리·분자병리"},
@@ -1726,8 +1947,8 @@ const ADVISOR_INFO = {
   "장학": {dept: "서울의대 성형외과", field: "미세재건수술"},
   "정두현": {dept: "서울의대 병리학교실", field: "폐병리·종양면역·면역대사"},
   "정진행": {dept: "서울의대 병리학교실", field: "폐암병리·호흡기병리·암유전체"},
-  "최무림": {dept: "서울의대 의과학과", field: "유전체학·기능유전체·발달생물학"},
-  "최은영": {dept: "서울의대 의과학과", field: "면역유전학·T세포 면역·이식면역"},
+  "최무림": {dept: "서울의대 의학과", field: "유전체학·기능유전체·발달생물학"},
+  "최은영": {dept: "서울의대 의학과", field: "면역유전학·T세포 면역·이식면역"},
   "최진욱": {dept: "서울의대 의공학교실", field: "의료정보학·의료AI"},
   "최형진": {dept: "서울의대 해부학교실", field: "섭식행동·대사조절·신경해부학"}
 };
@@ -1872,7 +2093,8 @@ function renderActiveFilters() {
   if (currentTrack !== "ALL") chips.push(`<button class="af-chip" type="button" data-clear="track">트랙 · ${escHtml(TRACK_SHORT[currentTrack])} <span aria-hidden="true">✕</span></button>`);
   if (currentCat !== "전체") chips.push(`<button class="af-chip" type="button" data-clear="cat">세부 경로 · ${escHtml(currentCat)} <span aria-hidden="true">✕</span></button>`);
   if (currentAdvisor) chips.push(`<button class="af-chip" type="button" data-clear="advisor">지도교수 · ${escHtml(currentAdvisor)} <span aria-hidden="true">✕</span></button>`);
-  if (currentTheme !== "ALL") chips.push(`<button class="af-chip" type="button" data-clear="theme">주제 · ${escHtml(THEME_LABELS[currentTheme] || currentTheme)} <span aria-hidden="true">✕</span></button>`);
+  if (currentTheme !== "ALL") chips.push(`<button class="af-chip" type="button" data-clear="theme">키워드 · ${escHtml(THEME_LABELS[currentTheme] || currentTheme)} <span aria-hidden="true">✕</span></button>`);
+  if (currentDept !== "전체") chips.push(`<button class="af-chip" type="button" data-clear="dept">진료과 · ${escHtml(DEPT_LABELS[currentDept] || currentDept)} <span aria-hidden="true">✕</span></button>`);
   if (!chips.length) { el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
   el.innerHTML = `<span class="af-label">적용된 필터</span>${chips.join("")}${chips.length > 1 ? `<button class="af-reset" type="button" data-clear="all">모두 해제</button>` : ""}`;
@@ -1887,7 +2109,8 @@ function renderEmpty(q, terms) {
   const activeFilters = [];
   if (currentTrack !== "ALL") activeFilters.push(`‘${escHtml(TRACK_SHORT[currentTrack])}’`);
   if (currentCat !== "전체") activeFilters.push(`‘${escHtml(currentCat)}’ 분류`);
-  if (currentTheme !== "ALL") activeFilters.push(`‘${escHtml(THEME_LABELS[currentTheme] || currentTheme)}’ 주제`);
+  if (currentTheme !== "ALL") activeFilters.push(`‘${escHtml(THEME_LABELS[currentTheme] || currentTheme)}’ 키워드`);
+  if (currentDept !== "전체") activeFilters.push(`‘${escHtml(DEPT_LABELS[currentDept] || currentDept)}’ 진료과`);
   if (currentAdvisor) activeFilters.push(`‘${escHtml(currentAdvisor)} 교수 지도’`);
   let sub = "다른 키워드로 검색하거나 전체 보기를 눌러보세요.";
   if (activeFilters.length) sub = `지금 ${activeFilters.join(" · ")} 필터가 함께 적용되어 있어요. 필터를 풀거나 다른 키워드로 검색해 보세요.`;
@@ -1911,6 +2134,7 @@ function render() {
     if (!matchesTrack(s, currentTrack)) return false;
     if (currentCat !== "전체" && s.cat !== currentCat) return false;
     if (!matchesTheme(s, currentTheme)) return false;
+    if (currentDept !== "전체" && deptOf(s) !== currentDept) return false;
     if (!matchesAdvisor(s, currentAdvisor)) return false;
     if (!terms.length) return true;
     return matchesTerms(searchHay(s), terms);
@@ -1921,7 +2145,7 @@ function render() {
   const heading = document.getElementById("listHeading");
   const countEl = document.getElementById("resultCount");
 
-  const hasFilter = currentTrack !== "ALL" || currentCat !== "전체" || currentTheme !== "ALL" || Boolean(currentAdvisor);
+  const hasFilter = currentTrack !== "ALL" || currentCat !== "전체" || currentTheme !== "ALL" || currentDept !== "전체" || Boolean(currentAdvisor);
   let titleText;
   if (currentCat !== "전체") {
     titleText = (currentTrack !== "ALL" ? TRACK_SHORT[currentTrack] + " · " : "") + (CAT_TITLES[currentCat] || currentCat);
@@ -1934,6 +2158,7 @@ function render() {
     currentTrack !== "ALL" ? TRACK_SHORT[currentTrack] : "",
     (currentCat !== "전체" && currentTrack !== "ALL") ? currentCat : "",
     currentTheme !== "ALL" ? (THEME_LABELS[currentTheme] || currentTheme) : "",
+    currentDept !== "전체" ? (DEPT_LABELS[currentDept] || currentDept) : "",
     currentAdvisor ? currentAdvisor + " 교수 지도" : ""
   ].filter(Boolean);
   if (qDisp) {
@@ -2128,7 +2353,8 @@ function renderCareer() {
 function syncControls() {
   document.querySelectorAll("[data-track]").forEach(el => el.classList.toggle("active", el.dataset.track === currentTrack));
   document.querySelectorAll("[data-cat]").forEach(el => el.classList.toggle("active", el.dataset.cat === currentCat));
-  document.querySelectorAll("#themeChips .chip").forEach(el => el.classList.toggle("active", el.dataset.theme === currentTheme));
+  document.querySelectorAll("#keywordChips .chip").forEach(el => el.classList.toggle("active", el.dataset.theme === currentTheme));
+  document.querySelectorAll("#deptChips .chip").forEach(el => el.classList.toggle("active", el.dataset.dept === currentDept));
   const sel = document.getElementById("advisorSelect");
   if (sel && sel.value !== currentAdvisor) sel.value = currentAdvisor;
   const clr = document.getElementById("clearBtn");
@@ -2159,6 +2385,7 @@ function resetAll() {
   currentTrack = "ALL";
   currentCat = "전체";
   currentTheme = "ALL";
+  currentDept = "전체";
   currentAdvisor = "";
   syncControls();
   render();
@@ -2224,10 +2451,18 @@ document.getElementById("pathChips").addEventListener("click", e => {
   render();
 });
 
-document.getElementById("themeChips").addEventListener("click", e => {
+document.getElementById("keywordChips").addEventListener("click", e => {
   const chip = e.target.closest(".chip");
   if (!chip) return;
   currentTheme = chip.dataset.theme;
+  syncControls();
+  render();
+});
+
+document.getElementById("deptChips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  currentDept = chip.dataset.dept;
   syncControls();
   render();
 });
@@ -2247,6 +2482,7 @@ document.getElementById("activeFilters").addEventListener("click", e => {
   if (k === "cat") currentCat = "전체";
   if (k === "advisor") currentAdvisor = "";
   if (k === "theme") currentTheme = "ALL";
+  if (k === "dept") currentDept = "전체";
   syncControls();
   render();
 });
@@ -2311,10 +2547,158 @@ window.applyLiveStudents = function(list) {
   render();
 };
 
+/* ================= 10초 자가진단 (내가 지원 가능할까?) ================= */
+const SC_STATE = { stage: "student", degree: "combined", mode: "full", advisor: "yes" };
+const SC_TRACK_NAME = { "기초": "기초 의사과학자 track (Track 01)", "전문의": "전문의 의사과학자 track (Track 02)" };
+function scTrackOf(st) {
+  if (st.mode === "part") return "전문의";
+  return st.stage === "student" ? "기초" : "전문의";
+}
+function scTimeline(st) {
+  const t = [];
+  if (st.degree === "done") return ["박사수료(과정 종료)", "박사후 연구지원사업(Phase 3) 등 다른 지원 검토", "병원 · 대학 · 연구소"];
+  if (st.degree === "master") { t.push("석사과정(부분제) 최대 2년"); t.push("박사 진학(전일제·부분제)"); }
+  if (st.stage === "student") {
+    t.push("의대 졸업 · 의사면허 취득");
+    if (st.mode === "full") {
+      if (st.degree !== "master") t.push("전일제 대학원 입학(석박통합·박사)");
+      t.push("전일제 연구 지원 최대 4년");
+      t.push("Phase 3 박사후 연구지원");
+      t.push("병원 · 대학 · 연구소");
+    } else {
+      t.push("인턴 · 전공의 수련");
+      t.push("부분제 대학원 병행(최대 2년)");
+      t.push("수련 후 전일제 박사(선택)");
+      t.push("Phase 3 박사후 연구지원");
+    }
+  } else if (st.stage === "intern" || st.stage === "resident") {
+    if (st.mode === "part") {
+      t.push("인턴 · 전공의 수련");
+      t.push("부분제 대학원 병행(최소 1년·최대 2년)");
+      t.push("전일제 전환 또는 수련 후 전일제 박사");
+      t.push("Phase 3 박사후 연구지원");
+      t.push("임상교수 · 기초교수");
+    } else {
+      t.push("수련 종료·휴학 후 진료 없이 전일제");
+      t.push("전일제 대학원(최소 2년·최대 4년)");
+      t.push("Phase 3 박사후 연구지원");
+      t.push("병원 · 대학 · 연구소");
+    }
+  } else {
+    if (st.mode === "part") {
+      t.push("전임의 · 임상교수 병행");
+      t.push("부분제 대학원(최소 1년·최대 2년)");
+      t.push("전일제 전환(선택)");
+      t.push("Phase 3 박사후 연구지원");
+    } else {
+      t.push("전임의 · 진료교수 정리 후 전일제");
+      t.push("전일제 대학원(최소 2년·최대 4년)");
+      t.push("Phase 3 박사후 연구지원");
+      t.push("기초교수 · 연구자");
+    }
+  }
+  return t;
+}
+function scEvaluate(st) {
+  const out = { status: "ok", note: "", cautions: [], warnings: [] };
+  if (st.degree === "done") {
+    out.status = "no";
+    out.note = "박사수료자는 전일제·부분제 모두 지원할 수 없습니다. 지원 사업은 수료 상태가 아닌 재학 상태를 전제로 합니다(학점을 다 채워 수료가 되지 않도록 관리).";
+    out.warnings.push("박사수료자 지원 불가 — 수료 상태로는 신청할 수 없습니다.");
+  } else if (st.degree === "master" && st.mode === "full") {
+    out.status = "no";
+    out.note = "석사과정은 부분제만 지원할 수 있습니다. 전일제로 지원하려면 석·박사 통합과정 또는 박사과정으로 지원하세요.";
+    out.warnings.push("석사과정은 부분제만 지원 가능 — 전일제는 석박통합·박사과정만 가능합니다.");
+  } else if (st.mode === "part" && st.stage === "student") {
+    out.status = "cond";
+    out.note = "부분제는 인턴·전공의·전임의·진료교수 등 임상과 대학원을 병행하는 의사의 형태입니다. 졸업 후 임상에 들어가면서 병행할 계획이면 가능하며, 임상 수련 없이 바로 시작하려면 전일제(기초 의사과학자 track)를 선택하세요.";
+    out.warnings.push("의대생·졸업예정이 지금 바로 택할 수 있는 형태는 전일제(기초 track)입니다. 부분제는 임상 병행 트랙입니다.");
+  } else if (st.advisor === "no") {
+    out.status = "cond";
+    out.note = "기초분야 지도교수 확보가 필수 조건입니다. 임상분야 교수님은 공동지도교수로 추가할 수 있으니, 기초분야 지도교수부터 섭외하세요.";
+    out.warnings.push("기초분야 지도교수 필수 — 임상분야 교수님은 공동지도교수로만 추가할 수 있습니다.");
+  } else {
+    out.status = "ok";
+    out.note = "지금 선택하신 조건이면 2027년도 신규 선발에 지원할 수 있습니다. 서류 마감은 2027. 1. 8.(금) 16:00입니다.";
+  }
+  if (st.stage === "student") out.cautions.push("의사면허 보유자가 대상입니다 — 졸업예정자는 의사 국시 합격·면허 취득(예정) 후 지원서를 제출합니다(예: 2027년 1월 국시 후 제출).");
+  if (st.stage !== "student") out.cautions.push("임상전공과 같은 대학원 전공 불가 — 기초의학 전공의는 다른 학과 대학원(예: 중개의학)으로 가야 하고, 중개의학·융합전공은 본인 임상전공과 다른 전공 소속 지도교수를 신청해야 합니다.");
+  if (st.mode === "part") out.cautions.push("부분제 최소 참여 1년(2학기)·최대 2년 — 2027년도에는 부분제 최소 참여 1년 동의서가 새로 들어갔습니다.");
+  else out.cautions.push("전일제 최소 참여 2년(4학기)·최대 4년 — 진료·수익 활동 없이 전일제로 연구해야 하며, 군 대체 전문연구요원도 가능합니다.");
+  out.cautions.push("대학원 입학(지원) 예정자도 지원 가능 — 지원자 규모에 따라 예비 합격될 수 있고 최종 협약은 입학 후(2027.08 또는 2028.1~2) 진행됩니다.");
+  out.cautions.push("유사 사업 중복 참여 불가 · 2027년도 일정: 서류 1. 8.(금) 16:00 → 면접 1. 13.(수) 17:00 → 발표 1. 15.(금) 16:00 · 제출 baeyj04@snu.ac.kr");
+  return out;
+}
+function renderSelfCheck() {
+  const st = SC_STATE;
+  const box = document.getElementById("scResult");
+  if (!box) return;
+  const ev = scEvaluate(st);
+  const track = scTrackOf(st);
+  const label = ev.status === "ok" ? "지원 가능" : (ev.status === "cond" ? "조건부 가능" : "지원 불가");
+  const steps = scTimeline(st);
+  const tl = steps.map((s, i) => `${i ? '<span class="sc-arrow" aria-hidden="true">→</span>' : ""}<span class="sc-step${i === 0 ? " hl" : ""}">${escHtml(s)}</span>`).join("");
+  const cautionHtml = ev.warnings.map(w => `<li class="warn">${escHtml(w)}</li>`).join("") + ev.cautions.map(c => `<li>${escHtml(c)}</li>`).join("");
+  box.innerHTML = `
+    <div class="sc-verdict">
+      <span class="sc-pill ${ev.status === "ok" ? "ok" : (ev.status === "cond" ? "cond" : "no")}">${label}</span>
+      <span class="sc-track">추천 트랙 · ${escHtml(SC_TRACK_NAME[track])}</span>
+    </div>
+    <div class="sc-verdict-note">${escHtml(ev.note)}</div>
+    <div class="sc-cols">
+      <div class="sc-box">
+        <div class="sc-box-title">추천 커리어 타임라인</div>
+        <div class="sc-timeline">${tl}</div>
+      </div>
+      <div class="sc-box">
+        <div class="sc-box-title">꼭 확인할 주의사항</div>
+        <ul class="sc-cautions">${cautionHtml}</ul>
+      </div>
+    </div>`;
+}
+function initSelfCheck() {
+  const root = document.getElementById("selfcheck");
+  if (!root) return;
+  root.addEventListener("click", e => {
+    const btn = e.target.closest(".sc-opt");
+    if (!btn) return;
+    const key = btn.dataset.sc;
+    SC_STATE[key] = btn.dataset.val;
+    root.querySelectorAll(`.sc-opt[data-sc="${key}"]`).forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    renderSelfCheck();
+  });
+  renderSelfCheck();
+}
+
+/* ================= 상단 Sticky Nav: 현재 위치 표시 ================= */
+function initTopNav() {
+  const nav = document.getElementById("topnav");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll(".tn-links a"));
+  const targets = links.map(a => ({ a, el: document.querySelector(a.getAttribute("href")) })).filter(t => t.el);
+  targets.sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const navH = nav.offsetHeight || 48;
+    const line = window.scrollY + navH + Math.min(window.innerHeight * 0.28, 150);
+    let cur = targets[0];
+    targets.forEach(t => { if (t.el.getBoundingClientRect().top + window.scrollY <= line) cur = t; });
+    links.forEach(a => { const on = cur && a === cur.a; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+}
+
+buildFilterChips();
 buildAdvisorOptions();
 syncControls();
 render();
 renderCareer();
+initSelfCheck();
+initTopNav();
 
 </script>
 </body>
