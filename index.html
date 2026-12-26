@@ -806,6 +806,7 @@
     flex-direction: column;
     gap: 10px;
   }
+  .ov-illus-stage { position: relative; }
   .ov-illus-open {
     appearance: none;
     -webkit-appearance: none;
@@ -828,6 +829,7 @@
     position: absolute;
     right: 10px;
     bottom: 10px;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -839,6 +841,75 @@
     font-weight: 700;
     line-height: 1.2;
     pointer-events: none;
+  }
+
+  /* ===== 일러스트 인물 얼굴 클릭 핫스팟 (version_c.py에서 추출한 % 좌표 오버레이) ===== */
+  .ov-illus-hotspots { position: absolute; inset: 1px; z-index: 2; pointer-events: none; }
+  .illus-lb-hotspots { inset: 0; }
+  .ov-hotspot {
+    position: absolute;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .ov-hotspot:hover, .ov-hotspot:focus-visible {
+    background: rgba(255, 253, 248, 0.42);
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px rgba(255, 253, 248, 0.85), 0 3px 12px rgba(16, 42, 67, 0.28);
+    outline: none;
+  }
+  .ov-hotspot:focus-visible { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(184, 115, 24, 0.55); }
+  .ov-hotspot::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%) translateY(3px);
+    width: max-content;
+    max-width: 230px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(16, 42, 67, 0.94);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    box-shadow: 0 4px 14px rgba(8, 14, 22, 0.32);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 6;
+    transition: opacity 110ms ease-out, transform 110ms ease-out;
+  }
+  .ov-hotspot:hover::after, .ov-hotspot:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .ov-hotspot.tip-l::after { left: 0; transform: translateX(0) translateY(3px); }
+  .ov-hotspot.tip-l:hover::after, .ov-hotspot.tip-l:focus-visible::after { transform: translateX(0) translateY(0); }
+  .ov-hotspot.tip-r::after { left: auto; right: 0; transform: translateY(3px); }
+  .ov-hotspot.tip-r:hover::after, .ov-hotspot.tip-r:focus-visible::after { transform: translateY(0); }
+
+  /* 핫스팟으로 찾아간 카드 잠깐 강조 */
+  .student-card.illus-flash, .career-card.illus-flash { animation: illusFlash 3s ease-out 1; }
+  @keyframes illusFlash {
+    0% { box-shadow: 0 0 0 3px var(--amber), 0 0 0 10px rgba(184, 115, 24, 0.30); border-color: var(--amber); }
+    70% { box-shadow: 0 0 0 3px var(--amber), 0 0 0 10px rgba(184, 115, 24, 0.16); border-color: var(--amber); }
+    100% { box-shadow: 0 0 0 0 rgba(184, 115, 24, 0), 0 0 0 0 rgba(184, 115, 24, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .student-card.illus-flash, .career-card.illus-flash { animation: none; box-shadow: 0 0 0 3px var(--amber); }
   }
   .ov-illus-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 0 4px 2px; }
   .ov-illus-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 320px; }
@@ -913,8 +984,9 @@
   }
   .illus-lb-btn:hover { border-color: var(--amber); color: var(--amber); }
   .illus-lb-scroll { overflow: auto; -webkit-overflow-scrolling: touch; background: #E9E3D6; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
-  .illus-lb-scroll img { display: block; width: 100%; max-width: 2400px; min-width: 1000px; height: auto; margin: 0 auto; }
-  .illus-lb-scroll.actual img { min-width: 0; width: 2400px; max-width: none; margin: 0; }
+  .illus-lb-stage { position: relative; width: 100%; max-width: 2400px; min-width: 1000px; margin: 0 auto; }
+  .illus-lb-stage img { display: block; width: 100%; height: auto; }
+  .illus-lb-scroll.actual .illus-lb-stage { min-width: 0; width: 2400px; max-width: none; margin: 0; }
   @media (max-width: 640px) {
     .illus-lb-title small { display: none; }
     .illus-lb-bar { padding: 8px 10px; }
@@ -1473,17 +1545,20 @@
       </div>
     </div>
     <figure class="ov-illus" id="careerIllus" aria-labelledby="illusCapTitle">
-      <button class="ov-illus-open" id="illusOpen" type="button" aria-label="전주기 커리어패스 일러스트 크게 보기">
-        <picture>
-          <source type="image/webp" srcset="illustrations/career-path-version-c-800.webp 800w, illustrations/career-path-version-c-1600.webp 1600w" sizes="(max-width: 1120px) calc(100vw - 72px), 1040px">
-          <img src="illustrations/career-path-version-c.png" alt="전주기 커리어패스 일러스트: 두 갈래 길, 하나의 연구자. Phase 1 학부(의예·의학) 7명에서 출발해 기초 의사과학자 track(대학원 전일제·기초연구연수의 11명 → 박사후 연구 4명)과 전문의 의사과학자 track(대학원 부분제 17명 → 전일제 9명 → 전임의·진료전문의 4명)으로 갈라졌다가 교수·특임연구자 60명으로 이어지는 4개 Phase, 112명의 선배." width="2400" height="1545" loading="lazy" decoding="async">
-        </picture>
+      <div class="ov-illus-stage" id="illusStage">
+        <button class="ov-illus-open" id="illusOpen" type="button" aria-label="전주기 커리어패스 일러스트 크게 보기">
+          <picture>
+            <source type="image/webp" srcset="illustrations/career-path-version-c-800.webp 800w, illustrations/career-path-version-c-1600.webp 1600w" sizes="(max-width: 1120px) calc(100vw - 72px), 1040px">
+            <img src="illustrations/career-path-version-c.png" alt="전주기 커리어패스 일러스트: 두 갈래 길, 하나의 연구자. Phase 1 학부(의예·의학) 7명에서 출발해 기초 의사과학자 track(대학원 전일제·기초연구연수의 11명 → 박사후 연구 4명)과 전문의 의사과학자 track(대학원 부분제 17명 → 전일제 9명 → 전임의·진료전문의 4명)으로 갈라졌다가 교수·특임연구자 60명으로 이어지는 4개 Phase, 112명의 선배." width="2400" height="1545" loading="lazy" decoding="async">
+          </picture>
+        </button>
+        <div class="ov-illus-hotspots" id="illusHotspots" role="group" aria-label="일러스트 속 112명 선배 프로필 바로가기 — 얼굴을 누르면 해당 선배 정보로 이동"></div>
         <span class="ov-illus-zoom" aria-hidden="true">크게 보기 ⤢</span>
-      </button>
+      </div>
       <figcaption class="ov-illus-cap">
         <div class="ov-illus-text">
           <strong id="illusCapTitle">전주기 커리어패스 한눈에 보기 · 두 갈래 길, 하나의 연구자</strong>
-          <span>학부에서 출발해 기초·전문의 두 트랙으로 갈라졌다가 박사후 연구와 교수·독립연구자로 다시 만나는 4개 Phase, 112명의 선배. 그림을 누르면 크게 보고, 원본 PNG로 내려받을 수 있습니다.</span>
+          <span>학부에서 출발해 기초·전문의 두 트랙으로 갈라졌다가 박사후 연구와 교수·독립연구자로 다시 만나는 4개 Phase, 112명의 선배. 그림 속 얼굴을 누르면 그 선배의 정보로 바로 연결되고, 빈 곳을 누르면 크게 보고 원본 PNG로 내려받을 수 있습니다.</span>
         </div>
         <div class="ov-illus-actions">
           <button class="ov-illus-btn" id="illusOpenBtn" type="button">크게 보기 ⤢</button>
@@ -2012,7 +2087,7 @@
 <div class="backdrop illus-backdrop" id="illusBackdrop" role="dialog" aria-modal="true" aria-labelledby="illusLbTitle">
   <div class="illus-lb">
     <div class="illus-lb-bar">
-      <div class="illus-lb-title" id="illusLbTitle">전주기 커리어패스 일러스트 · 두 갈래 길, 하나의 연구자<small>Phase 1 학부 → 기초·전문의 두 트랙 → Phase 3 박사후 연구 → 교수·특임연구자 · 4개 Phase, 112명의 선배</small></div>
+      <div class="illus-lb-title" id="illusLbTitle">전주기 커리어패스 일러스트 · 두 갈래 길, 하나의 연구자<small>Phase 1 학부 → 기초·전문의 두 트랙 → Phase 3 박사후 연구 → 교수·특임연구자 · 4개 Phase, 112명의 선배 · 얼굴을 누르면 해당 선배 정보로 이동</small></div>
       <div class="illus-lb-tools">
         <button class="illus-lb-btn" id="illusZoom" type="button" aria-pressed="false">원본 크기로 보기</button>
         <a class="illus-lb-btn" href="illustrations/career-path-version-c.png" download="전주기-커리어패스-일러스트-버전C.png">⬇ 원본 PNG</a>
@@ -2022,7 +2097,10 @@
       </div>
     </div>
     <div class="illus-lb-scroll" id="illusLbScroll">
-      <img id="illusLbImg" src="illustrations/career-path-version-c.png" alt="전주기 커리어패스 일러스트: 두 갈래 길, 하나의 연구자 — 4개 Phase, 112명의 선배 경로 (원본 2400×1545)" width="2400" height="1545" loading="lazy" decoding="async">
+      <div class="illus-lb-stage" id="illusLbStage">
+        <img id="illusLbImg" src="illustrations/career-path-version-c.png" alt="전주기 커리어패스 일러스트: 두 갈래 길, 하나의 연구자 — 4개 Phase, 112명의 선배 경로 (원본 2400×1545)" width="2400" height="1545" loading="lazy" decoding="async">
+        <div class="ov-illus-hotspots illus-lb-hotspots" id="illusLbHotspots" role="group" aria-label="일러스트 속 112명 선배 프로필 바로가기 — 얼굴을 누르면 해당 선배 정보로 이동"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -3296,7 +3374,15 @@ renderCareer();
 initSelfCheck();
 initTopNav();
 
-/* ================= 전주기 커리어패스 일러스트 라이트박스 ================= */
+/* ================= 전주기 커리어패스 일러스트: 112명 얼굴 핫스팟 좌표 =================
+   work/career-path-illustrations/version_c.py가 hotspots_version_c.json을 출력하고,
+   embed_hotspots.py가 아래 한 줄을 자동으로 다시 채운다 (2400×1545 기준 % 좌표). */
+/* ILLUS_HOTSPOTS_START */
+const ILLUS_HOTSPOTS = [{"n":"김형락","g":"student","t":"김형락 · 2027 신입·전일제 후보","x":3.1458,"y":49.1243,"w":2.8333,"h":5.9592},{"n":"박경석","g":"student","t":"박경석 · 2027 Phase 2 후보","x":6.2708,"y":49.1243,"w":2.8333,"h":6.7748},{"n":"조현준","g":"student","t":"조현준 · 2027 부분제 문의","x":9.3958,"y":49.1243,"w":2.8333,"h":6.7748},{"n":"고알아","g":"student","t":"고알아 · 2027 부분제 문의","x":12.5208,"y":49.1243,"w":2.8333,"h":6.7748},{"n":"장용수","g":"student","t":"장용수 · 2027/28 부분제 문의","x":3.1458,"y":56.611,"w":2.8333,"h":6.7748},{"n":"이기창","g":"student","t":"이기창 · 2027 전일제 지원예정","x":6.2708,"y":56.611,"w":2.8333,"h":6.7748},{"n":"정종욱","g":"student","t":"정종욱 · 2027 전일제 지원예정","x":9.3958,"y":56.611,"w":2.8333,"h":6.7748},{"n":"황보아름","g":"student","t":"황보아름 · 전일제 6기","x":19.8471,"y":25.8964,"w":2.875,"h":5.8298},{"n":"김정호","g":"student","t":"김정호 · 기초연수의·전일제(캠퍼스)","x":23.1458,"y":25.8964,"w":2.75,"h":6.6453},{"n":"임소정","g":"student","t":"임소정 · 기초연구연수의 17기B","x":26.3821,"y":25.8964,"w":2.75,"h":5.8298},{"n":"신민경","g":"student","t":"신민경 · 기초연구연수의 17기B","x":29.6179,"y":25.8964,"w":2.75,"h":5.8298},{"n":"이태성","g":"student","t":"이태성 · 전일제 6기","x":32.8542,"y":25.8964,"w":2.75,"h":5.8298},{"n":"이무혁","g":"student","t":"이무혁 · 전일제 6기","x":36.0904,"y":25.8964,"w":2.75,"h":5.8298},{"n":"이진규","g":"student","t":"이진규 · 전일제 6기","x":19.9096,"y":33.2537,"w":2.75,"h":6.6453},{"n":"김호수","g":"student","t":"김호수 · 전일제 6기","x":23.1458,"y":33.2537,"w":2.75,"h":5.8298},{"n":"김성진","g":"student","t":"김성진 · 전일제 5기","x":26.3821,"y":33.2537,"w":2.75,"h":5.8298},{"n":"강봉균","g":"student","t":"강봉균 · 전일제 4기","x":29.6179,"y":33.2537,"w":2.75,"h":6.6453},{"n":"송재훈","g":"student","t":"송재훈 · 전일제 4기","x":32.8542,"y":33.2537,"w":2.75,"h":5.8298},{"n":"김진성","g":"alumni","t":"김진성 · UC San Francisco 박사후연구원","x":45.6458,"y":25.0485,"w":3.6667,"h":7.4932},{"n":"안규식","g":"alumni","t":"안규식 · 서울대학교 의학연구원(생화학) 박사후연구원","x":54.7708,"y":25.0485,"w":3.6667,"h":7.4932},{"n":"이현석","g":"faculty","t":"이현석 · 서울대학교 의학연구원 유전체의학연구소 박사후연구원(연구조교수)","x":45.6458,"y":33.2537,"w":3.6667,"h":7.4932},{"n":"진보영","g":"faculty","t":"진보영 · 서울의대 의과학과 박사후연구원 (최무림 교수 연구실)","x":54.7708,"y":33.2537,"w":3.6667,"h":7.4932},{"n":"온동석","g":"student","t":"온동석 · 부분제 8기","x":19.8333,"y":55.4395,"w":2.6667,"h":5.7003},{"n":"박준석","g":"student","t":"박준석 · 부분제 8기","x":22.8333,"y":55.4395,"w":2.6667,"h":6.5159},{"n":"임경선","g":"student","t":"임경선 · 부분제 8기","x":25.8333,"y":55.4395,"w":2.6667,"h":5.7003},{"n":"이재민","g":"student","t":"이재민 · 부분제 8기","x":28.8333,"y":55.4395,"w":2.6667,"h":5.7003},{"n":"장원진","g":"student","t":"장원진 · 부분제 8기","x":19.8333,"y":62.6673,"w":2.6667,"h":6.5159},{"n":"김창연","g":"student","t":"김창연 · 부분제 8기","x":22.8333,"y":62.6673,"w":2.6667,"h":5.7003},{"n":"강지예","g":"student","t":"강지예 · 부분제 8기","x":25.8333,"y":62.6673,"w":2.6667,"h":5.7003},{"n":"김경훈","g":"student","t":"김경훈 · 부분제 8기","x":28.8333,"y":62.6673,"w":2.6667,"h":5.7003},{"n":"조유나","g":"student","t":"조유나 · 부분제 8기","x":19.8333,"y":69.8951,"w":2.6667,"h":5.7003},{"n":"유기찬","g":"student","t":"유기찬 · 부분제 8기","x":22.8333,"y":69.8951,"w":2.6667,"h":6.5159},{"n":"노원준","g":"student","t":"노원준 · 부분제 (25.04~)","x":25.8333,"y":69.8951,"w":2.6667,"h":6.5159},{"n":"이주형","g":"student","t":"이주형 · 부분제 (25.04~)","x":28.8333,"y":69.8951,"w":2.6667,"h":6.5159},{"n":"홍민정","g":"student","t":"홍민정 · 부분제 7기","x":19.8333,"y":77.123,"w":2.6667,"h":5.7003},{"n":"김태훈","g":"student","t":"김태훈 · 부분제 (25.04~)","x":22.8333,"y":77.123,"w":2.6667,"h":6.5159},{"n":"주태현","g":"student","t":"주태현 · 부분제 7기","x":25.8333,"y":77.123,"w":2.6667,"h":5.7003},{"n":"노현영","g":"student","t":"노현영 · 부분제 (24.03~)","x":28.8333,"y":77.123,"w":2.6667,"h":6.5159},{"n":"김동욱","g":"student","t":"김동욱 · 부분제 (자체선발 2기)","x":19.8333,"y":84.3508,"w":2.6667,"h":5.7003},{"n":"오재익","g":"student","t":"오재익 · 전일제 7기","x":35.7362,"y":63.2887,"w":2.75,"h":5.8298},{"n":"김상훈","g":"student","t":"김상훈 · 전일제 6기","x":39.4583,"y":63.2887,"w":2.75,"h":5.8298},{"n":"박태환","g":"student","t":"박태환 · 전일제 6기","x":43.1804,"y":63.2887,"w":2.75,"h":5.8298},{"n":"유혜리","g":"student","t":"유혜리 · 전일제 6기","x":35.7362,"y":69.8304,"w":2.75,"h":5.8298},{"n":"정현철","g":"student","t":"정현철 · 전일제 5기","x":39.4583,"y":69.8304,"w":2.75,"h":5.8298},{"n":"최성령","g":"student","t":"최성령 · 전일제 5기","x":43.1804,"y":69.8304,"w":2.75,"h":5.8298},{"n":"이원석","g":"student","t":"이원석 · 전일제 5기","x":35.7362,"y":76.3722,"w":2.75,"h":5.8298},{"n":"김근우","g":"student","t":"김근우 · 전일제 5기 (수료/졸업)","x":39.4583,"y":76.3722,"w":2.75,"h":5.8298},{"n":"김신","g":"student","t":"김신 · 전일제 5기 (참여종료)","x":43.1804,"y":76.3722,"w":2.75,"h":5.8298},{"n":"이한재","g":"alumni","t":"이한재 · 서울대학교병원 피부과 전임의","x":50.9583,"y":64.8958,"w":3.6667,"h":7.4932},{"n":"박영준","g":"alumni","t":"박영준 · 서울대학교병원 가정의학과 전임의","x":56.5417,"y":64.8958,"w":3.6667,"h":7.4932},{"n":"홍상빈","g":"alumni","t":"홍상빈 · 서울대학교병원 신경과 임상유전체 전임의","x":50.9583,"y":73.101,"w":3.6667,"h":7.4932},{"n":"이석재","g":"alumni","t":"이석재 · 분당서울대학교병원 안과 진료전문의","x":56.5417,"y":73.101,"w":3.6667,"h":7.4932},{"n":"최재용","g":"alumni","t":"최재용 · 강원대학교 의과대학 교수","x":67.3987,"y":25.7605,"w":2.5833,"h":5.499},{"n":"류승원","g":"alumni","t":"류승원 · 가천대학교 의과대학 의예과 조교수","x":71.6129,"y":25.7605,"w":2.5833,"h":5.499},{"n":"전영글","g":"alumni","t":"전영글 · 서울대학교 의과대학 의학연구원 연구전담교수","x":75.8275,"y":25.7605,"w":2.5833,"h":5.499},{"n":"이동섭","g":"faculty","t":"이동섭 · 서울의대 해부학교실 교수","x":80.0417,"y":25.7605,"w":2.5833,"h":5.499},{"n":"정영태","g":"faculty","t":"정영태 · 서울의대 해부학교실 교수","x":84.2558,"y":25.7605,"w":2.5833,"h":5.499},{"n":"최형진","g":"faculty","t":"최형진 · 서울의대 해부학교실 교수","x":88.4704,"y":25.7605,"w":2.5833,"h":5.499},{"n":"이진구","g":"faculty","t":"이진구 · 서울의대 해부학교실 부교수","x":92.6846,"y":25.7605,"w":2.5833,"h":5.499},{"n":"이지연","g":"faculty","t":"이지연 · 서울의대 해부학교실 주임교수","x":67.3987,"y":31.9715,"w":2.5833,"h":5.499},{"n":"조동현","g":"faculty","t":"조동현 · 서울의대 해부학교실 부교수","x":71.6129,"y":31.9715,"w":2.5833,"h":5.499},{"n":"김소영","g":"faculty","t":"김소영 · 서울의대 해부학교실 부교수","x":75.8275,"y":31.9715,"w":2.5833,"h":5.499},{"n":"김상정","g":"faculty","t":"김상정 · 서울의대 생리학교실 교수","x":80.0417,"y":31.9715,"w":2.5833,"h":5.499},{"n":"김성준","g":"faculty","t":"김성준 · 서울의대 생리학교실 교수","x":84.2558,"y":31.9715,"w":2.5833,"h":5.499},{"n":"정준호","g":"faculty","t":"정준호 · 서울의대 생화학교실 교수","x":88.4704,"y":31.9715,"w":2.5833,"h":5.499},{"n":"김종일","g":"faculty","t":"김종일 · 서울의대 생화학교실 주임교수","x":92.6846,"y":31.9715,"w":2.5833,"h":5.499},{"n":"최경호","g":"faculty","t":"최경호 · 서울의대 생화학교실 부교수","x":67.3987,"y":38.1819,"w":2.5833,"h":5.499},{"n":"조성엽","g":"faculty","t":"조성엽 · 서울의대 생화학교실 교수","x":71.6129,"y":38.1819,"w":2.5833,"h":5.499},{"n":"박정규","g":"faculty","t":"박정규 · 서울의대 미생물학교실 교수","x":75.8275,"y":38.1819,"w":2.5833,"h":5.499},{"n":"성승용","g":"faculty","t":"성승용 · 서울의대 미생물학교실 교수","x":80.0417,"y":38.1819,"w":2.5833,"h":5.499},{"n":"김현제","g":"faculty","t":"김현제 · 서울의대 미생물학교실 부교수","x":84.2558,"y":38.1819,"w":2.5833,"h":5.499},{"n":"박종완","g":"faculty","t":"박종완 · 서울의대 약리학교실 교수","x":88.4704,"y":38.1819,"w":2.5833,"h":5.499},{"n":"신현우","g":"faculty","t":"신현우 · 서울의대 약리학교실 교수","x":92.6846,"y":38.1819,"w":2.5833,"h":5.499},{"n":"정두현","g":"faculty","t":"정두현 · 서울의대 병리학교실 교수","x":67.3987,"y":44.3929,"w":2.5833,"h":5.499},{"n":"김주한","g":"faculty","t":"김주한 · 서울의대 의학과 교수","x":71.6129,"y":44.3929,"w":2.5833,"h":5.499},{"n":"서영호","g":"faculty","t":"서영호 · 서울의대 의학과(의과학과) 교수","x":75.8275,"y":44.3929,"w":2.5833,"h":5.499},{"n":"김정훈","g":"faculty","t":"김정훈 · 서울의대 의학과 교수 · 서울대병원 안과","x":80.0417,"y":44.3929,"w":2.5833,"h":5.499},{"n":"송현범","g":"faculty","t":"송현범 · 서울의대 열대의학교실 부교수","x":84.2558,"y":44.3929,"w":2.5833,"h":5.499},{"n":"김진아","g":"alumni","t":"김진아 · 분당서울대학교병원 신경과 조교수","x":67.3987,"y":57.0841,"w":2.5833,"h":5.499},{"n":"민영기","g":"alumni","t":"민영기 · 세브란스병원 신경과 진료교수","x":71.6129,"y":57.0841,"w":2.5833,"h":5.499},{"n":"이호경","g":"alumni","t":"이호경 · 분당서울대학교병원 소화기내과 조교수","x":75.8275,"y":57.0841,"w":2.5833,"h":5.499},{"n":"문성지","g":"alumni","t":"문성지 · 성균관대학교 의과대학 사회의학교실 조교수","x":80.0417,"y":57.0841,"w":2.5833,"h":5.499},{"n":"박한글","g":"alumni","t":"박한글 · 서울대학교병원 신경외과 진료조교수","x":84.2558,"y":57.0841,"w":2.5833,"h":5.499},{"n":"조혜민","g":"alumni","t":"조혜민 · 차의과학대학교 분당차병원 소화기내과 임상조교수","x":88.4704,"y":57.0841,"w":2.5833,"h":5.499},{"n":"김재력","g":"alumni","t":"김재력 · 삼성서울병원 진단검사의학과 조교수","x":92.6846,"y":57.0841,"w":2.5833,"h":5.499},{"n":"박세훈","g":"alumni","t":"박세훈 · 서울대학교병원 신장내과 조교수","x":67.3987,"y":63.2951,"w":2.5833,"h":5.499},{"n":"진선필","g":"alumni","t":"진선필 · 서울대학교병원 피부과 교수","x":71.6129,"y":63.2951,"w":2.5833,"h":5.499},{"n":"조신영","g":"alumni","t":"조신영 · 국립소방병원 가정의학과 교수 · 건강증진센터장","x":75.8275,"y":63.2951,"w":2.5833,"h":6.2816},{"n":"김효수","g":"faculty","t":"김효수 · 서울의대 내과학교실(2024 정년) · 서울대병원 의생명연구원 연구교수","x":80.0417,"y":63.2951,"w":2.5833,"h":5.499},{"n":"김연수","g":"faculty","t":"김연수 · 서울의대 내과학교실 교수","x":84.2558,"y":63.2951,"w":2.5833,"h":5.499},{"n":"김태민","g":"faculty","t":"김태민 · 서울의대 내과학교실 교수 · 서울대병원 혈액종양내과","x":88.4704,"y":63.2951,"w":2.5833,"h":5.499},{"n":"고영일","g":"faculty","t":"고영일 · 서울의대 내과학교실 교수 · 서울대병원 혈액종양내과","x":92.6846,"y":63.2951,"w":2.5833,"h":5.499},{"n":"강건욱","g":"faculty","t":"강건욱 · 서울의대 핵의학교실 교수","x":67.3987,"y":70.2887,"w":2.5833,"h":5.499},{"n":"권오상","g":"faculty","t":"권오상 · 서울의대 피부과학교실 주임교수","x":71.6129,"y":70.2887,"w":2.5833,"h":5.499},{"n":"박상민","g":"faculty","t":"박상민 · 서울의대 가정의학교실 교수","x":75.8275,"y":70.2887,"w":2.5833,"h":5.499},{"n":"유경상","g":"faculty","t":"유경상 · 서울의대 임상약리학교실 주임교수","x":80.0417,"y":70.2887,"w":2.5833,"h":5.499},{"n":"이주호","g":"faculty","t":"이주호 · 서울의대 방사선종양학교실 임상부교수 · 서울대병원 방사선종양학과","x":84.2558,"y":70.2887,"w":2.5833,"h":6.2816},{"n":"조현수","g":"faculty","t":"조현수 · 서울의대 내과학교실 임상조교수 · 서울대병원 혈액종양내과","x":88.4704,"y":70.2887,"w":2.5833,"h":5.499},{"n":"이광섭","g":"faculty","t":"이광섭 · 서울대학교 첨단융합학부 디지털헬스케어전공 조교수","x":92.6846,"y":70.2887,"w":2.5833,"h":5.499},{"n":"신정환","g":"faculty","t":"신정환 · 서울의대 신경과학교실 겸임조교수 · 서울대병원 신경과 진료조교수","x":67.3987,"y":77.2822,"w":2.5833,"h":5.499},{"n":"문준호","g":"faculty","t":"문준호 · 서울의대 내과학교실 임상부교수 · 분당서울대병원 내분비대사내과 부교수","x":71.6129,"y":77.2822,"w":2.5833,"h":5.499},{"n":"육정환","g":"faculty","t":"육정환 · 서울의대 내과학교실 임상부교수 · 서울대병원 혈액종양내과","x":75.8275,"y":77.2822,"w":2.5833,"h":5.499},{"n":"공성혜","g":"faculty","t":"공성혜 · 서울의대 내과학교실 임상부교수 · 분당서울대병원 내분비대사내과 부교수","x":80.0417,"y":77.2822,"w":2.5833,"h":5.499},{"n":"최규성","g":"faculty","t":"최규성 · 서울의대 영상의학교실 조교수 · 서울대병원 영상의학과 임상부교수","x":84.2558,"y":77.2822,"w":2.5833,"h":5.499},{"n":"이상연","g":"faculty","t":"이상연 · 서울의대 이비인후과학교실 임상부교수 · 서울대병원 임상유전체의학과·이비인후과 진료조교수","x":88.4704,"y":77.2822,"w":2.5833,"h":6.2816},{"n":"윤정기","g":"faculty","t":"윤정기 · 서울의대 내과학교실 임상조교수 · 서울대병원 호흡기내과 임상조교수","x":92.6846,"y":77.2822,"w":2.5833,"h":5.499},{"n":"한장희","g":"faculty","t":"한장희 · 서울대병원 비뇨의학과 임상부교수 · 서울의대 비뇨의학교실 임상조교수","x":67.3987,"y":84.2764,"w":2.5833,"h":5.499},{"n":"김영찬","g":"faculty","t":"김영찬 · 서울대병원 알레르기면역내과 임상조교수","x":71.6129,"y":84.2764,"w":2.5833,"h":5.499},{"n":"최승우","g":"faculty","t":"최승우 · 서울대병원 안과 임상조교수","x":75.8275,"y":84.2764,"w":2.5833,"h":5.499},{"n":"최동현","g":"alumni","t":"최동현 · 서울대학교병원 응급의학과 교수","x":80.0417,"y":84.2764,"w":2.5833,"h":5.499},{"n":"김진영","g":"alumni","t":"김진영 · 분당서울대학교병원 혈액종양내과 조교수","x":84.2558,"y":84.2764,"w":2.5833,"h":5.499},{"n":"김세희","g":"alumni","t":"김세희 · 삼성서울병원 병리과 진료조교수","x":88.4704,"y":84.2764,"w":2.5833,"h":5.499}];
+/* ILLUS_HOTSPOTS_END */
+
+
+/* ================= 전주기 커리어패스 일러스트 라이트박스 + 얼굴 클릭 핫스팟 ================= */
 (function initIllusLightbox() {
   const bd = document.getElementById("illusBackdrop");
   const scroll = document.getElementById("illusLbScroll");
@@ -3319,17 +3405,103 @@ initTopNav();
     document.body.style.overflow = "hidden";
     if (closeBtn) closeBtn.focus();
   }
-  function closeIllus() {
+  function closeIllus(refocus = true) {
     if (!bd.classList.contains("open")) return;
     bd.classList.remove("open");
     document.body.style.overflow = "";
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    if (refocus && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
   openers.forEach(el => el.addEventListener("click", openIllus));
   if (closeBtn) closeBtn.addEventListener("click", closeIllus);
   if (zoomBtn) zoomBtn.addEventListener("click", () => setZoom(!scroll.classList.contains("actual")));
   bd.addEventListener("click", e => { if (e.target === bd) closeIllus(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeIllus(); });
+
+  /* ---------- 인물 얼굴 클릭 핫스팟: 본문 일러스트 + 라이트박스 모두 같은 오버레이 ---------- */
+  const HS = (typeof ILLUS_HOTSPOTS !== "undefined" && Array.isArray(ILLUS_HOTSPOTS)) ? ILLUS_HOTSPOTS : [];
+  const inlineBox = document.getElementById("illusHotspots");
+  const lbBox = document.getElementById("illusLbHotspots");
+  const GROUP_LABEL = { faculty: "선배 교수진", alumni: "졸업 선배", student: "재학생·후보생" };
+
+  function makeHotspot(h) {
+    const b = document.createElement("button");
+    b.type = "button";
+    let cls = "ov-hotspot ov-hotspot-" + h.g;
+    if (h.x < 7) cls += " tip-l";
+    else if (h.x + h.w > 93) cls += " tip-r";
+    b.className = cls;
+    b.style.left = h.x + "%";
+    b.style.top = h.y + "%";
+    b.style.width = h.w + "%";
+    b.style.height = h.h + "%";
+    b.dataset.name = h.n;
+    b.dataset.group = h.g;
+    b.dataset.tip = h.t;
+    const act = h.g === "student" ? "선배 목록에서 찾기" : "상세 정보 열기";
+    b.setAttribute("aria-label", (GROUP_LABEL[h.g] || "선배") + " " + h.t + " — " + act);
+    return b;
+  }
+  function fillHotspots(box) {
+    if (!box || !HS.length) return;
+    const frag = document.createDocumentFragment();
+    HS.forEach(h => frag.appendChild(makeHotspot(h)));
+    box.appendChild(frag);
+  }
+  fillHotspots(inlineBox);
+  fillHotspots(lbBox);
+
+  function flashCard(el) {
+    if (!el) return;
+    el.classList.remove("illus-flash");
+    void el.offsetWidth;
+    el.classList.add("illus-flash");
+    clearTimeout(el._illusFlashT);
+    el._illusFlashT = setTimeout(() => el.classList.remove("illus-flash"), 3200);
+  }
+
+  function goToIllustratedPerson(btn) {
+    const name = btn.dataset.name;
+    const grp = btn.dataset.group;
+    if (grp === "faculty") {
+      const f = FACULTY_MENTORS.find(x => x.name === name);
+      if (!f) return false;
+      openFacModal(f);
+      return true;
+    }
+    if (grp === "alumni") {
+      const s = alumnusByName(name);
+      if (!s) return false;
+      openModal(s);
+      return true;
+    }
+    /* 재학생·후보생: 필터·검색으로 카드가 가려져 있으면 전체 보기로 되돌린 뒤 그 카드로 이동 */
+    const shown = Array.from(document.querySelectorAll("#studentGrid .student-card")).some(c => {
+      const s = STUDENTS[Number(c.dataset.idx)];
+      return s && !s.alum && s.name === name;
+    });
+    if (!shown) resetAll();
+    const idx = STUDENTS.findIndex(s => !s.alum && s.name === name);
+    if (idx < 0) return false;
+    const card = document.querySelector(`#studentGrid .student-card[data-idx="${idx}"]`);
+    if (!card) return false;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    flashCard(card);
+    card.setAttribute("tabindex", "-1");
+    try { card.focus({ preventScroll: true }); } catch (e) {}
+    return true;
+  }
+
+  function onHotspotClick(e) {
+    const btn = e.target.closest(".ov-hotspot");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const inLightbox = bd.classList.contains("open") && bd.contains(btn);
+    if (inLightbox) closeIllus(false);
+    if (!goToIllustratedPerson(btn)) console.warn("일러스트 핫스팟 대상 없음:", btn.dataset.group, btn.dataset.name);
+  }
+  if (inlineBox) inlineBox.addEventListener("click", onHotspotClick);
+  if (lbBox) lbBox.addEventListener("click", onHotspotClick);
 })();
 
 </script>
