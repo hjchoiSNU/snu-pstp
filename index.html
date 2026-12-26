@@ -991,6 +991,8 @@
   .career-topic { display: block; margin-top: 2px; color: var(--quiet); font-size: 11.5px; }
   .career-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
   .career-foot .detail-hint { font-size: 11.5px; }
+  button.fac-more { appearance: none; border: none; background: transparent; padding: 0; font-family: inherit; cursor: pointer; }
+  button.fac-more:hover { color: var(--amber); text-decoration: underline; text-underline-offset: 2px; }
 
   /* ===== Q&A accordion ===== */
   .qa-list { display: flex; flex-direction: column; gap: 8px; }
@@ -2504,7 +2506,7 @@ function renderFaculty() {
     const idx = FACULTY_MENTORS.indexOf(f);
     const photo = "./faculty/" + encodeURIComponent(f.name) + ".jpg";
     return `
-      <article class="student-card fac-card" data-fac-idx="${idx}" tabindex="0" role="button" aria-label="${escHtml(f.name)} 교수 상세 정보 보기">
+      <article class="student-card fac-card" data-fac-idx="${idx}">
         <div>
           <div class="row-top">
             <div class="person-left">
@@ -2529,7 +2531,7 @@ function renderFaculty() {
         <div class="card-foot">
           ${f.email ? `<button class="ask-btn" type="button" data-fac-ask="${idx}">편하게 질문하기</button>` : `<span class="detail-hint">이메일 비공개</span>`}
           <a class="detail-hint fac-link" href="${escHtml(f.profile)}" target="_blank" rel="noopener">공식 프로필 →</a>
-          <span class="detail-hint">자세히 보기 →</span>
+          <button class="detail-hint fac-more" type="button" data-fac-open="${idx}">자세히 보기 →</button>
         </div>
       </article>`;
   }).join("");
@@ -2692,7 +2694,7 @@ function renderCareer() {
     const p3 = alumPhase3(s);
     const prog = alumProgram(s);
     const photo = s.photo ? `<img src="${escHtml(s.photo)}" alt="${escHtml(s.name)} 선배 프로필 사진" loading="lazy" decoding="async" onerror="this.remove()">` : "";
-    return `<article class="career-card" data-alum-name="${escHtml(s.name)}" tabindex="0" role="button" aria-label="${escHtml(s.name)} 선배 상세 경력 보기">
+    return `<article class="career-card" data-alum-name="${escHtml(s.name)}">
       <div class="career-head">
         <div class="career-face" aria-hidden="true"><span>${escHtml((s.name || "?").slice(0, 1))}</span>${photo}</div>
         <div class="career-id">
@@ -2718,7 +2720,7 @@ function renderCareer() {
       <div class="career-foot">
         ${s.email ? `<button class="ask-btn" type="button" data-ask-alum="${escHtml(s.name)}">편하게 질문하기</button>` : `<span class="detail-hint">이메일 비공개</span>`}
         ${s.profile ? `<a class="detail-hint fac-link" href="${escHtml(s.profile)}" target="_blank" rel="noopener">공식 프로필 →</a>` : ""}
-        <span class="detail-hint" style="margin-left:auto;">자세히 보기 →</span>
+        <button class="detail-hint fac-more" type="button" style="margin-left:auto;" data-alum-open="${escHtml(s.name)}">자세히 보기 →</button>
       </div>
     </article>`;
   }).join("");
@@ -2783,28 +2785,11 @@ document.getElementById("facGrid").addEventListener("click", e => {
   const f = FACULTY_MENTORS[Number(card.dataset.facIdx)];
   if (f) openFacModal(f);
 });
-document.getElementById("facGrid").addEventListener("keydown", e => {
-  if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
-  const card = e.target.closest(".fac-card");
-  if (!card || e.target.closest("button, a")) return;
-  e.preventDefault();
-  const f = FACULTY_MENTORS[Number(card.dataset.facIdx)];
-  if (f) openFacModal(f);
-});
-
 /* 졸업 선배 경력 경로 카드 → 상세 모달 (질문하기·공식 프로필 링크는 제외) */
 document.getElementById("careerGrid").addEventListener("click", e => {
   if (e.target.closest("button, a")) return;
   const card = e.target.closest(".career-card");
   if (!card) return;
-  const s = alumnusByName(card.dataset.alumName);
-  if (s) openModal(s);
-});
-document.getElementById("careerGrid").addEventListener("keydown", e => {
-  if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
-  const card = e.target.closest(".career-card");
-  if (!card || e.target.closest("button, a")) return;
-  e.preventDefault();
   const s = alumnusByName(card.dataset.alumName);
   if (s) openModal(s);
 });
@@ -2822,6 +2807,20 @@ document.addEventListener("click", e => {
   if (askBtn) {
     e.preventDefault();
     openAskHelper(STUDENTS[Number(askBtn.dataset.askIdx)]);
+    return;
+  }
+  const facOpen = e.target.closest("[data-fac-open]");
+  if (facOpen) {
+    e.preventDefault();
+    const fo = FACULTY_MENTORS[Number(facOpen.dataset.facOpen)];
+    if (fo) openFacModal(fo);
+    return;
+  }
+  const alumOpen = e.target.closest("[data-alum-open]");
+  if (alumOpen) {
+    e.preventDefault();
+    const ao = alumnusByName(alumOpen.dataset.alumOpen);
+    if (ao) openModal(ao);
     return;
   }
   const askAlum = e.target.closest("[data-ask-alum]");
