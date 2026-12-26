@@ -1221,7 +1221,7 @@
       <a href="#overview" data-tn="overview">Overview</a>
       <a href="#apply" data-tn="apply">지원안내</a>
       <a href="#selfcheck" data-tn="selfcheck">자가진단</a>
-      <a href="#listSection" data-tn="list">선배 66명</a>
+      <a href="#listSection" data-tn="list" data-spy="#pathwayHead">선배 66명</a>
       <a href="#advisors" data-tn="advisors">지도교수</a>
       <a href="#career" data-tn="career">경력·Q&amp;A</a>
     </div>
@@ -2675,7 +2675,12 @@ function initTopNav() {
   const nav = document.getElementById("topnav");
   if (!nav) return;
   const links = Array.from(nav.querySelectorAll(".tn-links a"));
-  const targets = links.map(a => ({ a, el: document.querySelector(a.getAttribute("href")) })).filter(t => t.el);
+  const targets = [];
+  links.forEach(a => {
+    const sels = [a.getAttribute("href")];
+    if (a.dataset.spy) sels.push(...a.dataset.spy.split(","));
+    sels.forEach(sel => { const el = document.querySelector(sel); if (el) targets.push({ a, el }); });
+  });
   targets.sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
   let ticking = false;
   function update() {
