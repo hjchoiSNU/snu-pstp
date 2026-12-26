@@ -247,6 +247,7 @@
   }
 
   /* Search & Research Themes */
+  .explorer-wrap { display: flex; flex-direction: column; gap: 18px; }
   .explorer {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -1385,6 +1386,7 @@
   <div class="chip-row-label">진료과 · 기초 분야로 찾기</div>
   <div class="chips dept-chips" id="deptChips" role="group" aria-label="진료과 · 기초 분야 필터"></div>
 
+  <div class="explorer-wrap" id="explorerWrap">
   <section class="explorer" id="explorer" aria-label="선배 검색 및 주제·지도교수 필터">
     <span class="anchor-mark" id="advisors" aria-hidden="true"></span>
     <div class="search-row">
@@ -1410,6 +1412,7 @@
 
   <div class="grid" id="studentGrid"></div>
   <div class="empty" id="emptyState" style="display:none;">조건에 맞는 선배가 없습니다. 다른 키워드나 전체 보기를 눌러보세요.</div>
+  </div>
 
   <div class="section-head" id="facultyHead">
     <h2 class="section-title" id="facTitle">의대 졸업 선배 교수진 · 의사과학자의 길 모델</h2>
