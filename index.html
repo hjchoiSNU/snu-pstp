@@ -677,6 +677,285 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
+  /* ===== Big Picture Overview (전주기적 의사과학자 지원제도) ===== */
+  .overview {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ov-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--amber); }
+  .ov-title { font-family: Hahmlet, Pretendard, serif; font-size: 19px; font-weight: 700; margin: 4px 0 0; line-height: 1.35; }
+  .ov-sub { font-size: 12.5px; color: var(--quiet); margin: 5px 0 0; line-height: 1.55; }
+  .ov-flow { display: flex; align-items: stretch; gap: 6px; }
+  .ov-phase {
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ov-p1 { flex: 0.85 1 0; background: var(--blue-bg); border: 1px solid rgba(29, 78, 216, 0.18); justify-content: center; text-align: center; }
+  .ov-p2 { flex: 2.8 1 0; background: var(--fill); border: 1px solid var(--line); }
+  .ov-p3 { flex: 0.85 1 0; background: var(--teal-bg); border: 1px solid rgba(17, 100, 102, 0.18); justify-content: center; text-align: center; }
+  .ov-phase-tag {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  .ov-p1 .ov-phase-tag, .ov-p3 .ov-phase-tag { align-self: center; }
+  .ov-phase-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+  .ov-phase-item { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .ov-phase-note { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .ov-p2-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .ov-p2-stages { font-size: 13px; font-weight: 700; line-height: 1.35; }
+  .ov-degree {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px 8px;
+  }
+  .ov-track {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    width: 100%;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: box-shadow 120ms ease-out, border-color 120ms ease-out;
+  }
+  .ov-track-basic { border-color: rgba(29, 78, 216, 0.35); }
+  .ov-track-clin { border-color: rgba(17, 100, 102, 0.35); }
+  .ov-track.active { box-shadow: 0 0 0 2px var(--amber); }
+  .ov-track-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ov-track-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .ov-track-basic .ov-track-name { color: var(--blue); }
+  .ov-track-clin .ov-track-name { color: var(--teal); }
+  .ov-track-go { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .ov-prog-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ov-prog-block { flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ov-prog-title { font-size: 12px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .ov-prog-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 12px; line-height: 1.45; }
+  .ov-prog-name { font-weight: 600; color: var(--quiet); }
+  .ov-prog-amt { font-weight: 700; color: var(--ink); }
+  .ov-arrow { display: flex; align-items: center; justify-content: center; width: 18px; flex-shrink: 0; color: var(--faint); font-size: 18px; font-weight: 700; }
+  .ov-dest { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+  .ov-dest span { font-size: 12px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  @media (max-width: 820px) {
+    .ov-flow { flex-direction: column; }
+    .ov-p1, .ov-p2, .ov-p3 { flex: none; }
+    .ov-arrow { width: auto; height: 18px; transform: rotate(90deg); }
+  }
+
+  /* ===== Pathway 2대 트랙 ===== */
+  #pathway { scroll-margin-top: 12px; }
+  .tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 780px) { .tracks-grid { grid-template-columns: 1fr; } }
+  .track-card {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, border-color 120ms ease-out;
+  }
+  .track-card:active { transform: scale(0.985); }
+  .track-card-basic { border-color: rgba(29, 78, 216, 0.28); }
+  .track-card-clin { border-color: rgba(17, 100, 102, 0.28); }
+  .track-card.active { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+  .track-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .track-num { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; color: var(--amber); }
+  .track-count { font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .track-name { font-family: Hahmlet, Pretendard, serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .track-card-basic .track-name { color: var(--blue); }
+  .track-card-clin .track-name { color: var(--teal); }
+  .track-desc { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .track-break { font-size: 11.5px; font-weight: 600; color: var(--ink); background: var(--fill); border-radius: 10px; padding: 6px 10px; line-height: 1.45; }
+  .subpaths { margin-top: -6px; }
+  .chip-count { font-size: 11px; font-weight: 700; opacity: 0.72; }
+  .chip.active .chip-count { opacity: 0.92; }
+  .chip.zero { opacity: 0.45; }
+
+  /* ===== Advisor filter & active filter chips ===== */
+  .search-row { display: flex; gap: 8px; align-items: stretch; }
+  @media (max-width: 640px) { .search-row { flex-direction: column; } }
+  .search-row .search-box { flex: 1 1 auto; min-width: 0; }
+  .advisor-select {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 250px;
+    min-width: 0;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23566370' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 32px 0 12px;
+    max-width: 100%;
+    outline: none;
+    cursor: pointer;
+  }
+  @media (max-width: 640px) { .advisor-select { flex: none; width: 100%; } }
+  .advisor-select:focus { border-color: var(--ink); }
+  .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 2px; }
+  .active-filters[hidden] { display: none; }
+  .af-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin-right: 2px; }
+  .af-chip {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--amber-bg);
+    border: 1px solid rgba(184, 115, 24, 0.28);
+    border-radius: 999px;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .af-chip span { font-size: 11px; color: var(--quiet); }
+  .af-reset {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 5px 4px;
+  }
+  #listSection { scroll-margin-top: 12px; }
+  @media (min-width: 781px) { #listSection { scroll-margin-top: 190px; } }
+
+  /* ===== Track tags on cards ===== */
+  .badge-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .track-tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .track-tag-basic { background: var(--blue-bg); color: var(--blue); }
+  .track-tag-clin { background: var(--teal-bg); color: var(--teal); }
+
+  /* Clickable advisor chips (cards + detail modal) */
+  button.adv-chip {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  button.adv-chip:hover { background: var(--fill); }
+  button.adv-chip .adv-name { text-decoration: underline; text-decoration-color: rgba(128, 128, 128, 0.45); text-underline-offset: 3px; }
+  button.adv-chip:hover .adv-name { color: var(--amber); }
+
+  /* ===== Ask helper modal (질문 도우미) ===== */
+  .ask-backdrop { z-index: 60; }
+  .ask-kicker { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+  .ask-email-card { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ask-email-label { font-size: 11px; color: var(--quiet); margin-bottom: 2px; }
+  .ask-email-val { font-size: 14.5px; font-weight: 700; word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .ask-copy-btn {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 0 12px;
+    min-height: 38px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ask-subject { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+  .ask-body { white-space: pre-wrap; }
+  .ask-copy-template {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 10px;
+    border: 1px solid rgba(184, 115, 24, 0.35);
+    background: var(--paper);
+    color: var(--amber);
+    border-radius: 10px;
+    padding: 8px 12px;
+    min-height: 38px;
+    cursor: pointer;
+  }
+  .ask-actions { flex-wrap: wrap; }
+  .ask-actions .action-btn { min-width: 140px; }
+  .ask-status { min-height: 18px; font-size: 12.5px; font-weight: 600; color: var(--teal); }
+  .ask-status.err { color: #B42318; }
+
+  /* ===== Career path (졸업 선배 실제 경로) ===== */
+  .career-section, .qa-section { display: flex; flex-direction: column; gap: 10px; }
+  .career-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .career-grid { grid-template-columns: 1fr; } }
+  .career-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .career-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .career-name { font-family: Hahmlet, Pretendard, serif; font-size: 16px; font-weight: 700; }
+  .career-now { font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+  .career-major { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+  .career-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
+  .career-step { font-size: 11.5px; font-weight: 600; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; line-height: 1.35; }
+  .career-arrow { font-size: 11px; color: var(--faint); }
+  .career-note { font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+
+  /* ===== Q&A accordion ===== */
+  .qa-list { display: flex; flex-direction: column; gap: 8px; }
+  .qa-item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+  .qa-item summary { list-style: none; cursor: pointer; padding: 14px 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .qa-item summary::-webkit-details-marker { display: none; }
+  .qa-item summary::after { content: "+"; flex-shrink: 0; font-size: 19px; line-height: 1; font-weight: 600; color: var(--amber); }
+  .qa-item[open] summary::after { content: "−"; }
+  .qa-a { font-size: 13.5px; line-height: 1.68; color: var(--ink); border-top: 1px solid var(--line); padding: 12px 0 14px; }
+  .qa-a p { margin: 0 0 8px; }
+  .qa-a p:last-child, .qa-a ul:last-child { margin-bottom: 0; }
+  .qa-a ul { margin: 4px 0 8px; padding-left: 18px; }
+  .qa-a li { margin-bottom: 4px; }
+  .qa-a strong { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -697,7 +976,7 @@
     <div class="reassure-strip">
       <div class="reassure-box">
         <strong>정해진 하나의 길은 없어요</strong>
-        <span>전일제·부분제·기초연구연수의까지 각자의 시기와 속도에 맞춘 다양한 경로가 열려 있습니다.</span>
+        <span>기초 의사과학자 track과 전문의 의사과학자 track, 그 안의 전일제·부분제·기초연구연수의까지 각자의 시기와 속도에 맞춘 경로가 열려 있습니다.</span>
       </div>
       <div class="reassure-box">
         <strong>선배들이 먼저 걸어간 자리</strong>
@@ -705,20 +984,111 @@
       </div>
       <div class="reassure-box">
         <strong>부담 없이 물어봐도 괜찮아요</strong>
-        <span>모든 선배 카드에 첫 인사 메일 초안이 준비되어 있어 클릭 한 번으로 질문을 보낼 수 있습니다.</span>
+        <span>‘편하게 질문하기’를 누르면 질문 도우미가 열려 이메일 주소 복사, 이름 맞춤 첫 인사 템플릿, Gmail 웹 작성, 메일 앱 열기까지 한 번에 됩니다.</span>
       </div>
     </div>
   </header>
 
-  <section class="explorer" aria-label="선배 검색 및 주제 필터">
-    <div class="search-box" role="search">
-      <svg class="glyph search-icon" aria-hidden="true"><use href="#glyph-search"></use></svg>
-      <input id="searchInput" class="search-input" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="선배 검색 (이름, 진료과, 전공, 연구주제, 지도교수)" placeholder="이름·진료과·연구분야·지도교수 검색 (예: 신경과, 비만, 김종일)">
-      <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-      </button>
+  <section class="overview" id="overview" aria-labelledby="ovTitle">
+    <div class="ov-head">
+      <div class="ov-kicker">BIG PICTURE OVERVIEW · 전주기적 의사과학자 지원제도</div>
+      <h2 class="ov-title" id="ovTitle">의대에서 연구실까지, 한눈에 보는 의사과학자의 길</h2>
+      <p class="ov-sub">서울대학교 의과대학 의사과학자 양성사업단의 전주기 지원제도입니다. <strong>기초 의사과학자 track</strong>·<strong>전문의 의사과학자 track</strong> 블록을 누르면 아래 Pathway와 선배 목록이 그 트랙으로 자연스럽게 이어집니다.</p>
     </div>
-    <div class="search-hint">여러 단어는 띄어 쓰면 모두 포함한 선배만 보여 드려요 · 지도교수 소속·전공분야(해부학, 생화학 등), 임상전공·직위(신경과, 조교수, 분당 등)까지 검색됩니다</div>
+    <div class="ov-flow">
+      <div class="ov-phase ov-p1">
+        <span class="ov-phase-tag">PHASE 1</span>
+        <div class="ov-phase-title">의과대학</div>
+        <div class="ov-phase-item">학·석사 연계제도</div>
+        <div class="ov-phase-note">의예과·의학과 과정에서 연구 경험을 쌓고 의사과학자의 길을 준비</div>
+      </div>
+      <div class="ov-arrow" aria-hidden="true">→</div>
+      <div class="ov-phase ov-p2">
+        <div class="ov-p2-top">
+          <span class="ov-phase-tag">PHASE 2</span>
+          <span class="ov-p2-stages">수련의 · 전공의 · 전임의 · 군전문연구요원</span>
+        </div>
+        <div class="ov-degree">석사 · 박사 대학원 과정</div>
+        <button class="ov-track ov-track-basic" type="button" data-track="기초" aria-label="Track 01 기초 의사과학자 track 선배 보기">
+          <span class="ov-track-head">
+            <span class="ov-track-name">Track 01 · 기초 의사과학자 track</span>
+            <span class="ov-track-go">선배 보기 →</span>
+          </span>
+          <span class="ov-prog-block">
+            <span class="ov-prog-title">전일제 대학원 연구 지원 사업</span>
+            <span class="ov-prog-row"><span class="ov-prog-name">보산진트랙</span><span class="ov-prog-amt">인건비 0.5억 + 연구비 0.5억</span></span>
+            <span class="ov-prog-row"><span class="ov-prog-name">서울대자체트랙(기초연구연수의)</span><span class="ov-prog-amt">인건비 0.4억</span></span>
+          </span>
+        </button>
+        <button class="ov-track ov-track-clin" type="button" data-track="전문의" aria-label="Track 02 전문의 의사과학자 track 선배 보기">
+          <span class="ov-track-head">
+            <span class="ov-track-name">Track 02 · 전문의 의사과학자 track</span>
+            <span class="ov-track-go">선배 보기 →</span>
+          </span>
+          <span class="ov-prog-grid">
+            <span class="ov-prog-block">
+              <span class="ov-prog-title">부분제 대학원 연구 지원 사업</span>
+              <span class="ov-prog-row"><span class="ov-prog-name">보산진트랙</span><span class="ov-prog-amt">장학금 0.1억 + 연구비 0.2억</span></span>
+              <span class="ov-prog-row"><span class="ov-prog-name">서울대자체트랙</span><span class="ov-prog-amt">장학금 0.1억 + 연구비 0.2억</span></span>
+            </span>
+            <span class="ov-prog-block">
+              <span class="ov-prog-title">전일제 대학원 연구 지원 사업</span>
+              <span class="ov-prog-row"><span class="ov-prog-name">보산진트랙</span><span class="ov-prog-amt">인건비 0.5억 + 연구비 0.5억</span></span>
+              <span class="ov-prog-row"><span class="ov-prog-name">서울대자체트랙(기초연구연수의)</span><span class="ov-prog-amt">인건비 0.4억</span></span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="ov-arrow" aria-hidden="true">→</div>
+      <div class="ov-phase ov-p3">
+        <span class="ov-phase-tag">PHASE 3</span>
+        <div class="ov-phase-title">박사후 연구지원 사업</div>
+        <div class="ov-dest"><span>병원</span><span>대학</span><span>연구소 · 정부 · 기업</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head" id="pathwayHead">
+    <h2 class="section-title">Pathway · 선배들이 걸어가는 두 갈래 트랙</h2>
+    <span class="section-meta">트랙을 먼저 고르고, 아래 세부 경로로 좁혀 보세요</span>
+  </div>
+  <section class="tracks-grid" id="pathway" aria-label="Pathway 2대 트랙 분류">
+    <button class="track-card track-card-basic" data-track="기초" type="button">
+      <div class="track-top"><span class="track-num">TRACK 01 · BASIC PHYSICIAN-SCIENTIST</span><span class="track-count" id="cnt-track-basic">0명</span></div>
+      <div class="track-name">기초 의사과학자 track</div>
+      <div class="track-desc">의과대학 졸업 후 임상 수련 없이 곧바로 전일제 대학원 연구 지원 사업으로 진입하는 트랙 — 기초연구·학위 중심의 전일제, 기초연구연수의, 2027 후보생까지</div>
+      <div class="track-break" id="break-basic"></div>
+    </button>
+    <button class="track-card track-card-clin" data-track="전문의" type="button">
+      <div class="track-top"><span class="track-num">TRACK 02 · CLINICIAN PHYSICIAN-SCIENTIST</span><span class="track-count" id="cnt-track-clin">0명</span></div>
+      <div class="track-name">전문의 의사과학자 track</div>
+      <div class="track-desc">수련의·전공의·전임의·군전문연구요원 등 임상 수련과 병행하거나 수련 후 진입하는 트랙 — 부분제 대학원 연구 지원 사업, 수련 후 전일제·박사후(Phase 3)까지</div>
+      <div class="track-break" id="break-clin"></div>
+    </button>
+  </section>
+  <div class="chips subpaths" id="pathChips" role="group" aria-label="세부 경로 필터">
+    <button class="chip active" data-cat="전체" type="button">세부 경로 전체 <span class="chip-count" data-cat-count="전체"></span></button>
+    <button class="chip" data-cat="전일제" type="button">전일제 대학원 <span class="chip-count" data-cat-count="전일제"></span></button>
+    <button class="chip" data-cat="부분제" type="button">부분제 대학원 <span class="chip-count" data-cat-count="부분제"></span></button>
+    <button class="chip" data-cat="기초연수의·기타" type="button">기초연구연수의 <span class="chip-count" data-cat-count="기초연수의·기타"></span></button>
+    <button class="chip" data-cat="후보생" type="button">2027 후보생 <span class="chip-count" data-cat-count="후보생"></span></button>
+    <button class="chip" data-cat="졸업선배" type="button">졸업 선배 · Phase 3 <span class="chip-count" data-cat-count="졸업선배"></span></button>
+  </div>
+
+  <section class="explorer" id="explorer" aria-label="선배 검색 및 주제·지도교수 필터">
+    <div class="search-row">
+      <div class="search-box" role="search">
+        <svg class="glyph search-icon" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="searchInput" class="search-input" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="선배 검색 (이름, 진료과, 전공, 연구주제, 지도교수)" placeholder="이름·진료과·연구분야·지도교수 검색 (예: 신경과, 비만, 김종일)">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <select id="advisorSelect" class="advisor-select" aria-label="지도교수·연구실별 모아보기">
+        <option value="">지도교수·연구실별 모아보기 · 전체</option>
+      </select>
+    </div>
+    <div class="search-hint">여러 단어는 띄어 쓰면 모두 포함한 선배만 보여 드려요 · 지도교수 이름을 누르거나 드롭다운으로 그 교수님이 지도하는 선배만 모아 볼 수 있어요 · 지도교수 소속·전공분야(해부학, 생화학 등), 임상전공·직위(신경과, 조교수, 분당 등)까지 검색됩니다</div>
     <div class="chips" id="themeChips">
       <button class="chip active" data-theme="ALL">전체 보기</button>
       <button class="chip" data-theme="BRAIN">뇌·신경·인지</button>
@@ -728,60 +1098,90 @@
     </div>
   </section>
 
-  <div class="section-head">
-    <h2 class="section-title">선배들이 걸어가는 네 갈래 길 · 그리고 그 너머</h2>
-    <span class="section-meta">카드를 누르면 해당 선배들을 모아봅니다 · 검색어와 함께 좁혀집니다</span>
-  </div>
-  <section class="paths-grid" id="pathsGrid">
-    <button class="path-card" data-cat="전일제" type="button">
-      <div>
-        <div class="path-num">PATH 01 · FULL-TIME</div>
-        <div class="path-name">전일제 의사과학자</div>
-        <div class="path-desc">의대 졸업 또는 수련 후 온전히 연구에 몰입해 박사 학위와 독립 연구를 준비하는 길</div>
-      </div>
-      <div class="path-count" id="cnt-full">0명</div>
-    </button>
-    <button class="path-card" data-cat="부분제" type="button">
-      <div>
-        <div class="path-num">PATH 02 · PART-TIME</div>
-        <div class="path-name">임상·연구 병행 (부분제)</div>
-        <div class="path-desc">전공의·전임의 수련과 진료 현장의 질문을 놓치지 않고 연구를 함께 키워가는 길</div>
-      </div>
-      <div class="path-count" id="cnt-part">0명</div>
-    </button>
-    <button class="path-card" data-cat="기초연수의·기타" type="button">
-      <div>
-        <div class="path-num">PATH 03 · FELLOW</div>
-        <div class="path-name">기초연구연수의 · 캠퍼스</div>
-        <div class="path-desc">연건 캠퍼스 곳곳의 기초연구실에서 시냅스·법의학·유전학을 탐구하는 동료·선배들</div>
-      </div>
-      <div class="path-count" id="cnt-fellow">0명</div>
-    </button>
-    <button class="path-card" data-cat="후보생" type="button">
-      <div>
-        <div class="path-num">PATH 04 · NEXT</div>
-        <div class="path-name">함께 시작하는 후보생</div>
-        <div class="path-desc">본과 4학년부터 전공의까지, 2027년 의사과학자의 길을 새롭게 준비하는 동기·후배들</div>
-      </div>
-      <div class="path-count" id="cnt-cand">0명</div>
-    </button>
-    <button class="path-card path-card-alum" data-cat="졸업선배" type="button">
-      <div>
-        <div class="path-num">PATH 05 · ALUMNI ROLE MODELS</div>
-        <div class="path-name">졸업 선배 · 롤모델</div>
-        <div class="path-desc">박사학위를 받고 교수·임상의과학자·연구자로 자리 잡은 선배들 — 이 길을 먼저 걸어간 사람들은 지금 어디에서 무엇을 연구할까요</div>
-      </div>
-      <div class="path-count" id="cnt-alum">0명</div>
-    </button>
-  </section>
-
-  <div class="section-head">
+  <div class="section-head" id="listSection">
     <h2 class="section-title" id="listHeading">전체 선배·동료 명단</h2>
     <span class="section-meta" id="resultCount"></span>
   </div>
+  <div class="active-filters" id="activeFilters" hidden></div>
 
   <div class="grid" id="studentGrid"></div>
   <div class="empty" id="emptyState" style="display:none;">조건에 맞는 선배가 없습니다. 다른 키워드나 전체 보기를 눌러보세요.</div>
+
+  <section class="career-section" id="career" aria-labelledby="careerTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="careerTitle">졸업 선배들의 실제 경력 경로 · Phase 3 이후</h2>
+      <span class="section-meta" id="careerSummary"></span>
+    </div>
+    <div class="career-grid" id="careerGrid"></div>
+  </section>
+
+  <section class="qa-section" id="qa" aria-labelledby="qaTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="qaTitle">자주 묻는 질문 · Q&amp;A</h2>
+      <span class="section-meta">의대생·후보생이 많이 묻는 질문을 모았습니다 · 질문을 누르면 답이 열립니다</span>
+    </div>
+    <div class="qa-list">
+      <details class="qa-item" open>
+        <summary>2027년 Phase 2 지원 일정은 어떻게 되나요?</summary>
+        <div class="qa-a">
+          <p>2027년도 Phase 2는 <strong>서류 마감 2027. 1. 8.(금) 16:00</strong>, <strong>면접 1. 13.(수)</strong> 일정으로 진행됩니다. 2027년 1월 통합워크숍 참관 신청과 함께 Phase 2 지원을 준비 중인 후보생(박경석 선배)도 있습니다.</p>
+          <p>본교 의학과 4학년으로 1월 의사 국시 후 지원서를 제출할 예정인 김형락 후보생처럼, 학년과 수련 단계에 따라 준비 시점이 다릅니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>기초 의사과학자 track과 전문의 의사과학자 track은 무엇이 다른가요?</summary>
+        <div class="qa-a">
+          <p><strong>기초 의사과학자 track(Track 01)</strong>은 의과대학 졸업 후 임상 수련 없이 곧바로 전일제 대학원 연구 지원 사업으로 진입하는 길입니다.</p>
+          <p><strong>전문의 의사과학자 track(Track 02)</strong>은 수련의·전공의·전임의·군전문연구요원 등 임상 수련과 병행하거나 수련 후에 진입하는 길로, 부분제 대학원 연구 지원 사업과 수련 후 전일제·박사후 과정을 모두 포함합니다.</p>
+          <p>Phase 2에서 기초 track은 전일제 대학원 연구 지원 사업만 있고, 전문의 track은 부분제와 전일제 대학원 연구 지원 사업이 모두 있습니다. 위 Big Picture Overview의 트랙 블록을 누르면 해당 트랙 선배만 모아 볼 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>트랙과 전형에 따라 지원금은 어떻게 다른가요?</summary>
+        <div class="qa-a">
+          <ul>
+            <li><strong>부분제 대학원 연구 지원 사업</strong>(전문의 track) — 보산진트랙: 장학금 0.1억 + 연구비 0.2억 · 서울대자체트랙: 장학금 0.1억 + 연구비 0.2억</li>
+            <li><strong>전일제 대학원 연구 지원 사업</strong>(기초·전문의 track 공통) — 보산진트랙: 인건비 0.5억 + 연구비 0.5억 · 서울대자체트랙(기초연구연수의): 인건비 0.4억</li>
+          </ul>
+          <p>같은 전일제 사업이라도 보산진트랙과 서울대자체트랙(기초연구연수의)은 지원 내용이 다릅니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>전공의 수련과 연구를 병행(부분제)할 수 있나요? 팁이 있나요?</summary>
+        <div class="qa-a">
+          <p>가능합니다. 2026년 12월 기준 부분제 선배 17명은 전공의 1~4년차(내과·신경과·정형외과·이비인후과·진단검사의학과·병리과·피부과·재활의학과·예방의학과)와 임상전임강사(소아청소년과·가정의학과)로 일하면서 대학원 과정을 함께 밟고 있습니다.</p>
+          <p>부분제로 시작해 전일제로 전환하는 경우도 있습니다. 온동석 선배는 2027년 휴학 후 2028년 전일제 지원 예정, 노원준·홍민정 선배는 2028.03 전일제 진입 예정, 주태현 선배는 2029.03 전일제 진입 예정입니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>임상 수련 없이 바로 전일제 대학원으로 갈 수 있나요?</summary>
+        <div class="qa-a">
+          <p>네. 기초 의사과학자 track의 전일제 대학원 연구 지원 사업이 그 길입니다. 2026년 12월 기준 전일제 선배 17명 중 8명이 임상전공 없이 전일제로 진입했고, 기초연구연수의·캠퍼스 3명(김정호·임소정·신민경)도 기초 track에 있습니다.</p>
+          <p>학석사 연계(이무혁 선배)나 공학·융합 전공(이진규·강봉균 선배)으로 온 경우도 있고, 최형진 교수 연구실(MOTIVE Lab)의 이태성·황보아름 선배처럼 의과학·중개의학으로 진입한 경우도 있습니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>졸업하면 어떤 길이 있나요? (Phase 3)</summary>
+        <div class="qa-a">
+          <p>Phase 3는 박사후 연구지원 사업입니다. 이후 병원·대학·연구소, 정부, 기업으로 이어집니다.</p>
+          <p>졸업 선배 22명은 현재 대학병원 조교수·교수·전임의, 대학 교수, 박사후연구원 등으로 자리 잡았습니다. 김진아·이한재·홍상빈 선배는 2026년 의사과학자 박사후연구지원사업에, 안규식 선배는 2025년 사업에 선정되었습니다. 최재용 선배는 2025.03 강원대학교 의과대학 교수로 임용되었고, 전영글 선배는 서울대학교 의학연구원 연구전담교수로 있습니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>선배에게 어떻게 첫 연락을 드리나요?</summary>
+        <div class="qa-a">
+          <p>선배 카드의 <strong>‘편하게 질문하기’</strong> 버튼을 누르면 질문 도우미가 열립니다. 선배 이메일 주소 복사, 선배 이름에 맞춘 첫 인사 질문 템플릿 복사, Gmail 웹에서 바로 쓰기, 기본 메일 앱 열기 중 편한 방법을 고르면 됩니다.</p>
+          <p>이메일 주소가 없는 선배는 상세 정보에서 소속과 경력 경로를 확인할 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="qa-item">
+        <summary>지도교수·연구실별로 선배들을 모아 볼 수 있나요?</summary>
+        <div class="qa-a">
+          <p>네. 검색창 옆 <strong>‘지도교수·연구실별 모아보기’</strong> 드롭다운에서 교수님을 고르거나, 카드·상세 화면에 표시된 지도교수 이름을 누르면 그 교수님이 지도하는 선배들만 모아서 볼 수 있습니다. 검색창에서는 연구분야·진료과·지도교수 소속(해부학, 생화학 등)까지 찾을 수 있습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
   <section class="admin-bar">
     <div>
@@ -812,10 +1212,43 @@
     </div>
     <div class="detail-list" id="mDetails"></div>
     <div class="draft-box" id="mDraftBox" style="display:none;">
-      <div class="draft-title">첫 인사 메일 초안 (클릭 한 번으로 바로 열립니다)</div>
+      <div class="draft-title">첫 인사 메일 초안 · 질문 도우미에서 복사하거나 Gmail로 바로 보낼 수 있어요</div>
       <div id="mDraftPreview"></div>
     </div>
     <div class="action-row" id="mActions"></div>
+  </div>
+</div>
+
+<div class="backdrop ask-backdrop" id="askBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="askName">
+    <div class="sheet-head">
+      <div>
+        <div class="ask-kicker">편하게 질문하기 · 질문 도우미</div>
+        <h2 class="sheet-name" id="askName"></h2>
+        <div class="s-sub" id="askSub"></div>
+      </div>
+      <button class="sheet-close" id="askClose" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="ask-email-card">
+      <div>
+        <div class="ask-email-label">선배 이메일 주소</div>
+        <div class="ask-email-val" id="askEmail"></div>
+      </div>
+      <button class="ask-copy-btn" id="askCopyEmail" type="button">주소 복사</button>
+    </div>
+    <div class="draft-box">
+      <div class="draft-title">첫 인사 질문 템플릿 · 선배 이름에 맞춰 미리 써 두었어요</div>
+      <div class="ask-subject" id="askSubject"></div>
+      <div class="ask-body" id="askBody"></div>
+      <button class="ask-copy-template" id="askCopyTemplate" type="button">템플릿 복사</button>
+    </div>
+    <div class="action-row ask-actions">
+      <a class="action-btn" id="askGmail" href="#" target="_blank" rel="noopener">Gmail 웹에서 쓰기</a>
+      <a class="action-btn secondary" id="askMailto" href="#">기본 메일 앱 열기</a>
+    </div>
+    <div class="ask-status" id="askStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
 
@@ -861,9 +1294,12 @@ window.onSheetLoaded = function(res) {
 <script>
 const initial = window.initialData || {};
 let STUDENTS = (initial.students || []).concat(window.ALUMNI_LIST || []);
+let currentTrack = "ALL";   /* "ALL" | "기초" | "전문의" */
 let currentCat = "전체";
 let currentTheme = "ALL";
+let currentAdvisor = "";
 let searchQuery = "";
+let askTarget = null;
 
 if (initial.links) {
   if (initial.links.form_url) document.getElementById("linkForm").href = initial.links.form_url;
@@ -876,6 +1312,48 @@ const THEME_KEYWORDS = {
   AI: ["인공지능", "ai", "바이오센서", "액추에이터", "근전도", "임베딩", "멀티모달", "x선", "의료기기", "웨어러블", "기계학습", "영상"],
   ORGAN: ["오가노이드", "지방간", "신장", "혈관", "대동맥", "장운동", "망막", "피부", "뼈", "골수"]
 };
+const THEME_LABELS = { ALL: "전체", BRAIN: "뇌·신경·인지", CANCER: "암·면역·유전체", AI: "AI·의료기기·공학", ORGAN: "대사·오가노이드·혈관" };
+const TRACK_SHORT = { "기초": "기초 의사과학자 track", "전문의": "전문의 의사과학자 track" };
+const TRACK_FULL = { "기초": "Track 01 · 기초 의사과학자 track", "전문의": "Track 02 · 전문의 의사과학자 track" };
+const TRACK_BREAK_ORDER = ["전일제", "부분제", "기초연수의·기타", "후보생", "졸업선배"];
+const TRACK_BREAK_LABELS = { "전일제": "전일제", "부분제": "부분제", "기초연수의·기타": "기초연구연수의", "후보생": "2027 후보생", "졸업선배": "졸업 선배" };
+const CAT_TITLES = {
+  "전일제": "전일제 의사과학자 선배들",
+  "부분제": "임상·연구 병행(부분제) 선배들",
+  "기초연수의·기타": "기초연구연수의 · 캠퍼스 선배들",
+  "후보생": "2027 함께 시작하는 후보생",
+  "졸업선배": "졸업한 선배 · 롤모델 (박사학위 취득 후)"
+};
+
+/* Track mapping:
+   기초 의사과학자 track  — 의과대학 졸업 후 임상 수련 없이 곧바로 전일제 대학원 연구 지원 사업으로 진입
+   전문의 의사과학자 track — 수련의·전공의·전임의·군전문연구요원 등 임상 수련과 병행하거나 수련 후 진입 (부분제 포함) */
+function trackOf(s) {
+  if (!s) return "기초";
+  if (s.track === "기초" || s.track === "전문의") return s.track;
+  const cat = s.cat || "";
+  const clinical = String(s.clinical || "").trim();
+  const hasClinic = !!clinical && clinical !== "-" && !/^(미상|미기재|없음)$/.test(clinical);
+  if (cat === "부분제") return "전문의";
+  if (cat === "기초연수의·기타") return "기초";
+  if (cat === "후보생") {
+    const txt = [clinical, s.badge, s.major, s.note].join(" ");
+    return /(전임의|전공의|진료교수|진료조교수|부분제)/.test(txt) ? "전문의" : "기초";
+  }
+  if (cat === "졸업선배") {
+    const period = String(s.period || "");
+    if (/기초연구연수의|기초연수의/.test(period)) return "기초";
+    if (/전공의 지원|부분제/.test(period)) return "전문의";
+    if (/(조교수|교수|전임의|전문의|진료)/.test(clinical) && !/(박사후연구원|연구원|연구전담교수)/.test(clinical)) return "전문의";
+    return "기초";
+  }
+  /* 전일제·기타: 임상전공이 적혀 있으면 수련 후 전일제(전문의 track), 없으면 기초 track */
+  return hasClinic ? "전문의" : "기초";
+}
+function matchesTrack(s, track) {
+  return track === "ALL" || trackOf(s) === track;
+}
+function trackLabelOf(s) { return TRACK_FULL[trackOf(s)]; }
 
 function buildMailDraft(s) {
   const topicText = s.topic ? `'${s.topic.slice(0, 60)}${s.topic.length > 60 ? "..." : ""}' 연구와 ` : "";
@@ -884,13 +1362,32 @@ function buildMailDraft(s) {
   return { subject, body, href: `mailto:${s.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
 }
 
+function breakdownText(list) {
+  return TRACK_BREAK_ORDER.map(cat => {
+    const n = list.filter(s => s.cat === cat).length;
+    return n ? `${TRACK_BREAK_LABELS[cat]} ${n}` : "";
+  }).filter(Boolean).join(" · ");
+}
+
 function updateCounts() {
-  document.getElementById("cnt-full").textContent = STUDENTS.filter(s => s.cat === "전일제").length + "명 함께하는 중";
-  document.getElementById("cnt-part").textContent = STUDENTS.filter(s => s.cat === "부분제").length + "명 함께하는 중";
-  document.getElementById("cnt-fellow").textContent = STUDENTS.filter(s => s.cat === "기초연수의·기타").length + "명 함께하는 중";
-  document.getElementById("cnt-cand").textContent = STUDENTS.filter(s => s.cat === "후보생").length + "명 준비 중";
-  const alumCount = document.getElementById("cnt-alum");
-  if (alumCount) alumCount.textContent = STUDENTS.filter(s => s.cat === "졸업선배").length + "명 먼저 걸어간 선배";
+  const basic = STUDENTS.filter(s => trackOf(s) === "기초");
+  const clin = STUDENTS.filter(s => trackOf(s) === "전문의");
+  const cb = document.getElementById("cnt-track-basic");
+  const cc = document.getElementById("cnt-track-clin");
+  if (cb) cb.textContent = `${basic.length}명`;
+  if (cc) cc.textContent = `${clin.length}명`;
+  const bb = document.getElementById("break-basic");
+  const bc = document.getElementById("break-clin");
+  if (bb) bb.textContent = breakdownText(basic);
+  if (bc) bc.textContent = breakdownText(clin);
+  const scope = currentTrack === "ALL" ? STUDENTS : (currentTrack === "기초" ? basic : clin);
+  document.querySelectorAll("[data-cat-count]").forEach(el => {
+    const c = el.dataset.catCount;
+    const n = c === "전체" ? scope.length : scope.filter(s => s.cat === c).length;
+    el.textContent = n + "명";
+    const btn = el.closest(".chip");
+    if (btn) btn.classList.toggle("zero", n === 0);
+  });
 }
 
 function badgeClass(cat) {
@@ -959,7 +1456,8 @@ Object.assign(ADVISOR_INFO, {
   "이원우": {dept: "서울의대 미생물학교실", field: "인체 면역학·면역 노화·T세포"},
   "김성준": {dept: "서울의대 생리학교실", field: "심장 전기생리·이온통로"},
   "정진호": {dept: "서울의대 피부과", field: "피부노화·광생물학"},
-  "전주홍": {dept: "서울의대 의과학과(생리학교실)", field: "세포 신호·분자생리학·약물저항"}
+  "전주홍": {dept: "서울의대 의과학과(생리학교실)", field: "세포 신호·분자생리학·약물저항"},
+  "김동현": {dept: "서울의대 미생물학교실", field: "마이크로바이오타·장내 미생물·선천면역"}
 });
 
 function escHtml(v) {
@@ -976,6 +1474,9 @@ function advisorSuffix(tok) {
   const m = String(tok || "").match(/\(([^)]*)\)/);
   return m ? m[1].trim() : "";
 }
+function isPlaceholderAdvisor(base) {
+  return !base || /^(미정|미상|없음)$/.test(base) || base.length > 5;
+}
 function advisorChipHtml(tok) {
   const base = advisorBase(tok);
   if (!base) return "";
@@ -984,15 +1485,15 @@ function advisorChipHtml(tok) {
   const info = ADVISOR_INFO[base];
   const meta = info ? `<span class="adv-dept">${escHtml(info.dept)}</span><span class="adv-field">${escHtml(info.field)}</span>` : "";
   const body = `<span class="adv-body"><span class="adv-name">${escHtml(base)}${tag}</span>${meta}</span>`;
-  const photo = ADVISOR_PHOTOS[base];
-  if (!photo) {
-    /* Placeholders (미정·미상·섭외 필요) stay plain text; a named professor without a photo gets an initial badge */
-    if (/^(미정|미상|없음)$/.test(base) || base.length > 5) {
-      return `<span class="adv-plain">${escHtml(tok)}</span>`;
-    }
-    return `<span class="adv-chip"><span class="adv-face" aria-hidden="true">${escHtml(base.slice(0, 1))}</span>${body}</span>`;
+  if (isPlaceholderAdvisor(base)) {
+    /* Placeholders (미정·미상·섭외 필요) stay plain text */
+    return `<span class="adv-plain">${escHtml(tok)}</span>`;
   }
-  return `<span class="adv-chip"><span class="adv-face"><span aria-hidden="true">${escHtml(base.slice(0, 1))}</span><img src="${photo}" alt="${escHtml(base)} 교수 프로필 사진" decoding="async" onerror="this.remove()"></span>${body}</span>`;
+  const photo = ADVISOR_PHOTOS[base];
+  const face = photo
+    ? `<span class="adv-face"><span aria-hidden="true">${escHtml(base.slice(0, 1))}</span><img src="${photo}" alt="${escHtml(base)} 교수 프로필 사진" decoding="async" onerror="this.remove()"></span>`
+    : `<span class="adv-face" aria-hidden="true">${escHtml(base.slice(0, 1))}</span>`;
+  return `<button type="button" class="adv-chip adv-clickable" data-adv="${escHtml(base)}" title="${escHtml(base)} 교수가 지도하는 선배들만 모아보기">${face}${body}</button>`;
 }
 function advisorListHtml(value, large) {
   const toks = advisorTokens(value);
@@ -1032,17 +1533,17 @@ function matchesTheme(s, theme) {
 }
 
 /* Search: every whitespace-separated term must appear in the card's searchable text (AND). */
-const THEME_LABELS = { ALL: "전체", BRAIN: "뇌·신경·인지", CANCER: "암·면역·유전체", AI: "AI·의료기기·공학", ORGAN: "대사·오가노이드·혈관" };
-
 function searchTerms(q) {
   return String(q == null ? "" : q).normalize("NFC").toLowerCase().split(/\s+/).filter(Boolean);
 }
 function searchHay(s) {
   /* name, clinical/affiliation, degree·major, research field, topic, note, period, advisor names,
-     email, and the advisor's department & research field from ADVISOR_INFO — all in one string. */
+     email, track label, and the advisor's department & research field from ADVISOR_INFO — all in one string. */
+  const tr = trackOf(s);
   return [
     s.name, s.cat, s.badge, s.clinical, s.major, s.field, s.topic, s.note, s.period,
     s.advisor, s.advisorCo, s.email,
+    TRACK_SHORT[tr], TRACK_FULL[tr], tr,
     advisorInfoText(s.advisor), advisorInfoText(s.advisorCo)
   ].join(" ").normalize("NFC").toLowerCase();
 }
@@ -1053,15 +1554,58 @@ function matchesTerms(hay, terms) {
   return true;
 }
 
-function renderEmpty(q, terms, catActive, themeActive) {
+/* ---------- Advisor (지도교수·연구실별 모아보기) ---------- */
+function advisorCounts() {
+  const map = new Map();
+  STUDENTS.forEach(s => {
+    const seen = new Set();
+    advisorTokens(s.advisor).concat(advisorTokens(s.advisorCo)).forEach(t => {
+      const b = advisorBase(t);
+      if (!isPlaceholderAdvisor(b)) seen.add(b);
+    });
+    seen.forEach(b => map.set(b, (map.get(b) || 0) + 1));
+  });
+  return Array.from(map.entries()).sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], "ko"));
+}
+function buildAdvisorOptions() {
+  const sel = document.getElementById("advisorSelect");
+  if (!sel) return;
+  const counts = advisorCounts();
+  if (currentAdvisor && !counts.some(([n]) => n === currentAdvisor)) currentAdvisor = "";
+  sel.innerHTML = `<option value="">지도교수·연구실별 모아보기 · 전체 (${STUDENTS.length}명)</option>` +
+    counts.map(([n, c]) => `<option value="${escHtml(n)}">${escHtml(n)} 교수 · ${c}명</option>`).join("");
+  sel.value = currentAdvisor;
+}
+function matchesAdvisor(s, adv) {
+  if (!adv) return true;
+  return advisorTokens(s.advisor).concat(advisorTokens(s.advisorCo)).some(t => advisorBase(t) === adv);
+}
+
+/* ---------- Active filters & empty state ---------- */
+function renderActiveFilters() {
+  const el = document.getElementById("activeFilters");
+  if (!el) return;
+  const chips = [];
+  if (currentTrack !== "ALL") chips.push(`<button class="af-chip" type="button" data-clear="track">트랙 · ${escHtml(TRACK_SHORT[currentTrack])} <span aria-hidden="true">✕</span></button>`);
+  if (currentCat !== "전체") chips.push(`<button class="af-chip" type="button" data-clear="cat">세부 경로 · ${escHtml(currentCat)} <span aria-hidden="true">✕</span></button>`);
+  if (currentAdvisor) chips.push(`<button class="af-chip" type="button" data-clear="advisor">지도교수 · ${escHtml(currentAdvisor)} <span aria-hidden="true">✕</span></button>`);
+  if (currentTheme !== "ALL") chips.push(`<button class="af-chip" type="button" data-clear="theme">주제 · ${escHtml(THEME_LABELS[currentTheme] || currentTheme)} <span aria-hidden="true">✕</span></button>`);
+  if (!chips.length) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.innerHTML = `<span class="af-label">적용된 필터</span>${chips.join("")}${chips.length > 1 ? `<button class="af-reset" type="button" data-clear="all">모두 해제</button>` : ""}`;
+}
+
+function renderEmpty(q, terms) {
   const empty = document.getElementById("emptyState");
   const html = [];
   html.push(q
     ? `<div class="empty-msg">‘${escHtml(q)}’에 맞는 선배가 아직 없어요.</div>`
     : `<div class="empty-msg">조건에 맞는 선배가 없습니다.</div>`);
   const activeFilters = [];
-  if (catActive) activeFilters.push(`‘${escHtml(currentCat)}’ 분류`);
-  if (themeActive) activeFilters.push(`‘${escHtml(THEME_LABELS[currentTheme] || currentTheme)}’ 주제`);
+  if (currentTrack !== "ALL") activeFilters.push(`‘${escHtml(TRACK_SHORT[currentTrack])}’`);
+  if (currentCat !== "전체") activeFilters.push(`‘${escHtml(currentCat)}’ 분류`);
+  if (currentTheme !== "ALL") activeFilters.push(`‘${escHtml(THEME_LABELS[currentTheme] || currentTheme)}’ 주제`);
+  if (currentAdvisor) activeFilters.push(`‘${escHtml(currentAdvisor)} 교수 지도’`);
   let sub = "다른 키워드로 검색하거나 전체 보기를 눌러보세요.";
   if (activeFilters.length) sub = `지금 ${activeFilters.join(" · ")} 필터가 함께 적용되어 있어요. 필터를 풀거나 다른 키워드로 검색해 보세요.`;
   if (q && terms.length && activeFilters.length) {
@@ -1080,11 +1624,11 @@ function render() {
   updateCounts();
   const qDisp = searchQuery.trim();
   const terms = searchTerms(qDisp);
-  const catActive = currentCat !== "전체";
-  const themeActive = currentTheme !== "ALL";
   const filtered = STUDENTS.filter(s => {
-    if (catActive && s.cat !== currentCat) return false;
+    if (!matchesTrack(s, currentTrack)) return false;
+    if (currentCat !== "전체" && s.cat !== currentCat) return false;
     if (!matchesTheme(s, currentTheme)) return false;
+    if (!matchesAdvisor(s, currentAdvisor)) return false;
     if (!terms.length) return true;
     return matchesTerms(searchHay(s), terms);
   });
@@ -1094,39 +1638,49 @@ function render() {
   const heading = document.getElementById("listHeading");
   const countEl = document.getElementById("resultCount");
 
-  const titles = {
-    "전체": "전체 선배·동료 명단",
-    "전일제": "전일제 의사과학자 선배들",
-    "부분제": "임상·연구 병행(부분제) 선배들",
-    "기초연수의·기타": "기초연구연수의 · 캠퍼스 선배들",
-    "후보생": "2027 함께 시작하는 후보생",
-    "졸업선배": "졸업한 선배 · 롤모델 (박사학위 취득 후)"
-  };
-  const filterTags = (catActive ? " · " + currentCat : "") + (themeActive ? " · " + (THEME_LABELS[currentTheme] || currentTheme) : "");
+  const hasFilter = currentTrack !== "ALL" || currentCat !== "전체" || currentTheme !== "ALL" || Boolean(currentAdvisor);
+  let titleText;
+  if (currentCat !== "전체") {
+    titleText = (currentTrack !== "ALL" ? TRACK_SHORT[currentTrack] + " · " : "") + (CAT_TITLES[currentCat] || currentCat);
+  } else if (currentTrack !== "ALL") {
+    titleText = TRACK_SHORT[currentTrack] + " 선배 전부";
+  } else {
+    titleText = "전체 선배·동료 명단";
+  }
+  const filterTags = [
+    currentTrack !== "ALL" ? TRACK_SHORT[currentTrack] : "",
+    (currentCat !== "전체" && currentTrack !== "ALL") ? currentCat : "",
+    currentTheme !== "ALL" ? (THEME_LABELS[currentTheme] || currentTheme) : "",
+    currentAdvisor ? currentAdvisor + " 교수 지도" : ""
+  ].filter(Boolean);
   if (qDisp) {
-    heading.textContent = `‘${qDisp}’ 검색 결과${filterTags}`;
+    heading.textContent = `‘${qDisp}’ 검색 결과${filterTags.length ? " · " + filterTags.join(" · ") : ""}`;
     countEl.textContent = `${filtered.length}명 / 전체 ${STUDENTS.length}명`;
   } else {
-    heading.textContent = titles[currentCat] || currentCat;
-    countEl.textContent = (catActive || themeActive) ? `${filtered.length}명 / 전체 ${STUDENTS.length}명` : `${filtered.length}명`;
+    heading.textContent = titleText;
+    countEl.textContent = (hasFilter || qDisp) ? `${filtered.length}명 / 전체 ${STUDENTS.length}명` : `${filtered.length}명`;
   }
+
+  renderActiveFilters();
 
   if (filtered.length === 0) {
     grid.innerHTML = "";
-    renderEmpty(qDisp, terms, catActive, themeActive);
+    renderEmpty(qDisp, terms);
     empty.style.display = "block";
     return;
   }
   empty.style.display = "none";
 
   grid.innerHTML = filtered.map(s => {
+    const idx = STUDENTS.indexOf(s);
+    const tr = trackOf(s);
     const advTokens = advisorTokens(s.advisor).concat(advisorTokens(s.advisorCo));
     const advHtml = advTokens.length ? advisorListHtml(advTokens.join(" · "), false) : `<span class="meta-val">-</span>`;
     const majorParts = parseMajor(s.major);
     const sub = s.clinical && s.clinical !== "-" ? s.clinical : (majorParts.core || s.major);
     const mail = s.email ? buildMailDraft(s) : null;
     return `
-      <article class="student-card${s.alum ? " alum-card" : ""}" data-idx="${STUDENTS.indexOf(s)}">
+      <article class="student-card${s.alum ? " alum-card" : ""}" data-idx="${idx}">
         <div>
           <div class="row-top">
             <div class="person-left">
@@ -1136,7 +1690,10 @@ function render() {
                 <div class="s-sub">${sub || ""}</div>
               </div>
             </div>
-            <span class="badge ${badgeClass(s.cat)}">${s.badge}</span>
+            <div class="badge-col">
+              <span class="badge ${badgeClass(s.cat)}">${s.badge}</span>
+              <span class="track-tag track-tag-${tr === "기초" ? "basic" : "clin"}">${tr} track</span>
+            </div>
           </div>
           ${s.topic ? `<div class="topic-box" style="margin-top:12px;"><div class="topic-label">지금 던지고 있는 질문 (연구주제)</div><div class="topic-text">${s.topic}</div></div>` : ""}
           <div class="meta-lines" style="margin-top:10px;">
@@ -1148,7 +1705,7 @@ function render() {
           </div>
         </div>
         <div class="card-foot">
-          ${mail ? `<a class="ask-btn" href="${mail.href}" onclick="event.stopPropagation()">편하게 질문하기</a>` : `<span class="detail-hint">상세 정보 보기</span>`}
+          ${mail ? `<button class="ask-btn" type="button" data-ask-idx="${idx}">편하게 질문하기</button>` : `<span class="detail-hint">상세 정보 보기</span>`}
           <span class="detail-hint">자세히 보기 →</span>
         </div>
       </article>
@@ -1165,28 +1722,31 @@ function openModal(s) {
   const majorParts = parseMajor(s.major);
   document.getElementById("mSub").textContent = s.clinical && s.clinical !== "-" ? `${s.clinical} · ${majorParts.core}` : majorParts.core;
 
-  const details = (s.alum ? [
-    s.topic ? ["연구주제", s.topic] : null,
-    s.field ? ["연구분야", s.field] : null,
-    ["현재 소속 · 직위", s.clinical],
-    ["학위 · 전공", majorParts.core || s.major],
-    ["졸업 · 학위취득", admitSemLine(s)],
-    ["지도교수 (기초)", s.advisor, "advisor"],
-    s.advisorCo ? ["공동·임상 지도교수", s.advisorCo, "advisor"] : null,
-    s.period ? ["지원사업 여정", s.period] : null,
-    s.email ? ["이메일", s.email] : null,
-    s.note ? ["여정 메모", s.note] : null
-  ] : [
-    s.topic ? ["연구주제", s.topic] : null,
-    ["학위·전공", majorParts.core || s.major],
-    ["입학년도 · 학기", admitSemLine(s)],
-    ["임상전공·직급", s.clinical && s.clinical !== "-" ? s.clinical : "해당 없음 / 미기재"],
-    ["지도교수 (기초)", s.advisor, "advisor"],
-    s.advisorCo ? ["공동·임상 지도교수", s.advisorCo, "advisor"] : null,
-    ["지원기간", s.period],
-    s.email ? ["이메일", s.email] : null,
-    s.note ? ["여정 메모", s.note] : null
-  ]).filter(Boolean);
+  const details = [
+    ["트랙", trackLabelOf(s)],
+    ...(s.alum ? [
+      s.topic ? ["연구주제", s.topic] : null,
+      s.field ? ["연구분야", s.field] : null,
+      ["현재 소속 · 직위", s.clinical],
+      ["학위 · 전공", majorParts.core || s.major],
+      ["졸업 · 학위취득", admitSemLine(s)],
+      ["지도교수 (기초)", s.advisor, "advisor"],
+      s.advisorCo ? ["공동·임상 지도교수", s.advisorCo, "advisor"] : null,
+      s.period ? ["지원사업 여정", s.period] : null,
+      s.email ? ["이메일", s.email] : null,
+      s.note ? ["여정 메모", s.note] : null
+    ] : [
+      s.topic ? ["연구주제", s.topic] : null,
+      ["학위·전공", majorParts.core || s.major],
+      ["입학년도 · 학기", admitSemLine(s)],
+      ["임상전공·직급", s.clinical && s.clinical !== "-" ? s.clinical : "해당 없음 / 미기재"],
+      ["지도교수 (기초)", s.advisor, "advisor"],
+      s.advisorCo ? ["공동·임상 지도교수", s.advisorCo, "advisor"] : null,
+      ["지원기간", s.period],
+      s.email ? ["이메일", s.email] : null,
+      s.note ? ["여정 메모", s.note] : null
+    ])
+  ].filter(Boolean);
 
   document.getElementById("mDetails").innerHTML = details.map(([k, v, kind]) => `
     <div class="detail-item">
@@ -1202,7 +1762,7 @@ function openModal(s) {
     draftBox.style.display = "block";
     document.getElementById("mDraftPreview").textContent = mail.body;
     actionsEl.innerHTML = `
-      <a class="action-btn" href="${mail.href}">메일로 질문하기</a>
+      <button class="action-btn" type="button" data-ask-idx="${STUDENTS.indexOf(s)}">질문 도우미 열기</button>
     `;
   } else {
     draftBox.style.display = "none";
@@ -1211,20 +1771,173 @@ function openModal(s) {
   document.getElementById("modalBackdrop").classList.add("open");
 }
 
+/* ---------- Ask helper modal (편하게 질문하기) ---------- */
+function openAskHelper(s) {
+  if (!s || !s.email) return;
+  askTarget = s;
+  const mail = buildMailDraft(s);
+  const majorCore = parseMajor(s.major).core;
+  document.getElementById("askName").textContent = s.name + " 선배님께 질문하기";
+  document.getElementById("askSub").textContent = [s.badge, s.clinical && s.clinical !== "-" ? s.clinical : "", majorCore].filter(Boolean).join(" · ");
+  document.getElementById("askEmail").textContent = s.email;
+  document.getElementById("askSubject").textContent = "제목: " + mail.subject;
+  document.getElementById("askBody").textContent = mail.body;
+  document.getElementById("askGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(s.email) + "&su=" + encodeURIComponent(mail.subject) + "&body=" + encodeURIComponent(mail.body);
+  document.getElementById("askMailto").href = mail.href;
+  setAskStatus("");
+  document.getElementById("askBackdrop").classList.add("open");
+}
+function setAskStatus(msg, isErr) {
+  const el = document.getElementById("askStatus");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("err", !!isErr);
+}
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- Career path (졸업 선배 실제 경로) ---------- */
+function renderCareer() {
+  const gridEl = document.getElementById("careerGrid");
+  if (!gridEl) return;
+  const al = window.ALUMNI_LIST || [];
+  const basicN = al.filter(s => trackOf(s) === "기초").length;
+  const clinN = al.length - basicN;
+  const sum = document.getElementById("careerSummary");
+  if (sum) sum.textContent = `졸업 선배 ${al.length}명 · 기초 의사과학자 track ${basicN}명 · 전문의 의사과학자 track ${clinN}명`;
+  gridEl.innerHTML = al.map(s => {
+    const tr = trackOf(s);
+    const steps = String(s.period || "").split(/\s*→\s*/).filter(Boolean);
+    return `<article class="career-card">
+      <div class="career-top">
+        <div class="career-name">${escHtml(s.name)}</div>
+        <span class="track-tag track-tag-${tr === "기초" ? "basic" : "clin"}">${tr} track</span>
+      </div>
+      <div class="career-now">${escHtml(s.clinical || "")}</div>
+      <div class="career-major">${escHtml(s.major || "")}</div>
+      <div class="career-steps">${steps.map((st, i) => `${i ? '<span class="career-arrow" aria-hidden="true">→</span>' : ""}<span class="career-step">${escHtml(st)}</span>`).join("")}</div>
+      ${s.note ? `<div class="career-note">${escHtml(s.note)}</div>` : ""}
+    </article>`;
+  }).join("");
+}
+
+/* ---------- Control syncing, scroll & reset ---------- */
+function syncControls() {
+  document.querySelectorAll("[data-track]").forEach(el => el.classList.toggle("active", el.dataset.track === currentTrack));
+  document.querySelectorAll("[data-cat]").forEach(el => el.classList.toggle("active", el.dataset.cat === currentCat));
+  document.querySelectorAll("#themeChips .chip").forEach(el => el.classList.toggle("active", el.dataset.theme === currentTheme));
+  const sel = document.getElementById("advisorSelect");
+  if (sel && sel.value !== currentAdvisor) sel.value = currentAdvisor;
+  const clr = document.getElementById("clearBtn");
+  if (clr) clr.classList.toggle("show", searchQuery.length > 0);
+}
+function scrollToList() {
+  const el = document.getElementById("listSection");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function selectAdvisor(base) {
+  if (!base) return;
+  currentAdvisor = base;
+  const modal = document.getElementById("modalBackdrop");
+  if (modal) modal.classList.remove("open");
+  syncControls();
+  render();
+  scrollToList();
+}
+function clearSearch(keepFocus) {
+  searchInput.value = "";
+  searchQuery = "";
+  clearBtn.classList.remove("show");
+  render();
+  if (keepFocus) searchInput.focus();
+}
+function resetAll() {
+  clearSearch(false);
+  currentTrack = "ALL";
+  currentCat = "전체";
+  currentTheme = "ALL";
+  currentAdvisor = "";
+  syncControls();
+  render();
+}
+
+/* ---------- Event wiring ---------- */
 document.getElementById("studentGrid").addEventListener("click", e => {
-  if (e.target.closest("a.ask-btn")) return;
+  if (e.target.closest("button, a, [data-adv]")) return;
   const card = e.target.closest(".student-card");
   if (!card) return;
   const s = STUDENTS[Number(card.dataset.idx)];
   if (s) openModal(s);
 });
 
-document.getElementById("pathsGrid").addEventListener("click", e => {
-  const card = e.target.closest(".path-card");
-  if (!card) return;
-  const cat = card.dataset.cat;
+/* Advisor names (cards + detail modal) and ask buttons (cards + modal) — one delegated listener */
+document.addEventListener("click", e => {
+  const advBtn = e.target.closest("[data-adv]");
+  if (advBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    selectAdvisor(advBtn.dataset.adv);
+    return;
+  }
+  const askBtn = e.target.closest("[data-ask-idx]");
+  if (askBtn) {
+    e.preventDefault();
+    openAskHelper(STUDENTS[Number(askBtn.dataset.askIdx)]);
+  }
+});
+
+/* Pathway track cards (toggle) */
+document.querySelectorAll(".track-card").forEach(el => {
+  el.addEventListener("click", () => {
+    const tr = el.dataset.track;
+    currentTrack = (currentTrack === tr) ? "ALL" : tr;
+    syncControls();
+    render();
+  });
+});
+
+/* Overview track blocks → select track, show it, scroll to Pathway */
+document.querySelectorAll(".ov-track").forEach(el => {
+  el.addEventListener("click", () => {
+    currentTrack = el.dataset.track;
+    currentCat = "전체";
+    currentTheme = "ALL";
+    currentAdvisor = "";
+    clearSearch(false);
+    syncControls();
+    render();
+    const pw = document.getElementById("pathway");
+    if (pw) pw.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+/* Sub-path chips (전일제 / 부분제 / 기초연구연수의 / 후보생 / 졸업선배) */
+document.getElementById("pathChips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  const cat = chip.dataset.cat;
   currentCat = (currentCat === cat) ? "전체" : cat;
-  document.querySelectorAll(".path-card").forEach(c => c.classList.toggle("active", c.dataset.cat === currentCat));
+  syncControls();
   render();
 });
 
@@ -1232,7 +1945,26 @@ document.getElementById("themeChips").addEventListener("click", e => {
   const chip = e.target.closest(".chip");
   if (!chip) return;
   currentTheme = chip.dataset.theme;
-  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+  syncControls();
+  render();
+});
+
+document.getElementById("advisorSelect").addEventListener("change", e => {
+  currentAdvisor = e.target.value;
+  render();
+  if (currentAdvisor) scrollToList();
+});
+
+document.getElementById("activeFilters").addEventListener("click", e => {
+  const b = e.target.closest("[data-clear]");
+  if (!b) return;
+  const k = b.dataset.clear;
+  if (k === "all") { resetAll(); return; }
+  if (k === "track") currentTrack = "ALL";
+  if (k === "cat") currentCat = "전체";
+  if (k === "advisor") currentAdvisor = "";
+  if (k === "theme") currentTheme = "ALL";
+  syncControls();
   render();
 });
 
@@ -1242,13 +1974,6 @@ function applySearch() {
   searchQuery = searchInput.value;
   clearBtn.classList.toggle("show", searchQuery.length > 0);
   render();
-}
-function clearSearch(keepFocus) {
-  searchInput.value = "";
-  searchQuery = "";
-  clearBtn.classList.remove("show");
-  render();
-  if (keepFocus) searchInput.focus();
 }
 searchInput.addEventListener("input", applySearch);
 searchInput.addEventListener("compositionend", applySearch);
@@ -1261,14 +1986,7 @@ document.getElementById("emptyState").addEventListener("click", e => {
   const btn = e.target.closest(".empty-btn");
   if (!btn) return;
   if (btn.dataset.action === "clear-search") { clearSearch(true); return; }
-  if (btn.dataset.action === "reset-all") {
-    clearSearch(false);
-    currentCat = "전체";
-    currentTheme = "ALL";
-    document.querySelectorAll(".path-card").forEach(c => c.classList.toggle("active", c.dataset.cat === currentCat));
-    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.theme === "ALL"));
-    render();
-  }
+  if (btn.dataset.action === "reset-all") resetAll();
 });
 
 document.getElementById("mClose").addEventListener("click", () => {
@@ -1278,13 +1996,43 @@ document.getElementById("modalBackdrop").addEventListener("click", e => {
   if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
 });
 
+document.getElementById("askClose").addEventListener("click", () => {
+  document.getElementById("askBackdrop").classList.remove("open");
+});
+document.getElementById("askBackdrop").addEventListener("click", e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+});
+document.getElementById("askCopyEmail").addEventListener("click", async () => {
+  if (!askTarget) return;
+  const ok = await copyToClipboard(askTarget.email);
+  setAskStatus(ok ? "이메일 주소를 복사했어요. 메일의 받는 사람 칸에 붙여 넣으세요." : "복사하지 못했어요. 이메일 주소를 길게 눌러 직접 선택해 주세요.", !ok);
+});
+document.getElementById("askCopyTemplate").addEventListener("click", async () => {
+  if (!askTarget) return;
+  const mail = buildMailDraft(askTarget);
+  const ok = await copyToClipboard(mail.body);
+  setAskStatus(ok ? "첫 인사 질문 템플릿을 복사했어요. 메일 본문에 붙여 넣고 다듬어 보내세요." : "복사하지 못했어요. 템플릿을 길게 눌러 직접 선택해 주세요.", !ok);
+});
 
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const ask = document.getElementById("askBackdrop");
+  if (ask && ask.classList.contains("open")) { ask.classList.remove("open"); return; }
+  const modal = document.getElementById("modalBackdrop");
+  if (modal && modal.classList.contains("open")) modal.classList.remove("open");
+});
 
 window.applyLiveStudents = function(list) {
   STUDENTS = list.concat(window.ALUMNI_LIST || []);
+  buildAdvisorOptions();
   render();
 };
+
+buildAdvisorOptions();
+syncControls();
 render();
+renderCareer();
+
 </script>
 </body>
 </html>
